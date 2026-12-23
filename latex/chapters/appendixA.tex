@@ -1,0 +1,99 @@
+\chapter{公式总表}
+\label{app:formula}
+
+本表按四部分与附录顺序汇总课程学习与复习中最常用的公式。公式后的“条件”列给出可用的前提；正负号约定在全书中统一，个别题目若采用相反约定，会在题解中说明。
+
+{\small
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}L{8mm}L{42mm}L{66mm}L{42mm}@{}}
+\toprule
+\textbf{序号} & \textbf{主题} & \textbf{公式} & \textbf{条件与说明} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{序号} & \textbf{主题} & \textbf{公式} & \textbf{条件与说明} \\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\cellcolor{Part1!12}\textbf{第一部分\quad 电化学基础}} \\
+\midrule
+1.1 & 法拉第定律 & $Q=It=n(e^-)F$，$i=nF\dot{\xi}$ & 电流效率 100\%；$F=96485\ \mathrm{C\,mol^{-1}}$ \\
+1.2 & 电流密度 & $j=I/A$，$r=j/(nF)$ & 面积口径须注明；$r$ 单位 $\mathrm{mol\,m^{-2}\,s^{-1}}$ \\
+1.3 & 电池电动势 & $\Delta G=-nFE$，$E=-\Delta G/(nF)$ & 可逆、恒温恒压；$n$ 与反应式计量一致 \\
+1.4 & 能斯特方程 & $E=E^{\ominus}-\dfrac{RT}{nF}\ln Q$ & 活度按计量数取幂；纯固体/液体取 1 \\
+1.5 & 标准电动势 & $E^{\ominus}_{\mathrm{cell}}=E^{\ominus}_{\mathrm{cathode}}-E^{\ominus}_{\mathrm{anode}}$ & 半反应均按还原方向写 \\
+1.6 & 温度系数 & $\left(\dfrac{\partial E}{\partial T}\right)_p=\dfrac{\Delta S}{nF}$ & 恒压；可逆热 $q_{\mathrm{rev}}=T\Delta S$ \\
+1.7 & 压力系数 & $\left(\dfrac{\partial E}{\partial p}\right)_T=-\dfrac{\Delta V}{nF}$ & 理想气体时常写为 $-\Delta n_g RT/(nFp)$ \\
+1.8 & 反应自发性 & $\Delta G=\Delta H-T\Delta S$ & 恒温恒压；$\Delta G<0$ 自发 \\
+1.9 & 电导与电阻 & $\sigma=1/\rho$，$R=\rho l/A$，$ASR=R\,A$ & 欧姆损失 $\eta_{\mathrm{ohm}}=j\,ASR$ \\
+1.10 & 迁移数 & $t_+=I_+/I_{\mathrm{tot}}$，$\sum_i t_i=1$ & 离子承担电流的份额 \\
+1.11 & 双电层电容 & $C_{\mathrm{dl}}=\varepsilon\varepsilon_0 A/d$ & Helmholtz 平板模型；实际需考虑分散层 \\
+1.12 & Butler--Volmer & $j=j_0\left(e^{\frac{\alpha nF\eta}{RT}}-e^{-\frac{(1-\alpha)nF\eta}{RT}}\right)$ & 单步电极反应；$\eta=E-E_{\mathrm{eq}}$ 按阴极/阳极约定 \\
+1.13 & BV 线性区 & $j\approx j_0\dfrac{nF\eta}{RT}$ & $|\eta|\ll RT/(nF)$，常 $<10$--$15\ \mathrm{mV}$ \\
+1.14 & BV 指数区 & $j\approx j_0e^{\alpha nF\eta/(RT)}$（阳极） & 高过电位；逆向项可忽略 \\
+1.15 & Tafel 方程 & $\eta=a+b\log_{10}j$，$b=\dfrac{2.303RT}{\alpha nF}$，$a=-b\log_{10}j_0$ & 阳极形式；阴极斜率符号相反 \\
+1.16 & Tafel 图求参 & $j_0=10^{-a/b}$，$\alpha=\dfrac{2.303RT}{b\,nF}$ & 以 $\log j$ 对 $\eta$ 作线性拟合 \\
+1.17 & 特征过电位 & $\Delta\eta=\dfrac{2.303RT}{\alpha nF}\log_{10}\dfrac{j_2}{j_1}$ & 298 K、$\alpha n=1$ 时约 $59\ \mathrm{mV/decade}$ \\
+1.18 & Nernst--Planck & $\mathbf{J}_i=-D_i\nabla c_i-\dfrac{z_iF}{RT}D_i c_i\nabla\phi+c_i\mathbf{v}$ & 稀溶液；三项依次为扩散、迁移、对流 \\
+1.19 & Fick 第一定律 & $J=-D\dfrac{\dd c}{\dd x}$ & 一维稳态，无迁移与对流 \\
+1.20 & Fick 第二定律 & $\dfrac{\partial c}{\partial t}=D\dfrac{\partial^2 c}{\partial x^2}$ & 一维、$D$ 为常数 \\
+1.21 & 极限电流密度 & $j_L=\dfrac{nFDc_b}{\delta}$ & 线性扩散层近似，表面浓度趋于 0 \\
+1.22 & 浓差过电位 & $|\eta_{\mathrm{conc}}|\approx\dfrac{RT}{nF}\ln\dfrac{j_L}{j_L-j}$ & 简单扩散层模型；$j<j_L$ \\
+1.23 & 极化曲线分解 & $V=E_{\mathrm{therm}}-\eta_{\mathrm{act}}-\eta_{\mathrm{ohmic}}-\eta_{\mathrm{conc}}$ & 零电流附近另有混合电位/穿透修正 \\
+1.24 & 功率密度 & $P=jV$ & 单位电极面积；峰值常在欧姆区末端 \\
+1.25 & EIS 等效电路 & $Z=R_s+\dfrac{R_{ct}}{1+\mathrm{i}\omega R_{ct}C_{\mathrm{dl}}}$，$\omega=2\pi f$ & 单时间常数；Nyquist 半圆直径约为 $R_{ct}$ \\
+1.26 & RC 时间常数 & $\tau=R_{ct}C_{\mathrm{dl}}$；$f_{\max}=1/(2\pi R_{ct}C_{\mathrm{dl}})$ & 半圆顶点频率 \\
+1.27 & 法拉第效率 & $\mathrm{FE}=n_{\mathrm{actual}}/n_{\mathrm{theoretical}}$ & 理论量由 $Q/(nF)$ 计算 \\
+\midrule
+\multicolumn{4}{@{}l}{\cellcolor{Part2!12}\textbf{第二部分\quad 电池}} \\
+\midrule
+2.1 & 理论比容量 & $q_{\mathrm{th}}=\dfrac{nF}{3.6M}=26801\dfrac{n}{M}\ \mathrm{mAh\,g^{-1}}$ & $M$ 为活性物质摩尔质量（g/mol），$n$ 为每摩尔转移电子数 \\
+2.2 & 比容量 & $q=Q/m$ 或 $q=It/m$ & 实际容量按活性物质、电极或全电池质量计，口径须注明 \\
+2.3 & 面积容量 & $q_A=Q/A$ & 常用 $\mathrm{mAh\,cm^{-2}}$；与面载量相关 \\
+2.4 & 比能量与能量密度 & $w=QV/m$，$u=QV/V_{\mathrm{cell}}$ & 用平均工作电压；$1\ \mathrm{Wh}=3600\ \mathrm J$ \\
+2.5 & 倍率与时间 & $I=C_{\mathrm{rate}}Q_{\mathrm{nom}}$，$t=Q/I$ & $C_{\mathrm{rate}}$ 单位 $\mathrm{h^{-1}}$；$Q$ 用 Ah 时 $I$ 为 A \\
+2.6 & 库仑效率 & $\eta_C=Q_{\mathrm{dis}}/Q_{\mathrm{chg}}$ & 同一循环，同一截止条件 \\
+2.7 & 能量效率 & $\eta_E=E_{\mathrm{dis}}/E_{\mathrm{chg}}$ & $E=\int V I\,\dd t$；恒流时近似 $V_{\mathrm{dis}}/V_{\mathrm{chg}}\cdot\eta_C$ \\
+2.8 & SOC 与 DOD & $\mathrm{SOC}=Q_{\mathrm{rem}}/Q_{\mathrm{nom}}$，$\mathrm{DOD}=1-\mathrm{SOC}$ & 工程上常以可用容量区间定义 \\
+2.9 & 电池电动势 & $E_{\mathrm{cell}}=E_{\mathrm{cathode}}-E_{\mathrm{anode}}$ & 放电时正极电势高于负极 \\
+2.10 & 热力学能量密度 & $w_{\mathrm{th}}=q_{\mathrm{th}}V_{\mathrm{avg}}$ & 仅按活性物质与平均电压估算，不含封装辅材 \\
+\midrule
+\multicolumn{4}{@{}l}{\cellcolor{Part3!12}\textbf{第三部分\quad 燃料电池}} \\
+\midrule
+3.1 & 可逆电压 & $E=-\Delta G/(nF)$，$E^{\ominus}=-\Delta G^{\ominus}/(nF)$ & 标准态、可逆；氢氧生成液态水 $E^{\ominus}\approx1.229\ \mathrm V$ \\
+3.2 & 热力学效率 & $\varepsilon_{\mathrm{th}}=\Delta G/\Delta H_{\mathrm{HHV}}$ & 氢氧电池 $\approx0.83$；HHV 基准 \\
+3.3 & 电压效率 & $\varepsilon_V=V/E$ & 实际电压与同条件可逆电压之比 \\
+3.4 & 燃料利用效率 & $\varepsilon_f=1/\lambda$，$\lambda=\dot n_{\mathrm{supply}}/\dot n_{\mathrm{theor}}$ & 恒化学计量运行时 $\varepsilon_f$ 近似恒定 \\
+3.5 & 实际电效率 & $\varepsilon=\varepsilon_{\mathrm{th}}\varepsilon_V\varepsilon_f$ & 以 HHV 为基准；未计余热利用 \\
+3.6 & 热中和电压 & $E_H=|\Delta H|/(nF)$ & 氢氧生成液态水约 $1.48\ \mathrm V$ \\
+3.7 & 产热速率 & $\dot Q_h\approx(\lambda E_H-V)I$ & 近似；忽略显热与相变热细节 \\
+3.8 & 燃料流量 & $\dot n_{\mathrm{fuel}}=I/(nF\varepsilon_f)$ & $n$ 为每摩尔燃料转移电子数 \\
+3.9 & 质量平衡 & $\dot n_{\mathrm{out}}=\dot n_{\mathrm{in}}\pm I/(nF)$ & 消耗取负号，生成取正号 \\
+3.10 & 交换电流密度 & $j_0=nFc_R^*f_1e^{-\Delta G_1^{\ddagger}/(RT)}$ & 与催化、温度和浓度有关；真实面积越大 $j_0$ 越大 \\
+3.11 & 催化剂活性位归一化 & $j_{0,\mathrm{ECSA}}=j_{0,\mathrm{geom}}/\mathrm{ECSA}$ & 比较本征活性；需注明面积口径 \\
+3.12 & 燃料电池功率 & $P=IV=jAV$ & 电堆功率为单电池功率乘片数 \\
+3.13 & 电堆电压 & $V_{\mathrm{stack}}=NV_{\mathrm{cell}}$（串联） & 串联升压、电流不变；并联升流、电压不变 \\
+3.14 & 欧姆定律（电解质） & $R=\rho l/A$，$\sigma=1/\rho$ & 膜/电解质越薄、面积越大，$R$ 越小 \\
+3.15 & 极限电流（多孔电极） & $j_L=nFD_{\mathrm{eff}}\dfrac{c_b}{\delta_{\mathrm{eff}}}$ & $D_{\mathrm{eff}}$ 含孔隙率与曲折度修正 \\
+\midrule
+\multicolumn{4}{@{}l}{\cellcolor{Part4!12}\textbf{第四部分\quad 氢能源}} \\
+\midrule
+4.1 & 水分解能量关系 & $\Delta H=\Delta G+T\Delta S$ & 298 K、液态水：$\Delta H=286\ \mathrm{kJ\,mol^{-1}}$，$\Delta G=237\ \mathrm{kJ\,mol^{-1}}$ \\
+4.2 & 理论分解电压 & $E_{\mathrm{rev}}=\Delta G/(nF)=1.23\ \mathrm V$ & $n=2$（按每 mol \ce{H2}）；吸热可逆过程 \\
+4.3 & 热中性电压 & $E_{\mathrm{th}}=\Delta H/(nF)=1.48\ \mathrm V$ & 不与环境换热时的最小等温电压；与余热利用有关 \\
+4.4 & 电解池电压 & $V_{\mathrm{cell}}=E_{\mathrm{rev}}+\eta_a+\eta_c+jR$ & 阳极析氧、阴极析氢；$\eta_a,\eta_c>0$ 为过电位 \\
+4.5 & 理论电耗 & $W_{\mathrm{th}}=2F E_{\mathrm{rev}}/3600$ 每 mol \ce{H2} & 1.23 V 时约 $2.95\ \mathrm{kWh\,m^{-3}}$（STP） \\
+4.6 & 热中性电耗 & $W_{\mathrm{th}}=2F E_{\mathrm{th}}/3600$ 每 mol \ce{H2} & 1.48 V 时约 $3.53\ \mathrm{kWh\,m^{-3}}$（STP） \\
+4.7 & 法拉第效率 & $\mathrm{FE}=n_{\mathrm{actual}}/n_{\mathrm{theor}}$，$n_{\mathrm{theor}}=It/(nF)$ & 产氢体积比时同温同压 \\
+4.8 & 电解能量效率 & $\eta=\dfrac{\Delta H\,n_{\ce{H2}}}{E_{\mathrm{in}}}$ & 分母须说明是电能还是计入废热；勿与法拉第效率混淆 \\
+4.9 & 质量储氢密度 & $w_{\mathrm{H2}}=\dfrac{m_{\ce{H2}}}{m_{\mathrm{material}}+m_{\ce{H2}}}\times100\%$ & 材料基或体系基须注明；理论值用计量式 \\
+4.10 & 体积储氢密度 & $\rho_V=\dfrac{m_{\ce{H2}}}{V_{\mathrm{system}}}$ & 体系体积含容器与换热结构 \\
+4.11 & Sieverts 定律 & $c_{\mathrm{H}}\propto\sqrt{p_{\ce{H2}}}$ & 稀固溶体 $\alpha$ 相、理想解离吸附 \\
+4.12 & PCT 平台与相变 & $\alpha$ 相 $\to$ $\alpha+\beta$ 平台 $\to$ $\beta$ 相 & 平台压力越低越稳定；升温平台升高、有效容量降低 \\
+4.13 & van't Hoff 关系 & $\ln p_{\mathrm{eq}}=-\dfrac{\Delta H_{\mathrm{des}}}{RT}+\dfrac{\Delta S_{\mathrm{des}}}{R}$（每 mol \ce{H2}） & $\Delta H_{\mathrm{des}}>0$；以吸收焓表示时符号相反 \\
+4.14 & 由斜率求焓 & $\Delta H_{\mathrm{des}}=-R\,\dfrac{\dd\ln p_{\mathrm{eq}}}{\dd(1/T)}$ & $\ln p$ 对 $1/T$ 作线性拟合；用平台压力 \\
+4.15 & 储氢反应自由能 & $\Delta G^\ominus=-RT\ln K$，$K=p_{\mathrm{eq}}^{-1}$（每 mol \ce{H2}） & 以 \ce{M + H2 <=> MH2} 为例；纯固相活度为 1 \\
+4.16 & 氢气能量与电耗换算 & $1\ \mathrm{kWh}=3.6\ \mathrm{MJ}$；$\ce{H2}$ HHV $142\ \mathrm{MJ\,kg^{-1}}$ & LHV 约 $120\ \mathrm{MJ\,kg^{-1}}$；按热值口径注明 \\
+4.17 & 理想气体体积 & $pV=nRT$，$V_m=RT/p$ & 高压下需压缩因子修正；标准状况 $22.414\ \mathrm{L\,mol^{-1}}$ \\
+\bottomrule
+\end{longtable}
+}

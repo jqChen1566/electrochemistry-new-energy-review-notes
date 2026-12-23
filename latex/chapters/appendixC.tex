@@ -1,0 +1,175 @@
+\chapter{覆盖矩阵与资料索引}
+\label{app:coverage}
+
+\section{输入材料与转换产物}
+
+七份输入 PDF 完整保存在 \texttt{source\_pdf/}，经 MinerU 转成 Markdown 后保存在 \texttt{source/<文件名>/markdown.md}，公式保留为 LaTeX，插图保存在各自 \texttt{images/} 目录。转换只用于提取课程范围、公式与术语，正文图件全部用 TikZ/PGFPlots 重绘。
+
+\begin{table}[H]
+\centering
+\caption{输入材料、转换产物与学习资料对应章节}
+\small
+\begin{tabularx}{\textwidth}{@{}L{43mm}L{37mm}Y@{}}
+\toprule
+\textbf{输入 PDF} & \textbf{转换产物目录} & \textbf{主要内容与对应章节} \\
+\midrule
+\texttt{40897724.pdf} & \texttt{source/40897724/} & O'Hayre 等《Fuel Cell Fundamentals》第 3 版。第 1 章对应第 9 章；第 2 章对应第 2、10 章；第 3 章对应第 3、11 章；第 4--7 章对应第 4、12 章；第 8--14 章及附录对应第 9、11、12 章。 \\
+\texttt{燃料电池简介-第一章.pdf} & \texttt{source/燃料电池简介-第一章/} & 燃料电池定义、优缺点、五类电池、发电四步骤、$i$--$V$ 曲线与三损失，对应第 9、11、12 章。 \\
+\texttt{燃料电池热力学-第二章.pdf} & \texttt{source/燃料电池热力学-第二章/} & 焓、熵、Gibbs 自由能、Nernst 方程、温度/压力系数、效率与热平衡、可逆电解，对应第 2、10 章。 \\
+\texttt{燃料电池反应动力学-第三章.pdf} & \texttt{source/燃料电池反应动力学-第三章/} & 活化能、交换电流密度、Butler--Volmer、Tafel、ORR/HOR、TPB、Sabatier 火山图，对应第 3、11 章。 \\
+\texttt{储氢材料.pdf} & \texttt{source/储氢材料/} & 压缩/液氢/固态储氢、储氢合金、PCT 与滞后、van't Hoff、材料分类与应用，对应第 14 章。 \\
+\texttt{氢能源材料与器件.pdf} & \texttt{source/氢能源材料与器件/} & 水分解热力学、热化学循环、电解水（ALK/PEM/AEM/SOEC）、光催化、法拉第效率、电解槽器件与比较，对应第 13、15 章。 \\
+\texttt{题库2026.pdf} & \texttt{source/题库2026/} & 概念题、计算题、单项选择题、热力学与动力学题，对应第 16、17 章。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{章节覆盖矩阵}
+
+\begin{table}[H]
+\centering
+\caption{课程材料与学习资料章节的覆盖关系}
+\small
+\begin{tabularx}{\textwidth}{@{}L{30mm}L{39mm}Y@{}}
+\toprule
+\textbf{资料章节} & \textbf{主要来源} & \textbf{覆盖要点与补充说明} \\
+\midrule
+第 1 章 电化学体系与界面 & 通用电化学教材；\texttt{40897724} 界面与传递章节 & 原电池/电解池、法拉第定律、双电层、三电极、参比电极、过电位。输入材料未单列界面模型，按通用教材口径补齐。 \\
+第 2 章 电化学热力学 & \texttt{40897724} 第 2 章；燃料电池热力学 & Nernst、温度/压力系数、标准电极电势、浓差电池、Pourbaix 图。 \\
+第 3 章 电极动力学 & \texttt{40897724} 第 3 章；燃料电池反应动力学 & Butler--Volmer、Tafel、$j_0$、$\alpha$、火山图、ORR/HOR 差异。 \\
+第 4 章 传质、极化与表征 & \texttt{40897724} 第 4--7 章；燃料电池简介 & Fick/Nernst--Planck、极限电流、欧姆/浓差极化、EIS、CV、模型。 \\
+第 5 章 电池性能指标与测试 & 通用电池教材 & 容量、比容量、能量/功率密度、C-rate、效率、SOC/DOD、Ragone、测试方法。输入 PDF 未包含电池课件，按通用口径整理。 \\
+第 6 章 一次与二次电池体系 & 通用电池教材 & 碱性锌锰、锌空气、铅酸、Ni--Cd、Ni--MH、液流电池、钠离子。 \\
+第 7 章 锂离子电池原理与材料 & 通用电池教材 & 摇椅机理、SEI、LCO/NMC/NCA/LFP/LMO、石墨/LTO/Si/Li、电解液与隔膜。典型值标注口径。 \\
+第 8 章 电池衰减、安全与新型体系 & 通用电池教材 & 衰减机制、热失控、滥用、BMS、回收、固态/锂硫/锂空气/钠电。 \\
+第 9 章 燃料电池概述与类型 & \texttt{燃料电池简介-第一章}；\texttt{40897724} 第 1、8、9 章 & 原理、优缺点、五类电池、PEMFC/SOFC、应用。 \\
+第 10 章 燃料电池热力学 & \texttt{燃料电池热力学-第二章}；\texttt{40897724} 第 2 章 & $\Delta G=-nFE$、Nernst、温度/压力效应、HHV/LHV、效率、热平衡、可逆电解。 \\
+第 11 章 燃料电池动力学与极化 & \texttt{燃料电池反应动力学-第三章}；\texttt{40897724} 第 3、7、9 章 & BV、Tafel、ORR/HOR、TPB、Sabatier、极化损失与诊断。 \\
+第 12 章 传质、水热管理与系统 & \texttt{40897724} 第 4--6、10--14 章；燃料电池简介 & 扩散层、极限电流、水管理、热管理、电堆、燃料处理、系统效率。 \\
+第 13 章 氢的性质与制氢 & \texttt{氢能源材料与器件}；\texttt{储氢材料} 开头 & 水分解热力学、热化学循环、ALK/PEM/AEM/SOEC、光催化、法拉第效率。 \\
+第 14 章 储氢材料与热力学 & \texttt{储氢材料}；\texttt{氢能源材料与器件} & 压缩/液氢/固态储氢、合金分类、PCT、滞后、van't Hoff、应用。 \\
+第 15 章 氢能器件、输运与安全 & \texttt{氢能源材料与器件}；\texttt{储氢材料} & 电解槽器件、储氢容器、加氢站、输运、安全。 \\
+第 16--17 章 题库 2026 & \texttt{题库2026} & 全部题目整理为 T01--T32，含题干规范化、解答、易错点与计算。 \\
+附录 A--G & 全书汇总 & 公式总表、复习速查、覆盖矩阵与资料索引、人名索引、名词索引、PPT 补遗、PPT 全内容覆盖核对。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{题库覆盖说明}
+
+题库 2026 的题目在正文中统一编号为 T01--T32，其中既有原卷印刷题号（如 1--11、2.1--2.5、3.1--3.5）的题目，也有原卷未编号的补充题与选择题。第 16 章开头的对照表列出每个编号的主题与题型；第 16 章覆盖 T01--T21，第 17 章覆盖 T22--T32。选择题 T14--T19 的图示均按原题给出的电池结构重述关键信息，解答逐项核对了电极名称、电子/离子迁移方向、电极反应与气体体积条件。
+
+\begin{keybox}[复现与核验]
+\begin{itemize}
+  \item 原始 PDF 与转换产物分别位于 \texttt{source\_pdf/} 与 \texttt{source/}，转换日志位于 \texttt{work/mineru\_convert.log}。
+  \item 编译命令：在 \texttt{latex/} 目录运行两遍 \texttt{xelatex -interaction=nonstopmode -halt-on-error main.tex}；交叉引用与目录稳定后检查 \texttt{main.log} 中的错误、未定义引用与显著版面溢出。
+  \item 覆盖检查：运行 \texttt{python scripts/check\_coverage.py} 检查 T01--T32 全部出现在题库章节、第 1--17 章文件齐全、\texttt{main.tex} 的输入文件存在。
+  \item 图件均为 TikZ/PGFPlots 源码，不依赖外部图片；图中数值如为示意或典型值，在图注或读图要点中说明。
+\end{itemize}
+\end{keybox}
+
+\section{主题索引（按章速查）}
+
+本表按主题列出高频概念、所在章与起始页，便于快速定位章节；逐词检索使用附录 E 名词索引。页码为该章起始页；查阅时可先翻到对应章，再用章节标题或页眉定位具体小节。
+
+{\small
+\begin{longtable}{@{}L{55mm}L{32mm}L{14mm}L{55mm}@{}}
+\toprule
+\textbf{术语} & \textbf{所在位置} & \textbf{页} & \textbf{关键词提示} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{术语} & \textbf{所在位置} & \textbf{页} & \textbf{关键词提示} \\
+\midrule
+\endhead
+法拉第定律 & 第~\ref{ch:01}~章 & \pageref{ch:01} & $Q=It=nF\xi$，电流效率 \\
+双电层与零电荷电位 & 第~\ref{ch:01}~章 & \pageref{ch:01} & Helmholtz、Gouy--Chapman、Stern \\
+三电极与参比电极 & 第~\ref{ch:01}~章 & \pageref{ch:01} & SHE、SCE、Ag/AgCl、$iR$ 补偿 \\
+Nernst 方程 & 第~\ref{ch:02}~章 & \pageref{ch:02} & 活度、反应商、温度系数 \\
+标准电极电势 & 第~\ref{ch:02}~章 & \pageref{ch:02} & 还原方向、电池电动势 \\
+Pourbaix 图 & 第~\ref{ch:02}~章 & \pageref{ch:02} & 水稳定区、析氢/析氧线 \\
+Butler--Volmer 方程 & 第~\ref{ch:03}~章 & \pageref{ch:03} & 活化过电位、传递系数 \\
+交换电流密度 $j_0$ & 第~\ref{ch:03}~章 & \pageref{ch:03} & 催化、ECSA、活性位 \\
+Tafel 方程 & 第~\ref{ch:03}~章 & \pageref{ch:03} & 斜率 $b$、截距 $a$、$j_0=10^{-a/b}$ \\
+Sabatier 火山图 & 第~\ref{ch:03}~章 & \pageref{ch:03} & 吸附强度、火山顶点 \\
+Fick 定律与 Nernst--Planck & 第~\ref{ch:04}~章 & \pageref{ch:04} & 扩散、迁移、对流 \\
+极限电流密度 & 第~\ref{ch:04}~章 & \pageref{ch:04} & 扩散层、浓差极化 \\
+电化学阻抗谱 & 第~\ref{ch:04}~章 & \pageref{ch:04} & Nyquist、$R_s$、$R_{ct}$、Warburg \\
+循环伏安 & 第~\ref{ch:04}~章 & \pageref{ch:04} & 峰电流、可逆性、电容 \\
+比容量与比能量 & 第~\ref{ch:05}~章 & \pageref{ch:05} & 质量口径、全电池口径 \\
+C-rate 与 SOC & 第~\ref{ch:05}~章 & \pageref{ch:05} & 倍率、荷电状态、DOD \\
+Ragone 图 & 第~\ref{ch:05}~章 & \pageref{ch:05} & 比能量--比功率 \\
+库仑效率与能量效率 & 第~\ref{ch:05}~章 & \pageref{ch:05} & 充放电电量/能量比 \\
+铅酸电池 & 第~\ref{ch:06}~章 & \pageref{ch:06} & 硫酸电解液、负极硫酸盐化 \\
+镍氢电池 & 第~\ref{ch:06}~章 & \pageref{ch:06} & 储氢合金负极、混合动力 \\
+液流电池 & 第~\ref{ch:06}~章 & \pageref{ch:06} & 能量/功率解耦、全钒 \\
+锂离子电池摇椅机理 & 第~\ref{ch:07}~章 & \pageref{ch:07} & 嵌锂/脱锂、正负极材料 \\
+SEI 膜 & 第~\ref{ch:07}~章 & \pageref{ch:07} & 首次效率、不可逆容量 \\
+正极材料 LCO/NMC/LFP & 第~\ref{ch:07}~章 & \pageref{ch:07} & 电压、容量、热稳定性 \\
+石墨与硅负极 & 第~\ref{ch:07}~章 & \pageref{ch:07} & 372/3579 mAh/g、体积膨胀 \\
+析锂与死锂 & 第~\ref{ch:08}~章 & \pageref{ch:08} & 快充、低温、负极电位 \\
+热失控 & 第~\ref{ch:08}~章 & \pageref{ch:08} & SEI 分解、隔膜收缩、正极释氧 \\
+固态电池与钠离子电池 & 第~\ref{ch:08}~章 & \pageref{ch:08} & 界面阻抗、资源与成本 \\
+燃料电池工作原理 & 第~\ref{ch:09}~章 & \pageref{ch:09} & 直接电化学转换、四步骤 \\
+PEMFC/SOFC 比较 & 第~\ref{ch:09}~章 & \pageref{ch:09} & \ce{H+}/\ce{O^{2-}} 载流子、温度 \\
+燃料电池极化曲线 & 第~\ref{ch:09}~章 & \pageref{ch:09} & 活化/欧姆/浓差三区域 \\
+可逆电压与 Nernst 修正 & 第~\ref{ch:10}~章 & \pageref{ch:10} & $\Delta G=-nFE$、温度/压力系数 \\
+HHV/LHV 与效率 & 第~\ref{ch:10}~章 & \pageref{ch:10} & 液态水/水蒸气、三项连乘 \\
+热中和电压与热平衡 & 第~\ref{ch:10}~章 & \pageref{ch:10} & $E_H\approx1.48\ \mathrm V$、产热 \\
+可逆电解模式 & 第~\ref{ch:10}~章 & \pageref{ch:10} & 电解效率、往返效率 \\
+活化极化与 Tafel & 第~\ref{ch:11}~章 & \pageref{ch:11} & ORR/HOR、60 mV/decade \\
+三相界面 TPB & 第~\ref{ch:11}~章 & \pageref{ch:11} & 电子/离子/气相三相交汇 \\
+欧姆与浓差极化 & 第~\ref{ch:11}~章 & \pageref{ch:11} & ASR、极限电流、水淹 \\
+扩散层与流场 & 第~\ref{ch:12}~章 & \pageref{ch:12} & 传质、压降、排水 \\
+水管理与热管理 & 第~\ref{ch:12}~章 & \pageref{ch:12} & 膜干、淹水、冷却 \\
+燃料处理与重整 & 第~\ref{ch:12}~章 & \pageref{ch:12} & 重整、水煤气变换、CO 去除 \\
+水分解热力学 & 第~\ref{ch:13}~章 & \pageref{ch:13} & 1.23 V、1.48 V、$\Delta H=\Delta G+T\Delta S$ \\
+碱性/PEM/AEM/SOEC 电解 & 第~\ref{ch:13}~章 & \pageref{ch:13} & 电解质、载流子、温度、能耗 \\
+光催化制氢 & 第~\ref{ch:13}~章 & \pageref{ch:13} & 带隙、价带/导带、Z 型体系 \\
+PCT 曲线与滞后 & 第~\ref{ch:14}~章 & \pageref{ch:14} & 平台压、$\alpha/\beta$ 相、滞后 \\
+van't Hoff 关系 & 第~\ref{ch:14}~章 & \pageref{ch:14} & $\ln p$--$1/T$、$\Delta H_{\mathrm{des}}$ \\
+金属氢化物储氢 & 第~\ref{ch:14}~章 & \pageref{ch:14} & AB5、AB、镁系、配位氢化物 \\
+高压/液氢/固态储氢 & 第~\ref{ch:14}~章 & \pageref{ch:14} & I--IV 型瓶、蒸发损失、体积密度 \\
+电解槽与膜电极 & 第~\ref{ch:15}~章 & \pageref{ch:15} & 催化层、扩散层、双极板 \\
+加氢站与氢安全 & 第~\ref{ch:15}~章 & \pageref{ch:15} & 泄漏、可燃范围、氢脆 \\
+\bottomrule
+\end{longtable}
+}
+
+\section{符号索引}
+
+{\small
+\begin{longtable}{@{}L{20mm}L{54mm}L{62mm}L{22mm}@{}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{首次或主要出现} & \textbf{所在章} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{首次或主要出现} & \textbf{所在章} \\
+\midrule
+\endhead
+$F$ & 法拉第常数 & 法拉第定律、$\Delta G=-nFE$ & 第~\ref{ch:01}~章 \\
+$Q$, $I$, $j$ & 电量、电流、电流密度 & 法拉第定律与电极动力学 & 第~\ref{ch:01}~章 \\
+$E$, $E^{\ominus}$ & 电极电势、标准电极电势、电池电动势 & Nernst 方程、电池电动势 & 第~\ref{ch:02}~章 \\
+$\Delta G$, $\Delta H$, $\Delta S$ & 吉布斯自由能变、焓变、熵变 & 自发性、可逆电压、效率 & 第~\ref{ch:02}~章 \\
+$Q$（反应商） & 活度反应商 & Nernst 方程 & 第~\ref{ch:02}~章 \\
+$j_0$ & 交换电流密度 & Butler--Volmer 方程与催化 & 第~\ref{ch:03}~章 \\
+$\alpha$ & 传递系数 & Butler--Volmer 与 Tafel & 第~\ref{ch:03}~章 \\
+$\eta$ & 过电位 & 活化、欧姆、浓差极化 & 第~\ref{ch:04}~章 \\
+$R_{ct}$, $C_{\mathrm{dl}}$ & 电荷转移电阻、双电层电容 & EIS 等效电路 & 第~\ref{ch:04}~章 \\
+$ASR$ & 面积比电阻 & 欧姆损失 & 第~\ref{ch:04}~章 \\
+$q$, $w$, $u$ & 比容量、比能量、能量密度 & 电池性能指标 & 第~\ref{ch:05}~章 \\
+$C_{\mathrm{rate}}$ & 充放电倍率 & 倍率与时间换算 & 第~\ref{ch:05}~章 \\
+$\mathrm{SOC}$, $\mathrm{DOD}$ & 荷电状态、放电深度 & 电池状态定义 & 第~\ref{ch:05}~章 \\
+$E_{\mathrm{cell}}$, $V$ & 电池电动势、工作电压 & 电池与燃料电池 & 第~\ref{ch:05}~章 \\
+$\varepsilon_{\mathrm{th}}$ & 热力学效率 & $\Delta G/\Delta H$ & 第~\ref{ch:10}~章 \\
+$\lambda$ & 化学计量比（供料/理论） & 燃料利用率与热平衡 & 第~\ref{ch:10}~章 \\
+$E_H$ & 热中和电压 & 燃料电池热平衡 & 第~\ref{ch:10}~章 \\
+$j_L$ & 极限电流密度 & 浓差极化与传质 & 第~\ref{ch:04}~章 \\
+$\mathrm{FE}$ & 法拉第效率 & 电解水与电合成 & 第~\ref{ch:13}~章 \\
+$w_{\mathrm{H2}}$ & 储氢质量分数 & 储氢材料评价 & 第~\ref{ch:14}~章 \\
+$p_{\mathrm{eq}}$ & 平台平衡压力 & PCT 与 van't Hoff & 第~\ref{ch:14}~章 \\
+$\Delta H_{\mathrm{des}}$ & 脱氢焓变 & van't Hoff 斜率 & 第~\ref{ch:14}~章 \\
+\bottomrule
+\end{longtable}
+}

@@ -1,0 +1,305 @@
+\colorlet{MainColor}{Part3}
+\chapter{燃料电池传质、水热管理与系统}
+\label{ch:12}
+
+\begin{keybox}
+\begin{itemize}
+  \item 反应物经流场板与气体扩散层（GDL）输运至催化层，产物与多余反应物经流场排出；多孔介质有效扩散系数 $D_{\mathrm{eff}}<D$。
+  \item 费克定律与极限电流密度：$j_{\mathrm L}=n_eFD_{\mathrm{eff}}c_{\mathrm b}/\delta$；浓差过电位 $\eta_{\mathrm{conc}}=-\dfrac{RT}{n_eF}\ln\left(1-j/j_{\mathrm L}\right)$。
+  \item PEMFC 水管理有两类失效：膜干涸使质子电导率下降、欧姆损失增大；阴极水淹堵塞 GDL 孔隙、浓差损失增大。对策为加湿、疏水 GDL、微孔层与流场优化。
+  \item SOFC 高温带来快动力学与燃料灵活性，也带来材料热膨胀失配、密封与热循环问题；热量需由过量空气、内部重整与冷却系统带走。
+  \item 单电池电压约 0.6--0.8 V，电堆串联升压；燃料处理（重整、水煤气变换、CO 净化）与辅助部件决定系统净效率。
+  \item 主要损失包括活化、欧姆、浓差与燃料穿透/内部电流，诊断时结合 $i$-$V$ 分区、EIS、Tafel 图与极限电流实验。
+\end{itemize}
+\end{keybox}
+
+\section{反应物输运：扩散层、流场与极限电流}
+
+燃料电池的反应物以气相进入流场板，穿过气体扩散层（gas diffusion layer，GDL）到达催化层，在 TPB 处反应；产物水与未反应气体经 GDL 返回流场排出。流场板均匀分配气体并支撑 GDL，GDL 导气、导电、导热并保护催化层。多孔介质传质以扩散为主（大电流时伴随对流），一维稳态扩散由费克第一定律描述：
+\begin{formulabox}[费克定律、有效扩散与极限电流]
+\begin{equation}
+  N_A=-D_{\mathrm{eff}}\frac{\dd c_A}{\dd x},\qquad
+  D_{\mathrm{eff}}=D\,\frac{\varepsilon}{\tau}\approx D\,\varepsilon^{1.5},\qquad
+  j_{\mathrm L}=n_eF\frac{D_{\mathrm{eff}}c_{\mathrm b}}{\delta}.
+  \label{eq:ch12-fick}
+\end{equation}
+适用条件：恒温、准稳态、稀组分、忽略反应物迁移（电迁移）与压力驱动的整体流动；扩散层厚度 $\delta$ 内浓度近似线性。$N_A$ 为摩尔通量（mol\,m$^{-2}$\,s$^{-1}$），$D_{\mathrm{eff}}$ 为有效扩散系数（m$^2$\,s$^{-1}$），$\varepsilon$ 为孔隙率，$\tau\approx\varepsilon^{-0.5}$ 为曲折度（Bruggeman 关系），$c_{\mathrm b}$ 为流道侧本体浓度（mol\,m$^{-3}$），$n_e$ 为反应物还原半反应的电子数（$\mathrm{O_2}$ 取 4，$\mathrm{H_2}$ 取 2）。$c_{\mathrm s}\to0$ 时的电流密度即极限电流密度 $j_{\mathrm L}$。
+\end{formulabox}
+
+当电极表面反应物浓度 $c_{\mathrm s}$ 低于本体浓度 $c_{\mathrm b}$ 时产生浓差过电位。由 $j/j_{\mathrm L}=1-c_{\mathrm s}/c_{\mathrm b}$ 与能斯特方程 $E=E_{\mathrm b}+\frac{RT}{n_eF}\ln(c_{\mathrm s}/c_{\mathrm b})$（阴极），得
+\begin{formulabox}[浓差过电位]
+\begin{equation}
+  \eta_{\mathrm{conc}}=E_{\mathrm b}-E=\frac{RT}{n_eF}\ln\frac{c_{\mathrm b}}{c_{\mathrm s}}
+  =-\frac{RT}{n_eF}\ln\left(1-\frac{j}{j_{\mathrm L}}\right).
+  \label{eq:ch12-conc}
+\end{equation}
+适用条件：阴极反应物扩散控制、无其他极化混淆、$j<j_{\mathrm L}$、线性扩散层模型；$\eta_{\mathrm{conc}}$ 取正值。$j\ll j_{\mathrm L}$ 时 $\eta_{\mathrm{conc}}\approx (RT/(n_eF))(j/j_{\mathrm L})$ 很小；$j\to j_{\mathrm L}$ 时对数发散，电压急剧坠落。对 $\mathrm{O_2}$（$n_e=4$），$298.15\ \mathrm{K}$ 时 $RT/(4F)=6.42\times10^{-3}\ \mathrm{V}$，$j=0.9j_{\mathrm L}$ 时 $\eta_{\mathrm{conc}}=14.8\ \mathrm{mV}$，$j=0.99j_{\mathrm L}$ 时升至 29.6 mV。
+\end{formulabox}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,>=Stealth,x=1cm,y=1cm]
+\fill[Signal!8] (0,2.2) rectangle (5.2,3.2);
+\draw[Ink!45] (0,2.2) rectangle (5.2,3.2);
+\node at (2.6,2.7) {流场板与流道（气体分配）};
+\fill[Part2!25] (0,1.25) rectangle (5.2,2.0);
+\draw[Ink!45] (0,1.25) rectangle (5.2,2.0);
+\node at (2.6,1.62) {气体扩散层 GDL（100--400 $\mu$m）};
+\fill[Part2!45] (0,0.75) rectangle (5.2,1.1);
+\draw[Ink!45] (0,0.75) rectangle (5.2,1.1);
+\node at (2.6,0.925) {催化层（10--50 $\mu$m）};
+\fill[Part3!16] (0,0.0) rectangle (5.2,0.6);
+\draw[Ink!45] (0,0.0) rectangle (5.2,0.6);
+\node at (2.6,0.3) {电解质膜（离子横向传导）};
+\draw[->,line width=0.9pt,draw=Part3] (0.45,3.58) -- (0.45,3.02);
+\node[above,text=Part3] at (0.45,3.58) {$\mathrm{O_2}$/空气};
+\draw[->,line width=0.9pt,draw=Warn] (0.45,2.86) -- (0.45,0.70);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=4.8cm,
+  xmin=0,xmax=1,ymin=0,ymax=1.12,
+  xlabel={距表面位置 $x/\delta$},ylabel={$c/c_{\mathrm b}$},
+  title={(b) 扩散层内浓度分布},
+  title style={font=\small\bfseries\sffamily},
+  tick label style={font=\scriptsize},label style={font=\small},
+  grid=major,grid style={draw=Rule!55},
+  legend style={at={(0.03,0.97)},anchor=north west,font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1},
+  legend cell align=left
+]
+\addplot[Part3,domain=0:1,samples=2] {1};
+\addlegendentry{$j=0$}
+\addplot[Signal,domain=0:1,samples=2] {1-0.5*x};
+\addlegendentry{$j=0.5j_{\mathrm L}$}
+\addplot[Warn,domain=0:1,samples=2] {1-0.9*x};
+\addlegendentry{$j=0.9j_{\mathrm L}$}
+\addplot[Warn!70!black,dashed,domain=0:1,samples=2] {1-0.99*x};
+\addlegendentry{$j=0.99j_{\mathrm L}$}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{（a）燃料电池流场板、气体扩散层、催化层与电解质膜的层状结构示意；（b）线性扩散层模型中不同电流密度下的反应物浓度分布，$x=0$ 为流道侧、$x=\delta$ 为催化层表面。$j/j_{\mathrm L}=1$ 时表面浓度降为零、电流达到极限。}
+\label{fig:ch12-transport}
+\end{figure}
+
+\begin{readingbox}[读图要点]\small
+图 (a) 中气体沿流场板流动、沿厚度方向扩散进入催化层，离子在膜内沿横向传导，电子经 GDL 与双极板收集；两类传质方向相互垂直，流场设计需兼顾压降与均匀性。图 (b) 中电流越大，浓度梯度越陡、表面浓度越低；四条直线的斜率绝对值等于 $j/j_{\mathrm L}$，与 $j$ 成正比。大电流下电压的急剧下降对应表面浓度逼近零；实际电池中水淹会减小有效孔隙率与 $D_{\mathrm{eff}}$，使 $j_{\mathrm L}$ 显著降低，浓差损失提前出现。
+\end{readingbox}
+
+\begin{examplebox}[例题：极限电流密度与浓差过电位]
+阴极 $D_{\mathrm{eff}}=2.0\times10^{-6}\ \mathrm{m^2\,s^{-1}}$，$c_{\mathrm b}=5.0\ \mathrm{mol\,m^{-3}}$，$\delta=5.0\times10^{-4}\ \mathrm{m}$。求 $\mathrm{O_2}$ 还原的 $j_{\mathrm L}$ 及 298.15 K、$j=0.70\ \mathrm{A\,cm^{-2}}$ 时的 $\eta_{\mathrm{conc}}$。\\
+解：$n_e=4$，$j_{\mathrm L}=n_eFD_{\mathrm{eff}}c_{\mathrm b}/\delta=4\times96485\times2.0\times10^{-6}\times5.0/(5.0\times10^{-4})=7.72\times10^3\ \mathrm{A\,m^{-2}}=0.772\ \mathrm{A\,cm^{-2}}$。$j/j_{\mathrm L}=0.907$，$\eta_{\mathrm{conc}}=-\frac{RT}{4F}\ln(1-0.907)=6.42\times10^{-3}\times2.375=15\ \mathrm{mV}$。单位核对：$D_{\mathrm{eff}}c_{\mathrm b}/\delta$ 为 $\mathrm{mol\,m^{-2}\,s^{-1}}$，乘 $n_eF$ 得 $\mathrm{A\,m^{-2}}$，除以 $10^4$ 得 $\mathrm{A\,cm^{-2}}$。参数为教学示意值。
+\end{examplebox}
+
+\section{PEMFC 水管理：膜干涸与阴极水淹}
+
+PEMFC 的质子交换膜依靠亲水磺酸基团吸水形成质子通道，质子电导率对含水量高度敏感。膜内水量由三种过程共同决定：阴极氧还原持续生成水；质子从阳极迁往阴极时以电渗拖曳（electro-osmotic drag）携带水分子同向移动（充分水合的 Nafion 在常温附近约每个质子拖曳 2.5 个水分子）；阴极水浓度高于阳极时，水通过反扩散（back diffusion）由阴极返回阳极。净水输运方向随电流密度、膜厚、进气湿度与两侧压差而变化。
+
+水量失衡导致两类失效。膜干涸（membrane drying）发生在进气干燥、温度偏高或电流密度大（电渗拖曳强）时：阳极侧膜含水量下降，质子电导率下降、欧姆损失增大，局部干燥还会引起膜缩胀与机械裂纹。阴极水淹（flooding）发生在电流密度大、温度偏低或加湿过度时：液态水堵塞阴极 GDL 与催化层孔隙，降低有效扩散系数并覆盖活性位点，浓差损失迅速增大，流道内液滴还会造成两相流不稳定与局部缺气。图~\ref{fig:ch12-water} 给出 PEMFC 水输运路径。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,>=Stealth,x=1cm,y=1cm]
+\fill[Part3!7] (0,0.6) rectangle (2.4,4.1);
+\draw[Ink!45] (0,0.6) rectangle (2.4,4.1);
+\node[align=center] at (1.2,3.55) {阳极流道\\加湿 $\mathrm{H_2}$};
+\fill[Part2!22] (2.55,0.5) rectangle (3.25,4.2);
+\draw[Ink!45] (2.55,0.5) rectangle (3.25,4.2);
+\node[rotate=90,align=center] at (2.9,2.35) {阳极催化层};
+\fill[Part3!15] (3.4,0.45) rectangle (5.2,4.25);
+\draw[Ink!45] (3.4,0.45) rectangle (5.2,4.25);
+\node[anchor=south,align=center] at (4.3,4.28) {质子交换膜};
+\fill[Part2!22] (5.35,0.5) rectangle (6.05,4.2);
+\draw[Ink!45] (5.35,0.5) rectangle (6.05,4.2);
+\node[rotate=90,align=center] at (5.7,2.35) {阴极催化层};
+\fill[Signal!8] (6.2,0.6) rectangle (8.6,4.1);
+\draw[Ink!45] (6.2,0.6) rectangle (8.6,4.1);
+\node[align=center] at (7.4,3.55) {阴极流道\\加湿空气};
+\draw[->,line width=0.9pt,draw=Part3] (2.0,4.55) -- (2.55,4.55);
+\node[above,text=Part3] at (2.28,4.58) {$\mathrm{H_2}$};
+\draw[->,line width=0.9pt,draw=Signal!80!black] (8.55,4.55) -- (6.15,4.55);
+\node[above,text=Signal!80!black] at (7.3,4.58) {$\mathrm{O_2}$/空气};
+\draw[->,line width=0.9pt,draw=Part3] (3.55,2.75) -- (5.05,2.75);
+\node[above,text=Part3,align=center] at (4.3,2.78) {$\mathrm{H^+}$};
+\draw[->,line width=1.0pt,draw=Warn] (4.85,2.15) -- (3.75,2.15);
+\node[below,text=Warn] at (4.3,2.08) {电渗拖曳 $\mathrm{H_2O}$};
+\draw[->,line width=1.0pt,draw=Signal!80!black] (3.75,1.35) -- (4.85,1.35);
+\node[below,text=Signal!80!black] at (4.3,1.28) {反扩散 $\mathrm{H_2O}$};
+\node[align=center,text=Warn] at (7.4,1.55) {阴极：生成 $\mathrm{H_2O}$};
+\draw[->,line width=0.9pt,draw=Muted] (6.9,0.55) -- (6.9,-0.12);
+\draw[->,line width=0.9pt,draw=Muted] (1.0,0.55) -- (1.0,-0.12);
+\node[below,text=Muted] at (6.9,-0.12) {排水（过量空气携带）};
+\node[below,text=Muted] at (1.0,-0.12) {尾气};
+\end{tikzpicture}
+\caption{PEMFC 水输运路径示意：阳极加湿、阴极生成水，质子迁移伴随电渗拖曳将水由阳极带向阴极，浓度梯度驱动水由阴极反扩散回阳极。两侧水量平衡决定膜干涸或阴极水淹的倾向。}
+\label{fig:ch12-water}
+\end{figure}
+
+\begin{readingbox}[读图要点]\small
+电渗拖曳由阳极指向阴极，随电流密度增大而增强；反扩散由阴极指向阳极，随膜两侧含水量差增大而增强，薄膜有利于反扩散。低电流时产水少、反扩散占优，阳极易干涸；高电流时电渗拖曳与阴极产水同时增大，阴极易水淹。水管理需按电流密度动态调节进气湿度、温度与流量，固定加湿量难以兼顾全工况。
+\end{readingbox}
+
+水管理的工程措施包括：对阳极与阴极进气加湿（鼓泡或膜加湿器）；采用薄质子交换膜增强反扩散并降低欧姆电阻；对 GDL 作聚四氟乙烯（PTFE）疏水处理并加入微孔层（microporous layer，MPL）促进排液；优化流场（蛇形、平行或交指流场）与气体流量，利用过量空气吹扫液滴；控制工作温度与压力。水管理存在权衡：升温降湿有利于排液却增大膜干涸风险，降温加湿有利于膜水合却诱发水淹。
+
+\begin{table}[H]
+\centering
+\caption{PEMFC 与 SOFC 关键部件、材料与要求对比}
+\label{tab:ch12-materials}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{19mm}YY@{}}
+\toprule
+\textbf{部件} & \textbf{PEMFC（约 80\,$^\circ$C，酸性膜）} & \textbf{SOFC（600--1000\,$^\circ$C，氧化物陶瓷）} \\
+\midrule
+阳极 & Pt/C 纳米催化剂与离子聚合物，碳纸/碳布 GDL；要求高活性面积、良好电子与质子通路、抗 CO 中毒 & Ni--YSZ 金属陶瓷；要求高电子与离子混合电导、足够孔隙率、对 $\mathrm{H_2}$/CO/$\mathrm{CH_4}$ 氧化与重整有活性、抗积碳与抗硫 \\
+电解质 & Nafion 等全氟磺酸膜；要求高质子电导率、低电子电导与气体渗透、化学稳定、充分水合、薄层 & YSZ（$\mathrm{Y_2O_3}$ 稳定 $\mathrm{ZrO_2}$，常为 6--10\% $\mathrm{Y_2O_3}$ 掺杂）；要求致密无孔、高 $\mathrm{O^{2-}}$ 电导率、低电子电导、薄层、两侧气氛稳定 \\
+阴极 & Pt/C 或 Pt 合金/C；要求高 ORR 活性、抗水淹、长期稳定 & $\mathrm{La_{1-x}Sr_xMnO_3}$（LSM）或 LSCF 等钙钛矿；要求高 ORR 活性、高电子与离子电导、多孔、与电解质化学相容 \\
+双极板/连接体 & 石墨或表面改性金属；要求高电导、耐腐蚀、低接触电阻、低成本 & 掺杂铬酸镧或耐高温合金；要求高温抗氧化、与相邻陶瓷热膨胀匹配 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{readingbox}[读表要点]\small
+PEMFC 在低温酸性含水膜中运行，材料围绕质子传导、ORR 动力学与耐酸性选择；SOFC 在高温氧化/还原气氛中运行，材料围绕氧离子传导、热膨胀匹配与高温化学稳定性选择。两类电极均要求高活性、高电导、高孔隙率、化学与热稳定及与相邻部件匹配。
+\end{readingbox}
+
+\section{SOFC 高温材料与热管理}
+
+SOFC 的 YSZ 在高温下传导 $\mathrm{O^{2-}}$，膜致密气密；阳极为多孔 Ni--YSZ 金属陶瓷（Ni 提供电子传导与催化，YSZ 提供氧离子通路并抑制镍烧结）；阴极为多孔钙钛矿（LSM、LSCF），兼具电子与离子传导以扩大 TPB。高温使 ORR 与燃料氧化动力学快、无需贵金属，CO 可直接作燃料、甲烷可在阳极内部重整，余热品位高可用于重整或联合循环；限制在于高温密封、启停与热循环热应力、连接体铬挥发与阴极中毒、硫中毒与碳结焦，以及启动时间较长。
+
+SOFC 的热管理目标是维持电堆温度均匀并避免局部热点。按式~\eqref{eq:ch10-heat}，产热功率为 $\dot P_{\mathrm h}=(\lambda E_H-V)i$，其中 $E_H\approx1.482\ \mathrm{V}$；提高电压 $V$ 或降低空气过量系数均可减少产热，但空气过量系数过低会导致温度分布不均。高温电堆的散热温差大，余热可用于甲烷蒸汽重整 $\ce{CH4 + H2O -> CO + 3H2}$（吸热）与水煤气变换 $\ce{CO + H2O -> CO2 + H2}$，实现内部重整；低温 PEMFC 的余热温度仅 60--80\,$^\circ$C，与环境温差小，散热器体积大，需依靠冷却液循环与散热翅片。
+
+\begin{examplebox}[例题：电堆产热与热管理负荷]
+电堆输出 1.00 kW，$V=0.70\ \mathrm{V}$，$\lambda=1.2$，取 $E_H=1.482\ \mathrm{V}$。求电流、产热功率与 HHV 基准发电效率。\\
+解：$i=P/V=1.43\times10^3\ \mathrm{A}$；$\dot P_{\mathrm h}=(\lambda E_H-V)i=(1.2\times1.482-0.70)\times1.43\times10^3=1.54\times10^3\ \mathrm{W}$。输入 $\dot P_{\mathrm{in}}=1.00+1.54=2.54\ \mathrm{kW}$，$\eta_{\mathrm{HHV}}=1.00/2.54=39.4\%$。产热高于电功率，冷却系统须带走这部分热量；SOFC 中余热可供给吸热重整反应。
+\end{examplebox}
+
+\section{电堆、燃料处理与系统效率}
+
+单电池电压仅约 0.6--0.8 V，实际应用需要把多节单电池串联成电堆（stack）。相邻单电池之间由双极板（bipolar plate）连接：它把一节电池的阳极与下一节电池的阴极电学串联，同时在两侧加工流道分配燃料与空气。电堆输出电压与功率为
+\begin{formulabox}[电堆串联关系]
+\begin{equation}
+  V_{\mathrm{stack}}=N\,V_{\mathrm{cell}},\qquad
+  I_{\mathrm{stack}}=I_{\mathrm{cell}}=jA,\qquad
+  P_{\mathrm{stack}}=N\,jA\,V_{\mathrm{cell}},
+  \label{eq:ch12-stack}
+\end{equation}
+适用条件：$N$ 节单电池串联、各节电流相同、近似均匀分配气体与温度；$A$ 为单电池有效活性面积，$j$ 为电流密度。实际电堆中各节温度、湿度与气体组成不完全一致，需监测单电池电压防止个别电池反极；并联电堆可提高电流与功率等级。
+\end{formulabox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,>=Stealth,x=1cm,y=1cm]
+\node[anchor=west,font=\sffamily\small\bfseries] at (-1.35,3.0) {(a) 单电池串联成电堆};
+\node[draw=Part3,fill=Part3!10,rounded corners=0.8mm,minimum width=17mm,minimum height=15mm,align=center] (c1) at (0,0.85) {单电池\\1};
+\node[draw=Part3,fill=Part3!10,rounded corners=0.8mm,minimum width=17mm,minimum height=15mm,align=center] (c2) at (2.1,0.85) {单电池\\2};
+\node at (3.35,0.85) {$\cdots$};
+\node[draw=Part3,fill=Part3!10,rounded corners=0.8mm,minimum width=17mm,minimum height=15mm,align=center] (cn) at (4.6,0.85) {单电池\\$N$};
+\draw[line width=0.8pt,draw=Ink!75] (c1.west) -- (-1.0,0.85) -- (-1.0,2.30) -- (2.0,2.30);
+\draw[line width=0.8pt,draw=Ink!75] (cn.east) -- (5.9,0.85) -- (5.9,2.30) -- (3.8,2.30);
+\draw[fill=white,draw=Ink!75] (2.0,2.10) rectangle (3.8,2.50);
+\node at (2.9,2.30) {负载};
+\draw[->,line width=0.9pt,draw=Part3] (-0.95,1.55) -- (-0.95,2.10);
+\node[left,text=Part3] at (-0.95,1.82) {$\mathrm{e^-}$};
+\draw[->,line width=0.8pt,draw=Muted] (5.6,0.85) -- (5.6,1.35);
+\draw[->,line width=0.8pt,draw=Signal!80!black] (-0.7,-0.45) -- (5.5,-0.45);
+\draw[->,line width=0.8pt,draw=Signal!80!black] (5.5,-0.90) -- (-0.7,-0.90);
+\node[right,text=Signal!80!black] at (5.55,-0.45) {燃料总管};
+\node[right,text=Signal!80!black] at (5.55,-0.90) {空气总管};
+\node[below,text=Muted] at (2.3,-1.20) {$V_{\mathrm{stack}}=N V_{\mathrm{cell}}$，\quad $I_{\mathrm{stack}}=I_{\mathrm{cell}}=jA$};
+\end{tikzpicture}
+
+\vspace{1mm}
+\begin{tikzpicture}[font=\sffamily\scriptsize,>=Stealth,x=1cm,y=1cm,
+  box/.style={draw=Part3,fill=Part3!6,rounded corners=0.8mm,align=center,text width=20mm,minimum height=9mm,inner sep=1.2mm},
+  arr/.style={-{Stealth[length=2.4mm]},line width=0.8pt,draw=Muted}
+]
+\node[anchor=west,font=\sffamily\small\bfseries] at (-1.35,1.55) {(b) 燃料电池系统组成与能量流};
+\node[box] (fuel) at (0,0) {燃料\\$\mathrm{H_2}$ 或烃类};
+\node[box] (proc) at (3.1,0) {燃料处理器\\重整/变换/净化};
+\node[box] (stack) at (6.2,0) {燃料电池\\电堆};
+\node[box] (pc) at (9.3,0) {功率变换\\DC/DC、DC/AC};
+\node[box] (load) at (12.4,0) {负载};
+\node[box] (air) at (1.55,-1.48) {空气};
+\node[box] (comp) at (4.65,-1.48) {压缩机\\与加湿器};
+\node[box] (cool) at (8.6,-1.48) {冷却与水管理};
+\draw[arr] (fuel) -- (proc);
+\draw[arr] (proc) -- (stack);
+\draw[arr] (stack) -- (pc);
+\draw[arr] (pc) -- (load);
+\draw[arr] (air) -- (comp);
+\draw[arr] (comp.north) -- ++(0,0.42) -| (stack.south);
+\draw[arr,<->] (stack.south east) -- (cool.north);
+\node[below,text=Muted,font=\scriptsize] at (4.65,-2.05) {寄生功：压缩机、泵、风机、控制器};
+\node[above,text=Muted,font=\scriptsize] at (6.2,0.72) {尾气（未反应燃料、水、空气）排放};
+\end{tikzpicture}
+\caption{（a）单电池串联电堆结构示意，双极板实现电学串联与气体分配，电子经外电路由阳极流向阴极；（b）燃料电池系统组成与主要能量流，燃料处理器与空气供给属于辅助系统（balance of plant，BoP），其寄生功降低系统净输出。}
+\label{fig:ch12-stack-system}
+\end{figure}
+
+\begin{readingbox}[读图要点]\small
+图 (a) 中 $N$ 节单电池电学串联，电压相加、电流由单电池面积与电流密度决定；并联供气总管保证各节获得燃料与空气。图 (b) 中能量从燃料与空气进入，经处理、电化学反应与功率变换输出给负载；冷却与水管理维持电堆温度与水平衡，压缩机、泵与控制器消耗寄生功。系统净输出为电堆输出减去辅助功耗，因此系统效率低于电堆本身效率。
+\end{readingbox}
+
+燃料电池可使用纯氢，也可使用甲烷、甲醇等通过燃料处理器现场制氢。甲烷水蒸气重整 $\ce{CH4 + H2O -> CO + 3H2}$（强吸热，约 +206 kJ\,mol$^{-1}$）后接水煤气变换 $\ce{CO + H2O -> CO2 + H2}$（放热），再经优先氧化或甲烷化把 CO 降到约 10 ppm 以下，防止低温铂催化剂中毒；甲醇重整温度较低、CO 含量较少。SOFC 高温允许 CO 直接作燃料、甲烷在阳极内部重整，省去独立重整与 CO 净化单元，但硫仍须预先脱除。燃料处理器增加体积、热损失与压降，使系统效率低于纯氢供料。
+
+系统净效率为
+\begin{equation}
+  \eta_{\mathrm{sys}}=\frac{P_{\mathrm{net}}}{\dot n_{\mathrm{fuel}}|\Delta \hat h_{\mathrm{HHV}}|}
+  =\frac{P_{\mathrm{stack}}-P_{\mathrm{aux}}}{\dot n_{\mathrm{fuel}}|\Delta \hat h_{\mathrm{HHV}}|},
+  \label{eq:ch12-sys}
+\end{equation}
+其中 $P_{\mathrm{aux}}$ 为压缩机、泵、风机与控制器的辅助功耗。电堆输出 60 kW、辅助功耗 8 kW、燃料输入 120 kW（HHV）时，净输出 52 kW，系统净效率 $52/120=43.3\%$，比电堆毛效率 50\% 低约 6.7 个百分点。降低辅助功耗、回收余热与提高燃料利用率是提升系统效率的主要方向。
+
+\section{主要损失汇总与诊断思路}
+
+燃料电池从热力学可逆电压到实际端电压、再到系统净输出，损失可归为表~\ref{tab:ch12-loss} 所列几类。每类损失在 $i$-$V$ 曲线上的位置、对电流的依赖关系与可用的诊断手段各不相同。
+
+\begin{table}[H]
+\centering
+\caption{燃料电池主要损失、特征、诊断与改善措施汇总}
+\label{tab:ch12-loss}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}L{16mm}L{38mm}L{33mm}Y@{}}
+\toprule
+\textbf{损失类型} & \textbf{来源与 $i$-$V$ 特征} & \textbf{诊断手段} & \textbf{改善措施} \\
+\midrule
+开路损失与燃料穿透 & 燃料穿过膜、内部电流、阴极混合电位；开路电压比 $E_{\mathrm{thermo}}$ 低约 0.2 V，PEMFC 常见约 1.0 V & 测开路电压与渗透率；改变膜厚、温度与压差 & 降低渗透与压差，优化膜厚（增厚降穿透但增欧姆），减少内部电子短路 \\
+活化损失 & 电极反应活化过电位，ORR 主导；低电流区电压对数式陡降 & Tafel 图求 $j_0$、$\alpha$；改变氧分压；EIS 中频弧 & 提高本征活性（Pt 合金、高分散）、增加 TPB 与催化层位点、适度升温 \\
+欧姆损失 & 膜、电极、双极板与接触电阻；中电流区近似线性，斜率等于 ASR & EIS 高频截距、电流中断法、改变膜厚与电导率 & 减薄电解质、提高离子电导率、降低接触电阻、优化双极板 \\
+浓差损失 & GDL 与流道传质受限、产物水淹；高电流区电压急剧下降并逼近 $j_{\mathrm L}$ & 极限电流实验；改变气体流量、氧浓度、湿度；观察压降与排水 & 优化流场与 GDL/MPL 疏水性、提高孔隙率与合理孔径、适当增大空气流量、控制水管理 \\
+燃料利用与系统损失 & 化学计量因子偏大、重整与 CO 净化、辅助器件寄生功；低负荷效率下降、净效率低于电堆效率 & 流量与气体组成分析、辅助功耗测量、系统能量平衡 & 恒化学计量供料、热集成与余热回收、降低压缩机与泵功耗 \\
+毒化与长期衰减 & CO 吸附铂、硫中毒镍、碳结焦、膜降解；随时间或启停累积 & 恒电流长期测试、循环伏安、后分析表征、成分检测 & 燃料脱硫与 CO 净化、抗毒催化剂、避免局部缺气与干湿循环、控制启停策略 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{readingbox}[读表要点]\small
+开路损失决定曲线起点，活化、欧姆与浓差损失分别决定低电流段形状、中段斜率与尾段坠落位置，四类损失不能用一个等效电阻概括；系统层面的燃料利用、重整与辅助功耗进一步降低净效率。诊断可按“开路电压→低电流 Tafel 段→中段斜率→高电流尾段→EIS 与气体组成验证”的顺序缩小范围。
+\end{readingbox}
+
+诊断从曲线与实验条件入手：改变温度、压力、氧分压与气体流量，观察电压变化方向（氧分压影响 ORR 活化与氧极限电流，流量与湿度主要影响浓差损失，温度同时影响动力学、电导率与水平衡）；EIS 高频截距给出欧姆电阻，中频弧对应电荷转移，低频弧与扩散相关；电流中断法分离欧姆降。水管理问题监测阴极压降、单电池电压均匀性与排水量；毒化问题在稳定工况下恒电流长时运行并跟踪电压衰减。
+
+\begin{cautionbox}\small
+\begin{itemize}
+  \item 费克定律与 $j_{\mathrm L}$ 公式假设稀组分、线性浓度分布、忽略对流；气体浓度用 mol\,m$^{-3}$，与 mol\,L$^{-1}$ 相差 $10^3$ 倍。
+  \item $\mathrm{O_2}$ 还原取 $n_e=4$，$\mathrm{H_2}$ 氧化取 $n_e=2$，与总反应 $n=2$ 口径不同；$\eta_{\mathrm{conc}}$ 在 $j/j_{\mathrm L}=0.9$ 时仅约 15 mV，逼近 $j_{\mathrm L}$ 时对数发散，水淹会使 $j_{\mathrm L}$ 下降。
+  \item PEMFC 高电流下电渗拖曳易使阳极干涸，阴极产水与加湿过度易导致阴极水淹；SOFC 高温可容忍 CO，但仍需防硫中毒、碳结焦与连接体铬中毒。
+  \item 电堆串联电压相加、电流相同，$P_{\mathrm{stack}}=N jA V_{\mathrm{cell}}$；系统净效率须扣除辅助功耗并按统一 HHV 或 LHV 基准计算。
+  \item 本章例题的 $D_{\mathrm{eff}}$、$c_{\mathrm b}$、$\delta$ 与电堆功率为教学示意值，不代表特定产品实测数据。
+\end{itemize}
+\end{cautionbox}
+
+\begin{qbankbox}\footnotesize
+\begin{itemize}
+  \item T02 从成本、氢储运、耐久性与辅助部件作答；T07 用表~\ref{tab:ch12-loss} 四行组织答案；T09--T10 对照表~\ref{tab:ch12-materials}；T11 从催化层厚度、GDL 孔隙率、离聚物分布与流场排水说明；T32 用式~\eqref{eq:ch12-stack}、法拉第定律、$pV=nRT$ 及质量分数与密度换算。
+\end{itemize}
+\end{qbankbox}
+
+

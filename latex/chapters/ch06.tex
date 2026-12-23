@@ -1,0 +1,227 @@
+\colorlet{MainColor}{Part2}
+\chapter{一次电池与二次电池体系}\label{ch:06}
+
+一次电池的电极反应在放电后不再可逆恢复，二次电池则通过外电源驱动逆反应实现重新充电。两类体系共享同一套热力学与动力学语言，但电解液组成、电极结构、自放电路径和失效模式差异显著。本章围绕常用一次电池、铅酸、镍镉、镍氢、全钒液流与钠离子电池，比较其反应、电压、能量密度、寿命与应用边界。
+
+\begin{keybox}
+\begin{itemize}
+  \item 一次电池以碱性锌锰、锌空气和锂一次电池为代表，常用于低功率便携、长贮存与备用电源场景。
+  \item 铅酸电池的正负极放电产物均为硫酸铅，硫酸参与反应并生成水，放电时电解液浓度与密度下降。
+  \item 镍氢电池以储氢合金为负极，氢以金属氢化物形式储存；镍镉电池存在较明显的电压降低型记忆效应。
+  \item 全钒液流电池把能量存储与功率输出分别放在电解液储罐和电堆中，适合长时储能但能量密度较低。
+  \item 钠离子电池依靠 \ce{Na+} 在硬碳与层状氧化物之间的嵌入与脱出工作，资源丰富且可使用铝集流体，能量密度低于锂离子电池。
+\end{itemize}
+\end{keybox}
+
+\section{一次电池}
+
+碱性锌锰电池以锌粉为负极、\ce{MnO2} 为正极、浓 \ce{KOH} 为电解液，标称电压约 $1.5\ \mathrm{V}$。放电时锌氧化为氧化锌或锌酸根，二氧化锰还原为羟基氧化锰；反应产物可能进一步水化或转化为低价锰氧化物，实际容量受放电倍率、温度和电解液润湿影响。碱性锌锰电池成本低、自放电较小、贮存性能良好，典型质量比能量约 $100\text{--}160\ \mathrm{Wh\,kg^{-1}}$（典型范围，随尺寸与放电条件变化），广泛用于日常便携设备。
+
+\begin{formulabox}[一次电池的电极反应]
+\begin{align*}
+\text{碱性 Zn--MnO$_2$：}\quad
+& \ce{Zn + 2OH- -> ZnO + H2O + 2e-}\\
+& \ce{2MnO2 + 2H2O + 2e- -> 2MnOOH + 2OH-}\\
+& \ce{Zn + 2MnO2 + H2O -> ZnO + 2MnOOH}\\[2pt]
+\text{Zn--空气：}\quad
+& \ce{2Zn + O2 -> 2ZnO}\\
+& \text{阳极：}\ce{Zn + 4OH- -> Zn(OH)4^2- + 2e-}\\
+& \text{阴极：}\ce{O2 + 2H2O + 4e- -> 4OH-}\\[2pt]
+\text{Li--MnO$_2$：}\quad
+& \ce{Li -> Li+ + e-},\qquad \ce{MnO2 + Li+ + e- -> LiMnO2}\\[2pt]
+\text{Li--SOCl$_2$：}\quad
+& \ce{4Li + 2SOCl2 -> 4LiCl + S + SO2}
+\end{align*}
+\end{formulabox}
+
+锌空气电池以空气中的氧气为正极活性物质，理论比能量按锌计可达约 $10^3\ \mathrm{Wh\,kg^{-1}}$ 量级；实际一次电池受空气电极催化、传质、电解液碳化和功率限制，常见报道约 $300\text{--}500\ \mathrm{Wh\,kg^{-1}}$（典型范围，随结构与测试条件变化）。其开路电压约 $1.4\ \mathrm{V}$，工作电压通常更低；优势是能量密度高、成本低、使用安全，局限是功率密度低、对湿度和二氧化碳敏感、难以电化学再充。碱性电解液吸收 \ce{CO2} 生成碳酸盐会降低电导并堵塞空气电极孔道，因此锌空气电池多用于助听器、备电和一次演示器件。
+
+锂一次电池采用金属锂负极，标称电压随正极体系变化：Li--MnO$_2$ 约 $3.0\ \mathrm{V}$，Li--SOCl$_2$ 约 $3.6\ \mathrm{V}$，Li--FeS$_2$ 约 $1.5\ \mathrm{V}$。金属锂负极理论容量高、电势负，配合非水电解液可获得较高的比能量和较长的贮存寿命；Li--MnO$_2$ 典型比能量约 $200\text{--}300\ \mathrm{Wh\,kg^{-1}}$，Li--SOCl$_2$ 可更高，具体数值随封装、倍率与截止电压变化。锂一次电池的局限包括内阻随钝化层增厚而上升、大电流放电能力有限、误充或短路时存在热失控风险，以及废旧电池需专门的放电与回收处理。
+
+\section{铅酸电池}
+
+铅酸电池以海绵状铅为负极、\ce{PbO2} 为正极、硫酸水溶液为电解液，单体标称电压约 $2.0\ \mathrm{V}$，标准电动势约 $2.04\ \mathrm{V}$。放电时负极铅氧化为 \ce{PbSO4}，正极 \ce{PbO2} 还原为 \ce{PbSO4}，硫酸被消耗并生成水；充电时反应逆转，\ce{PbSO4} 分别转化为铅和 \ce{PbO2}，水被消耗并再生硫酸。
+
+\begin{formulabox}[铅酸电池反应]
+\begin{align*}
+\text{负极（放电）：}\quad & \ce{Pb + SO4^2- -> PbSO4 + 2e-}\\
+\text{正极（放电）：}\quad & \ce{PbO2 + SO4^2- + 4H+ + 2e- -> PbSO4 + 2H2O}\\
+\text{总反应：}\quad & \ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}
+\end{align*}
+\end{formulabox}
+
+放电过程中每转移 $2\ \mathrm{mol}$ 电子消耗 $2\ \mathrm{mol}$ \ce{H2SO4} 并生成 $2\ \mathrm{mol}$ \ce{H2O}，电解液硫酸浓度下降，密度由充满电时的约 $1.28\ \mathrm{g\,cm^{-3}}$ 降至放空时的约 $1.10\ \mathrm{g\,cm^{-3}}$（典型值，随温度、初始密度与电池设计变化）。工程上利用密度与开路电压估计荷电状态，但密度受硫酸分层、温度与失水影响，不能替代精确的安时积分与电压监测。实际电池采用吸液玻璃纤维隔膜（absorptive glass mat，AGM）或富液式隔板，前者吸液并固定电解液，后者需要维护补水。长期处于部分荷电状态会使负极 \ce{PbSO4} 结晶粗化，形成难逆的硫酸盐化；过充则加剧正极板栅腐蚀、析氧析氢和失水。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96,transform shape,font=\sffamily\small,>=Stealth,
+  wire/.style={draw=Ink!75,line width=0.9pt}]
+  \fill[MainColor!7,rounded corners=1.5mm] (-4.9,-1.55) rectangle (4.9,1.55);
+  \draw[Ink!60,line width=0.8pt,rounded corners=1.5mm] (-4.9,-1.55) rectangle (4.9,1.55);
+  \fill[Ink!58,rounded corners=0.5mm] (-3.7,-1.3) rectangle (-3.1,1.3);
+  \fill[MainColor!72,rounded corners=0.5mm] (3.1,-1.3) rectangle (3.7,1.3);
+  \draw[Ink!45,dashed,line width=0.8pt] (0,-1.25) -- (0,1.25);
+  \node[anchor=west,text=Ink!75,font=\sffamily\scriptsize] at (-2.8,0.95) {\ce{H2SO4} 电解液};
+  \node[text=Ink!65,font=\sffamily\scriptsize] at (0,-1.05) {隔膜（AGM 或富液式）};
+  \node[align=center,text=Ink!75,font=\sffamily\scriptsize] at (-3.4,-1.96) {负极 \ce{Pb}\\放电：\ce{Pb -> PbSO4}};
+  \node[align=center,text=Ink!75,font=\sffamily\scriptsize] at (3.4,-1.96) {正极 \ce{PbO2}\\放电：\ce{PbO2 -> PbSO4}};
+  \draw[-{Stealth[length=2.5mm]},MainColor!85,line width=0.8pt] (-2.6,0.25) -- node[above,font=\sffamily\scriptsize,text=MainColor!85!black]{$\mathrm{H^+}$ 向正极} (2.6,0.25);
+  \draw[-{Stealth[length=2.5mm]},Ink!70,line width=0.8pt] (2.6,-0.55) -- node[below,font=\sffamily\scriptsize,text=Ink!70]{$\mathrm{SO_4^{2-}}$ 向负极} (-2.6,-0.55);
+  \draw[wire] (-3.4,1.3) -- (-3.4,2.75) -- (-1.05,2.75);
+  \draw[wire] (1.05,2.75) -- (3.4,2.75) -- (3.4,1.3);
+  \draw[fill=white,draw=Ink!75,line width=0.8pt,rounded corners=0.8mm] (-1.05,2.42) rectangle (1.05,3.08);
+  \node[font=\sffamily\scriptsize,text=Ink!80] at (0,2.75) {负载或充电电源};
+  \draw[-{Stealth[length=2.5mm]},Ink!75,line width=0.8pt] (-2.55,2.75) -- (-1.65,2.75);
+  \node[font=\sffamily\scriptsize,text=Ink!75] at (-2.1,3.05) {$\mathrm{e^-}$};
+  \node[text=Ink!70,font=\sffamily\scriptsize] at (0,1.92) {放电：\ce{H2SO4} 消耗、\ce{H2O} 生成，浓度与密度下降};
+\end{tikzpicture}
+\caption{铅酸电池结构与放电过程示意。负极 \ce{Pb} 与正极 \ce{PbO2} 在硫酸电解液中分别转化为 \ce{PbSO4}；放电时 \ce{H+} 向正极迁移、\ce{SO4^2-} 向负极迁移，充电时反应与迁移方向相反。}
+\label{fig:leadacid}
+\end{figure}
+
+\begin{readingbox}
+铅酸电池的单体电压由两个不同电对的平衡电势差决定，电解液既是离子导体又参与电极反应。放电时硫酸被消耗、水生成，电解液密度下降；充电时水被消耗、硫酸再生，密度回升。电池外壳、板栅与隔膜提供机械支撑和电解液储存，实际比能量远低于仅按活性物质计算的理论值。
+\end{readingbox}
+
+\begin{examplebox}[例 6.1 铅酸电池的硫酸消耗与理论比能量]
+铅酸电池总反应为 \ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}。求每放出 $1.00\ \mathrm{Ah}$ 电量所消耗 \ce{H2SO4} 的质量，以及按 \ce{Pb} 与 \ce{PbO2} 活性物质总质量计的理论比能量。取 $M(\ce{H2SO4})=98.08\ \mathrm{g\,mol^{-1}}$，$M(\ce{Pb})=207.2\ \mathrm{g\,mol^{-1}}$，$M(\ce{PbO2})=239.2\ \mathrm{g\,mol^{-1}}$，$E^{\ominus}=2.04\ \mathrm{V}$。
+
+解：$1.00\ \mathrm{Ah}=3600\ \mathrm{C}$，转移电子
+$$
+n_e=\frac{Q}{F}=\frac{3600\ \mathrm{C}}{96485\ \mathrm{C\,mol^{-1}}}=0.03731\ \mathrm{mol}.
+$$
+总反应中每 $2\ \mathrm{mol}$ 电子消耗 $2\ \mathrm{mol}$ \ce{H2SO4}，故 $n(\ce{H2SO4})=0.03731\ \mathrm{mol}$，质量 $m=0.03731\ \mathrm{mol}\times98.08\ \mathrm{g\,mol^{-1}}=3.66\ \mathrm{g}$。$60.0\ \mathrm{Ah}$ 电池完全放电约消耗 $220\ \mathrm{g}$ 硫酸。
+
+按活性物质计，每 $2\ \mathrm{mol}$ 电子对应 $\ce{Pb}$ 与 \ce{PbO2} 总质量 $207.2+239.2=446.4\ \mathrm{g}$，理论容量
+$$
+q_{\mathrm{th}}=\frac{2F}{3.6\times446.4\ \mathrm{g}}=120.1\ \mathrm{mAh\,g^{-1}},
+$$
+理论比能量 $E_{m,\mathrm{th}}=120.1\ \mathrm{mAh\,g^{-1}}\times2.04\ \mathrm{V}=245\ \mathrm{Wh\,kg^{-1}}$。实际铅酸电池典型比能量约 $30\text{--}50\ \mathrm{Wh\,kg^{-1}}$，仅为活性物质理论值的约 $12\%\text{--}20\%$，差额来自板栅、电解液、外壳以及活性物质利用率不足。
+\end{examplebox}
+
+铅酸电池的优势在于成本低、单体电压较高、大电流放电能力强、回收体系成熟，广泛应用于汽车启动、照明与点火（starting, lighting and ignition，SLI）、通信与数据中心备用电源、低速车和储能。其局限是比能量低、铅有毒、循环寿命受放电深度和温度影响明显；阀控式铅酸电池（valve-regulated lead-acid，VRLA，含 AGM 与胶体）减少了维护，但过充仍会导致失水、热失控与鼓胀。
+
+\section{镍镉与镍氢电池}
+
+镍镉与镍氢电池均采用碱性电解液和 \ce{NiOOH}/\ce{Ni(OH)2} 正极，标称电压约 $1.2\ \mathrm{V}$。镍镉电池负极为金属镉，放电时生成 \ce{Cd(OH)2}；镍氢电池负极为储氢合金 \ce{M}，放电时金属氢化物 \ce{MH} 氧化为合金，质子与 \ce{OH-} 结合生成水，充电时水在负极还原并生成氢，氢扩散进入合金形成氢化物，从而避免析出氢气。
+
+\begin{formulabox}[镍镉与镍氢电池反应]
+\begin{align*}
+\text{镍镉：}\quad
+& \ce{Cd + 2OH- -> Cd(OH)2 + 2e-}\\
+& \ce{2NiOOH + 2H2O + 2e- -> 2Ni(OH)2 + 2OH-}\\
+& \ce{Cd + 2NiOOH + 2H2O -> Cd(OH)2 + 2Ni(OH)2}\\[2pt]
+\text{镍氢（放电方向）：}\quad
+& \ce{MH + OH- -> M + H2O + e-}\\
+& \ce{NiOOH + H2O + e- -> Ni(OH)2 + OH-}\\
+& \ce{MH + NiOOH -> M + Ni(OH)2}
+\end{align*}
+\end{formulabox}
+
+镍氢电池的储氢合金常用 \ce{AB5} 型（如 \ce{LaNi5} 基混合稀土合金）或 \ce{AB2} 型（如 \ce{TiZr} 基 Laves 相合金）。合金通过可逆吸放氢储存活性物质，典型可逆容量约 $250\text{--}350\ \mathrm{mAh\,g^{-1}}$（典型范围，随合金组成与电极工艺变化）。储氢合金的晶格在吸放氢过程中发生膨胀收缩，长期循环会导致颗粒粉化与腐蚀；通过微合金化、表面包覆与电解液添加剂可改善循环与高倍率性能。镍氢电池典型比能量约 $60\text{--}120\ \mathrm{Wh\,kg^{-1}}$，循环寿命约 $500\text{--}1000$ 次；主要局限是自放电较快，室温下典型可达每月 $15\%\text{--}30\%$（随合金、温度、荷电状态变化），且高温贮存会加速合金氧化。
+
+镍镉电池耐过充、耐深放、低温与高倍率性能好，典型比能量约 $40\text{--}70\ \mathrm{Wh\,kg^{-1}}$，循环寿命可达 $500\text{--}1500$ 次。其“记忆效应”常表现为长期浅充浅放后电压平台下移、可用容量降低，与电极活性相变和结构变化有关；深度放电可部分恢复，但反复过放会造成电极损伤与反极。镍氢电池的记忆效应明显较弱，现代配方通过合金与电解液优化进一步抑制该现象。由于镉的毒性，镍镉电池在消费电子领域已大量被镍氢与锂离子电池替代，仅在需要极高可靠性与宽温特性的场合保留。
+
+\section{全钒液流电池}
+
+全钒液流电池（all-vanadium redox flow battery，VRFB）以不同价态钒离子溶液为活性物质，正极电解液含 \ce{V(IV)}/\ce{V(V)}（\ce{VO^{2+}}/\ce{VO2^+}），负极电解液含 \ce{V(II)}/\ce{V(III)}（\ce{V^{2+}}/\ce{V^{3+}}），电极为多孔碳毡，隔膜为质子交换膜或离子交换膜。电解液储存在外部储罐中，由循环泵送入电堆；充电与放电通过外电路与电堆内的氧化还原反应完成。
+
+\begin{formulabox}[全钒液流电池反应（放电方向）]
+\begin{align*}
+\text{正极：}\quad & \ce{VO2^+ + 2H+ + e- -> VO^{2+} + H2O}\\
+\text{负极：}\quad & \ce{V^{2+} -> V^{3+} + e-}\\
+\text{总反应：}\quad & \ce{VO2^+ + V^{2+} + 2H+ -> VO^{2+} + V^{3+} + H2O}
+\end{align*}
+\end{formulabox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.94,transform shape,font=\sffamily\small,>=Stealth,
+  tank/.style={draw=Ink!65,line width=0.8pt,fill=MainColor!8,rounded corners=1.5mm},
+  pipe/.style={draw=Ink!65,line width=1.0pt,rounded corners=1.2mm},
+  wire/.style={draw=Ink!75,line width=0.9pt}]
+  \node[tank,minimum width=2.0cm,minimum height=2.1cm,align=center] (nt) at (-5.0,0) {\textbf{负极储罐}\\[-1pt]\scriptsize \ce{V^{2+}}/\ce{V^{3+}}};
+  \node[tank,minimum width=2.0cm,minimum height=2.1cm,align=center] (pt) at (5.0,0) {\textbf{正极储罐}\\[-1pt]\scriptsize \ce{VO^{2+}}/\ce{VO2^+}};
+  \fill[MainColor!6,rounded corners=1.2mm] (-2.25,-1.55) rectangle (2.25,1.55);
+  \draw[Ink!65,line width=0.8pt,rounded corners=1.2mm] (-2.25,-1.55) rectangle (2.25,1.55);
+  \fill[Ink!55,rounded corners=0.4mm] (-1.75,-1.25) rectangle (-1.3,1.25);
+  \fill[MainColor!70,rounded corners=0.4mm] (1.3,-1.25) rectangle (1.75,1.25);
+  \draw[Ink!50,line width=0.8pt] (0,-1.3) -- (0,1.3);
+  \node[align=center,font=\sffamily\scriptsize,text=Ink!80] at (-0.85,0) {负极\\碳毡};
+  \node[align=center,font=\sffamily\scriptsize,text=Ink!80] at (0.85,0) {正极\\碳毡};
+  \node[font=\sffamily\scriptsize,text=Ink!65,rotate=90] at (0,0.95) {质子交换膜};
+  \node[font=\sffamily\scriptsize,text=Ink!70] at (0,-1.88) {电堆（决定功率）};
+  \node[font=\sffamily\scriptsize,text=Ink!70] at (-5.0,-1.35) {电解液储罐（决定能量）};
+  \node[font=\sffamily\scriptsize,text=Ink!70] at (5.0,-1.35) {电解液储罐（决定能量）};
+  \draw[pipe,-{Stealth[length=2.2mm]}] (-4.0,0.55) -- (-2.25,0.55);
+  \draw[pipe,-{Stealth[length=2.2mm]}] (-2.25,-0.55) -- (-3.9,-0.55);
+  \draw[pipe,-{Stealth[length=2.2mm]}] (4.0,0.55) -- (2.25,0.55);
+  \draw[pipe,-{Stealth[length=2.2mm]}] (2.25,-0.55) -- (3.9,-0.55);
+  \node[draw=Ink!65,fill=white,circle,inner sep=0.7pt,font=\sffamily\tiny] at (-3.4,-0.55) {泵};
+  \node[draw=Ink!65,fill=white,circle,inner sep=0.7pt,font=\sffamily\tiny] at (3.4,-0.55) {泵};
+  \draw[wire] (-0.9,1.25) -- (-0.9,2.55) -- (-0.95,2.55);
+  \draw[wire] (0.9,1.25) -- (0.9,2.55) -- (0.95,2.55);
+  \draw[wire] (-0.95,2.55) -- (0.95,2.55);
+  \draw[fill=white,draw=Ink!75,line width=0.8pt,rounded corners=0.8mm] (-0.85,2.25) rectangle (0.85,2.85);
+  \node[font=\sffamily\scriptsize,text=Ink!80] at (0,2.55) {负载/电源};
+  \draw[-{Stealth[length=2.4mm]},Ink!75,line width=0.8pt] (-1.65,2.55) -- (-1.05,2.55);
+  \node[font=\sffamily\scriptsize,text=Ink!75] at (-1.35,2.85) {$\mathrm{e^-}$};
+\end{tikzpicture}
+\caption{全钒液流电池结构示意。左侧为负极电解液储罐与负极循环回路，右侧为正极电解液储罐与正极循环回路，中间电堆由碳毡电极、质子交换膜与双极板构成。储罐容量决定可储存能量，电堆面积与节数决定输出功率。}
+\label{fig:vrf}
+\end{figure}
+
+\begin{readingbox}
+全钒液流电池的能量与功率相互解耦：增加电解液体积或钒浓度可提高容量，增大电堆面积或增加单电池节数可提高功率，二者可独立设计。充放电时电解液在储罐与电堆之间循环，钒离子价态变化完成能量存储；质子通过膜传导以维持电中性，钒离子跨膜渗透会造成容量衰减与效率下降。电解液可使用同一种钒元素的不同价态，避免交叉污染后的复杂再生。
+\end{readingbox}
+
+全钒液流电池的标准电池电压约 $1.26\ \mathrm{V}$，实际运行电压范围通常约 $1.0\text{--}1.6\ \mathrm{V}$，能量效率典型约 $70\%\text{--}80\%$（随堆结构、电流密度与电解液流量变化）。由于活性物质溶解在液相中，循环寿命可达 $10^4$ 次量级，自放电较低，适合电网调峰、可再生能源并网与长时储能。局限包括系统能量密度较低（典型约 $15\text{--}40\ \mathrm{Wh\,L^{-1}}$，按系统或电解液体积计，随设计变化）、钒原料与膜成本较高、泵耗与管路维护增加系统复杂度。提高电流密度可降低电堆成本，但会增大欧姆与浓差极化并降低能量效率，需要在功率成本与效率之间权衡。
+
+\begin{examplebox}[例 6.2 全钒液流电池的电解液容量]
+某全钒液流电池正负极各有 $1.00\ \mathrm{m^3}$ 电解液，钒总浓度均为 $1.60\ \mathrm{mol\,L^{-1}}$，运行中钒利用率取 $80\%$，平均放电电压取 $1.20\ \mathrm{V}$。忽略交叉渗透与副反应，估算单次放电可释放的电荷量与能量。
+
+解：每侧钒物质的量
+$$
+n_{\mathrm V}=cV=1.60\ \mathrm{mol\,L^{-1}}\times1000\ \mathrm{L}=1600\ \mathrm{mol}.
+$$
+每摩尔钒转移 $1\ \mathrm{mol}$ 电子，可逆电荷 $Q_{\mathrm{th}}=n_{\mathrm V}F=1600\times96485\ \mathrm{C}=1.544\times10^8\ \mathrm{C}=42.9\ \mathrm{kAh}$。取利用率 $0.80$，实际电荷 $Q=0.80\times42.9=34.3\ \mathrm{kAh}$，能量
+$$
+E=Q\bar V=34.3\ \mathrm{kAh}\times1.20\ \mathrm{V}=41.2\ \mathrm{kWh}.
+$$
+两侧电解液总体积为 $2.00\ \mathrm{m^3}$，对应系统电解液体积能量密度约 $20.6\ \mathrm{kWh\,m^{-3}}$（即约 $20.6\ \mathrm{Wh\,L^{-1}}$），处于液流电池常见量级。实际系统还需扣除泵耗、管路死体积、膜交叉渗透与电压效率损失。
+\end{examplebox}
+
+\section{钠离子电池与体系比较}
+
+钠离子电池与锂离子电池同属“摇椅式”二次电池，充放电时 \ce{Na+} 在正负极之间迁移。正极常用层状过渡金属氧化物、聚阴离子化合物或普鲁士蓝类似物，负极常用硬碳；由于 \ce{Na+} 半径大于 \ce{Li+}，石墨难以直接作为通用负极，硬碳的缺陷位、层间域与纳米孔共同提供储钠位点。钠资源丰富、分布广，正负极集流体均可采用铝箔，电池可放电至 $0\ \mathrm{V}$ 运输以降低运输安全风险。当前钠离子电池典型比能量约 $100\text{--}160\ \mathrm{Wh\,kg^{-1}}$，循环寿命约 $3000\text{--}6000$ 次（典型范围，随材料体系与测试条件变化），低于高镍锂离子电池，但低温性能、倍率性能和成本具有潜力，已进入规模示范与早期商业化阶段，主要面向储能、低速交通与部分乘用车市场。
+
+\begin{table}[H]
+\centering
+\caption{主要一次电池与二次电池体系对比（表中数值为典型范围，随材料、结构、倍率、温度与截止条件变化）}
+\label{tab:battery-systems}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{18mm}L{28mm}L{19mm}L{26mm}L{23mm}Y@{}}
+\toprule
+\textbf{体系} & \textbf{电极反应要点} & \textbf{标称电压 / V} & \textbf{比能量} & \textbf{循环寿命与自放电} & \textbf{主要特点与应用} \\
+\midrule
+\rowcolor{MainColor!7} 碱性 Zn--MnO$_2$（一次） & 负极 \ce{Zn -> ZnO}；正极 \ce{MnO2 -> MnOOH} & $1.5$ & $100\text{--}160\ \mathrm{Wh\,kg^{-1}}$ & 不可充；自放电较低 & 成本低、安全；便携电子与备用 \\
+Zn--空气（一次） & 负极 \ce{Zn -> ZnO}；正极 \ce{O2 -> OH-} & $1.2\text{--}1.4$（工作） & 约 $300\text{--}500\ \mathrm{Wh\,kg^{-1}}$ & 不可充；活化后自放电受空气影响 & 能量高、功率低；助听器与备电 \\
+Li--MnO$_2$（一次） & 负极 \ce{Li -> Li+}；正极 \ce{MnO2} 嵌锂 & $3.0$ & $200\text{--}300\ \mathrm{Wh\,kg^{-1}}$ & 不可充；自放电低、贮存寿命长 & 电压高、能量较高；仪表与后备电源 \\
+Li--SOCl$_2$（一次） & 负极 \ce{Li -> Li+}；正极 \ce{SOCl2} 还原 & $3.6$ & $300\text{--}500\ \mathrm{Wh\,kg^{-1}}$ & 不可充；自放电很低，存在钝化 & 高能量、长贮存；军工与表计 \\
+\rowcolor{MainColor!7} 铅酸 & 负极 \ce{Pb -> PbSO4}；正极 \ce{PbO2 -> PbSO4} & $2.0$（单体） & $30\text{--}50\ \mathrm{Wh\,kg^{-1}}$ & $300\text{--}800$ 次；自放电中等 & 成本低、大电流；SLI、备电、回收成熟 \\
+Ni--Cd & 负极 \ce{Cd -> Cd(OH)2}；正极 \ce{NiOOH -> Ni(OH)2} & $1.2$ & $40\text{--}70\ \mathrm{Wh\,kg^{-1}}$ & $500\text{--}1500$ 次；自放电中低 & 耐过充、低温好；有记忆效应与镉毒性 \\
+\rowcolor{MainColor!7} Ni--MH & 负极 \ce{MH -> M}；正极 \ce{NiOOH -> Ni(OH)2} & $1.2$ & $60\text{--}120\ \mathrm{Wh\,kg^{-1}}$ & $500\text{--}1000$ 次；自放电约 $15\%\text{--}30\%$/月 & 比能量高于镍镉、记忆效应弱；混动与便携 \\
+全钒液流 & 正极 \ce{VO2^+}/\ce{VO^{2+}}；负极 \ce{V^{2+}}/\ce{V^{3+}} & $1.26$（标称） & 约 $15\text{--}40\ \mathrm{Wh\,L^{-1}}$（系统） & $10^4$ 次量级；自放电低 & 能量与功率解耦、寿命长；储能，能量密度低、成本高 \\
+\rowcolor{MainColor!7} 钠离子 & \ce{Na+} 在硬碳负极与层状氧化物正极间嵌入/脱出 & $3.0\text{--}3.5$（平均） & $100\text{--}160\ \mathrm{Wh\,kg^{-1}}$ & $3000\text{--}6000$ 次；自放电较低 & 资源丰富、可用铝集流体、可 $0\ \mathrm{V}$ 运输；储能与低速交通 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cautionbox}
+镍氢电池的自放电不能与“记忆效应”混为一谈：自放电是储存过程中荷电量的自发损失，主要由储氢合金脱氢、合金腐蚀与电解液副反应造成；记忆效应是循环历史导致的电压平台下移与可逆容量下降。铅酸电池的硫酸密度与开路电压受温度、分层和失水影响，不能仅凭单次密度读数判断剩余电量。液流电池的容量取决于电解液体积与浓度，功率取决于电堆，比较“比能量”时必须注明按电解液、系统还是整机质量/体积计。
+\end{cautionbox}
+
+\begin{qbankbox}
+T18、T19：锂空气与锂氧电池的正极反应、放电产物与可充性，可与本节 Zn--空气和锂一次电池的开放体系特点对照。
+\end{qbankbox}

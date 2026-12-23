@@ -1,0 +1,284 @@
+\colorlet{MainColor}{Part4}
+\chapter{储氢材料与热力学}
+\label{ch:14}
+
+\begin{keybox}
+\begin{itemize}
+  \item 储氢方式分为高压气态、低温液态与固态储氢；氢的质量密度高而体积密度低，储运环节的核心矛盾是体积能量密度与能耗。
+  \item 储氢材料性能要求包括质量与体积储氢量、平台压力与温度、吸放氢动力学、易活化、抗粉化、抗中毒、循环寿命、成本与热管理。
+  \item 储氢材料分为物理吸附材料（金属有机框架 MOFs、碳纳米材料）与化学氢化物（金属氢化物、配位氢化物、非金属氢化物）；适合储氢的是金属键型氢化物。
+  \item 金属氢化物吸氢经历 $\alpha$ 固溶体、$\alpha+\beta$ 两相平台与 $\beta$ 氢化物三个阶段，P--C--T 曲线给出平台压力、有效容量与滞后。
+  \item 压力--组成--等温（PCT）平台满足 van't Hoff 关系 $\ln(p/p^\circ)=-\Delta H/(RT)+\Delta S/R$，斜率与截距分别给出放氢焓变与熵变。
+  \item 金属氢化物可用于储运、氢净化、静态压缩与热泵；热力学决定平台位置，动力学与热传导决定实际可用容量和速率。
+\end{itemize}
+\end{keybox}
+
+\section{储氢方式与性能要求}
+
+储氢方法分为气态压缩储氢、液态储氢与固态储氢三类。高压气态储氢技术简单、充放氢快，但体积能量密度低，对容器耐压性能要求高；液氢体积能量密度高，但沸点极低（$-252.77\ ^\circ\mathrm{C}$），液化能耗为 $4\sim10\ \mathrm{kWh\,kg^{-1}}$，且存在蒸发损失与绝热要求；固态储氢利用固体材料的物理吸附或化学反应储氢，体积密度高，无需高压与深冷容器，安全性好并可获得高纯氢，但受质量储氢量、吸放氢温度与热管理限制。图~\ref{fig:ch14-methods} 与表~\ref{tab:ch14-methods} 比较三类方式。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=4.4cm,
+  xbar,bar width=8pt,bar shift=0pt,
+  xmin=0,xmax=13.5,
+  xlabel={相对体积（以 \ce{Mg2NiH4} 为 1）},
+  ytick={1,2,3,4},
+  yticklabels={\ce{Mg2NiH4}, \ce{LaNi5H6}, \ce{H2}(液), \ce{H2}(200 bar)},
+  yticklabel style={font=\sffamily\small},
+  xticklabel style={font=\sffamily\scriptsize},
+  xlabel style={font=\sffamily\small},
+  nodes near coords,nodes near coords style={font=\sffamily\scriptsize},
+  grid=major,grid style={Rule},
+  enlarge y limits=0.16,
+]
+\addplot[fill=Part4!55,draw=Part4,thick] coordinates {(1.0,1) (2.0,2) (3.1,3) (12.0,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{压缩 4 kg 氢所需体积的相对比较。相对体积按讲义《储氢材料》第 11 页图 1 中四个圆柱的高度与直径比例估算（$V\propto d^2h$，取 \ce{Mg2NiH4} 为 1），仅用于半定量比较，不作为工程设计数据。}
+\label{fig:ch14-methods}
+\end{figure}
+
+\begin{readingbox}
+读图要点：搬运相同质量（4 kg）的氢，\ce{H2}(200 bar) 所需体积约为 \ce{Mg2NiH4} 的 12 倍、液氢的 4 倍；金属氢化物与液氢接近，印证讲义“金属氢化物中的氢密度与液态氢相当、约为氢气的 1000 倍”的表述。该图只比较体积，不反映系统质量：金属氢化物因合金本身密度大，储氢质量分数通常只有 1\%--2\%，系统质量远大于压缩气瓶。图中未计入容器、绝热层与辅件的体积，实际系统的差距会缩小。
+\end{readingbox}
+
+\begin{table}[htbp]
+\centering
+\caption{三类储氢方式对比}
+\label{tab:ch14-methods}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{13mm}YYY@{}}
+\toprule
+\textbf{项目} & \textbf{高压气态压缩} & \textbf{低温液态} & \textbf{固态储氢} \\
+\midrule
+储存条件 & 15--70 MPa，常温 & 20.4 K（$-252.77\ ^\circ\mathrm{C}$），低压绝热 & 常温至数百 $^\circ\mathrm{C}$，数 bar 至数 MPa \\
+体积储氢 & 低，需厚壁耐压容器 & 高，液氢密度 $70.8\ \mathrm{kg\,m^{-3}}$ & 高，氢密度与液氢相当，约为标况氢气的 1000 倍 \\
+质量储氢 & 较高（气瓶与阀件占系统质量） & 高（须计入绝热层与冷屏） & 材料 1\%--7.6 wt\%，系统质量分数低 \\
+主要优点 & 技术简单、充放快、成本较低 & 体积小、质量轻、可大批量储运 & 压力低、无深冷、安全性好、可得高纯氢 \\
+主要缺点 & 体积能量密度低，容器与压缩能耗高 & 液化能耗 $4\sim10\ \mathrm{kWh\,kg^{-1}}$，蒸发损失，绝热要求高 & 质量容量低，需加热放氢与强化传热，循环粉化 \\
+典型场景 & 加氢站、车载 35/70 MPa 储氢 & 航天、远程液氢槽车、大型储存 & 固定式储运、净化、静态压缩、热泵、Ni--MH 电池 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\footnotesize\color{Muted} 来源：《储氢材料》第 2--6、10--11、17、28 页；压力与密度数值为常用参考值。}
+\end{table}
+
+储氢材料应在室温至 100 $^\circ\mathrm{C}$ 附近、数 bar 至数十 bar 范围内可逆吸放氢，并满足以下要求：储氢量大，质量储氢量与体积储氢量尽可能高，不低于液氢方式的体积水平；吸放氢平台压力与温度适中，同一合金的平台压力随温度升高而上升，不同合金的平台位置不同；动力学性能好，能快速吸氢与放氢；易活化，活化指在纯氢气氛中高压吸氢、然后加热减压脱氢的循环过程，活化处理后才能使用；抗粉化，吸放氢伴随晶格膨胀与收缩，反复循环会产生裂纹、破碎与粉化；抗中毒、寿命长，杂质气体使合金储氢能力下降甚至丧失的现象称为中毒；成本低、资源丰富；用于装置时还须强化热传导、预留膨胀空间并满足密封、抗压与抗氢脆要求。
+
+\section{高压气态储氢、液氢与储氢装置}
+
+高压气态储氢按容器结构分为 I--IV 型瓶（图~\ref{fig:ch14-tanks}）。I 型为全金属瓶，成本低、质量重，工作压力一般为 15--20 MPa，多用于固定式储氢；II 型在金属内胆的圆柱段缠绕碳纤维，承压约 20--30 MPa；III 型为金属内胆全缠绕碳纤维复合材料，承压 30--35 MPa，疲劳性能与质量优于 I、II 型；IV 型为塑料内胆全缠绕碳纤维复合材料，质量最轻、耐腐蚀，工作压力可达 70 MPa，是乘用车车载储氢的主流结构。随着纤维缠绕层增多，容器质量与成本上升，耐疲劳、抗冲击与氢气密封性能的要求也更高；金属内胆在高强度下仍可能发生氢脆，IV 型以聚合物内胆阻断氢气与金属的直接接触。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth,
+  metal/.style={draw=Ink!70,fill=Muted!45,rounded corners=5pt},
+  poly/.style={draw=Part3!80,fill=Part3!25,rounded corners=5pt},
+  wrap/.style={draw=Part2!85,fill=Part2!35,pattern=north east lines,pattern color=Part2!70,rounded corners=5pt}
+]
+% legend
+\filldraw[metal] (0.0,0.72) rectangle (0.5,0.92); \node[anchor=west] at (0.55,0.82) {金属内胆};
+\filldraw[wrap] (3.2,0.72) rectangle (3.7,0.92); \node[anchor=west] at (3.75,0.82) {碳纤维缠绕层};
+\filldraw[poly] (6.6,0.72) rectangle (7.1,0.92); \node[anchor=west] at (7.15,0.82) {塑料内胆};
+% rows
+\foreach \y/\lab/\desc/\typ in {
+  0/Type I/全金属/1,
+  -1.55/Type II/金属内胆 + 环向缠绕/2,
+  -3.10/Type III/金属内胆 + 全缠绕/3,
+  -4.65/Type IV/塑料内胆 + 全缠绕/4}
+{
+  \node[anchor=east,align=right] at (1.75,\y-0.25) {\textbf{\lab}\\\scriptsize \desc};
+  \draw[draw=Ink!65,fill=white,rounded corners=6pt,line width=0.5pt] (2.0,\y-0.55) rectangle (12.3,\y+0.05);
+  \ifnum\typ=1
+    \filldraw[metal] (2.0,\y-0.55) rectangle (12.3,\y+0.05);
+  \fi
+  \ifnum\typ=2
+    \filldraw[metal] (2.0,\y-0.55) rectangle (12.3,\y+0.05);
+    \filldraw[wrap] (3.1,\y-0.58) rectangle (11.2,\y+0.08);
+  \fi
+  \ifnum\typ=3
+    \filldraw[metal] (2.0,\y-0.50) rectangle (12.3,\y+0.00);
+    \filldraw[wrap] (2.0,\y-0.55) rectangle (12.3,\y+0.05);
+    \filldraw[metal] (2.25,\y-0.38) rectangle (12.05,\y-0.12);
+  \fi
+  \ifnum\typ=4
+    \filldraw[poly] (2.0,\y-0.50) rectangle (12.3,\y+0.00);
+    \filldraw[wrap] (2.0,\y-0.55) rectangle (12.3,\y+0.05);
+    \filldraw[poly] (2.25,\y-0.38) rectangle (12.05,\y-0.12);
+  \fi
+  \draw[draw=Ink!70,fill=Ink!60] (1.75,\y-0.38) rectangle (2.0,\y-0.12);
+}
+\end{tikzpicture}
+\caption{I--IV 型高压储氢瓶结构示意（按讲义《储氢材料》第 5 页四类瓶体描述重绘）。II 型的缠绕层仅覆盖圆柱段，III、IV 型为全缠绕；示意不按比例，阀口与端塞细节从略。}
+\label{fig:ch14-tanks}
+\end{figure}
+
+\begin{readingbox}
+读图要点：从 I 型到 IV 型，承载压力的主体由金属壁转向碳纤维复合材料，内胆由金属变为聚合物，容器质量下降、工作压力上升。II 型与 III 型的关键区别在缠绕范围：环向缠绕只约束圆柱段的环向应力，封头段仍由金属承受，适合 20--30 MPa；全缠绕同时覆盖封头，可承受 35--70 MPa。IV 型塑料内胆不承受主要压力，作用在密封氢气与防止氢脆，其难点在塑料与金属阀座连接处的密封、渗透与热膨胀匹配。阅读此类图时先找内胆材料与缠绕范围，再判断承压等级与适用场景。
+\end{readingbox}
+
+液氢储存利用氢在 20.4 K 下的高密度（$70.8\ \mathrm{kg\,m^{-3}}$），适用于航天发射、远程液氢槽车与大规模储存。工程上须解决正氢--仲氢转化的放热（避免液氢自发蒸发）、蒸发气体（boil-off）的回收或排放、真空多层绝热与低温支撑漏热，以及储罐材料的低温韧性。压缩储氢的能耗低于液化，但 70 MPa 气瓶的体积密度仍显著低于液氢；在固定式或长途运输场景中，固态储氢与液氢各有适用范围。
+
+\section{固态储氢材料}
+
+固态储氢材料分为物理吸附材料与化学氢化物。物理吸附依靠氢气分子与材料表面的弱相互作用（范德华力），吸附焓低，通常需在低温（如 77 K）下才有可观吸附量。金属有机框架（Metal--Organic Frameworks，MOFs）密度低、比表面积大，储氢量约 4.5 wt\%，且在一定范围内随比表面积增大而提高；碳纳米材料包括碳纳米纤维、碳纳米管与富勒烯等，讲义给出富勒烯储氢质量分数可达 6.3 wt\%。这类材料的共同问题是操作温度低、吸附量随温度升高迅速下降，目前主要用于低温储氢研究。
+
+化学氢化物依靠氢与元素形成化学键储氢。按键合类型，氢化物分为离子键型（\ce{LiH}、\ce{MgH2} 等一、二主族金属氢化物）、金属键型（\ce{TiH1.7} 等过渡金属氢化物）、共价键高聚合型（\ce{B2H6}、\ce{AlH3} 等硼、铝附近元素氢化物）与分子型（\ce{NH3}、\ce{H2O} 等）。共价键型氢化物稳定性差、易分解，氢不易存留；分子型与大多数离子键型氢化物过于稳定，氢难以释放；适合储氢的主要是平台适中的金属键型氢化物。金属氢化物吸氢后氢进入合金晶格间隙位形成固溶体或氢化物，并伴随晶格膨胀与相变；合金晶格可视为容纳氢原子的容器，其吸放氢可逆性取决于合金与氢的相平衡及动力学条件。
+
+\begin{table}[htbp]
+\centering
+\caption{典型储氢材料分类与特性}
+\label{tab:ch14-alloys}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}L{13mm}L{33mm}L{17mm}YL{21mm}@{}}
+\toprule
+\textbf{类型} & \textbf{代表材料} & \textbf{容量} & \textbf{主要特性} & \textbf{应用} \\
+\midrule
+AB5 & \ce{LaNi5}；MmNi$_{3.55}$Co$_{0.75}$\allowbreak Mn$_{0.47}$Al$_{0.3}$ & 约 1.4 wt\% & 活化易、平台平坦、抗中毒好；动力学较差、价格高 & Ni--MH 电池负极、储氢、热泵 \\
+AB & \ce{TiFe}（TiFeH$_{1.04}$、TiFeH$_{1.95}$） & 约 1.5--1.9 wt\% & 价格低、室温可逆；易氧化、活化难、抗中毒差 & 固定式储氢（需表面改性） \\
+AB2 & TiMn$_{1.5}$H$_{2.5}$；Ti$_{0.9}$Zr$_{0.1}$\allowbreak Mn$_{1.4}$V$_{0.2}$\allowbreak Cr$_{0.4}$ & 约 1.8 wt\% & 活性好、平台可调；含重元素，容量偏低 & 氢汽车储氢、电池负极 \\
+A2B & \ce{Mg2Ni} & 约 3.6 wt\% & 容量高、资源丰富、价格低；放氢 250--300 $^\circ\mathrm{C}$，动力学差 & 高温储氢 \\
+镁基 & \ce{MgH2} & 理论 7.6 wt\% & 容量最高、资源丰富；放氢温度高、动力学差、易氧化 & 储氢与蓄热研究 \\
+配位氢化物 & \ce{LiAlH4}、\ce{NaAlH4}、\ce{LiBH4}、\ce{NaBH4} & 理论 7.4--18.5 wt\% & 容量高；再氢化难，分解温度高（\ce{LiBH4} 等需 $>300\ ^\circ\mathrm{C}$） & 车载储氢探索 \\
+非金属氢化物 & 氨硼烷等 & 高（氨硼烷约 19.6 wt\%） & 容量高、温度适宜，体系多不可逆 & 化学制氢与储氢探索 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\footnotesize\color{Muted} 来源：《储氢材料》第 7--9、21--26 页；带“理论”的容量按化学计量计算，为常用参考值，实际可逆容量受催化剂、温度与压力影响。}
+\end{table}
+
+不同合金体系的优缺点见表~\ref{tab:ch14-alloys}。稀土镧镍系 \ce{LaNi5} 由 Philips 实验室首先研制，活化容易、储氢量较大、平台压力适中且平坦、滞后小、抗杂质气体中毒性能好，缺点是动力学较差、价格昂贵；部分取代 A、B 组元可调节平台压力与动力学，MmNi$_{3.55}$Co$_{0.75}$Mn$_{0.47}$Al$_{0.3}$ 已广泛用于镍氢电池。钛铁系 \ce{TiFe} 由 Brookhaven 国家实验室发明，价格低、室温可逆，但易氧化、活化困难、抗中毒能力差，实用时需表面改性。镁系 \ce{Mg2Ni} 与 \ce{MgH2} 储氢容量高、资源丰富、价格低，但放氢温度高（250--300 $^\circ\mathrm{C}$）、动力学差，可通过合金化（Mg--Ni、Mg--Cu、Mg--La、Mg--Al）或弥散 Pd、Ni 等催化颗粒改善。钛锆系 Laves 相合金间隙位多、活性好，用于氢汽车储氢与电池负极。配位氢化物由碱金属或碱土金属与第三主族元素（B、Al）形成，容量高但再氢化难，\ce{LiAlH4} 在 \ce{TiCl3}、\ce{TiCl4} 催化下于 180 $^\circ\mathrm{C}$、8 MPa 氢压可获约 5\% 的可逆储放氢容量；\ce{LiBH4}、\ce{NaBH4} 在干燥或惰性气氛中需 300 $^\circ\mathrm{C}$ 以上才分解释氢，循环性能研究较少。
+
+\section{金属氢化物热力学：P--C--T 曲线与 van't Hoff 关系}
+
+金属（合金）吸氢分三步进行：初始阶段氢溶于合金形成固溶体 $\alpha$ 相，合金结构基本不变，\ce{2M + xH2 -> 2MH_x}；继续吸氢，固溶体与氢反应生成氢化物 $\beta$ 相，\ce{2/(y-x) MH_x + H2 -> 2/(y-x) MH_y + \Delta H}，该反应放热；进一步提高氢压，氢在 $\beta$ 相中略有增加。压力--组成--等温曲线（Pressure--Composition--Temperature，PCT）以固相中氢与金属原子比 H/M 为横轴、氢压 $p$ 为纵轴，完整记录上述过程（图~\ref{fig:ch14-pct}）。PCT 曲线可读出任一温度下的储氢量与平衡分解压；同一温度下吸氢平台压力高于放氢平台压力的现象称为滞后，滞后越小能量损失越小。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=5.8cm,
+  xlabel={固相中氢与金属原子比 H/M},ylabel={氢压 $p$ / bar},
+  xmin=0,xmax=1.02,ymin=0.1,ymax=100,ymode=log,
+  ytick={0.1,1,10,100},
+  tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\small},
+  legend style={font=\sffamily\scriptsize,at={(0.02,0.98)},anchor=north west,draw=none,fill=white,fill opacity=0.85,text opacity=1},
+  grid=none,
+]
+\addplot[Part4,thick,smooth] coordinates {(0,0.13)(0.04,0.45)(0.09,0.95)(0.12,1.0)(0.68,1.08)(0.78,2.6)(0.88,10)(0.96,35)(1.0,60)};
+\addlegendentry{$T_1$ 吸氢}
+\addplot[Part4,dashed,thick,smooth] coordinates {(0,0.10)(0.06,0.38)(0.10,0.60)(0.14,0.64)(0.68,0.68)(0.78,1.6)(0.9,8)(0.98,30)};
+\addlegendentry{$T_1$ 放氢（滞后）}
+\addplot[Part3,thick,smooth] coordinates {(0,0.55)(0.03,2.0)(0.06,3.0)(0.08,3.05)(0.58,3.2)(0.68,7)(0.8,25)(0.9,65)};
+\addlegendentry{$T_2$ 吸氢}
+\addplot[Part2,thick,smooth] coordinates {(0,1.8)(0.02,8.0)(0.04,10.2)(0.50,10.5)(0.60,24)(0.74,80)};
+\addlegendentry{$T_3$ 吸氢}
+% annotations
+\draw[<->,draw=Warn,thick] (axis cs:0.15,0.64) -- (axis cs:0.15,1.08);
+\node[anchor=west,font=\sffamily\scriptsize,text=Warn] at (axis cs:0.17,0.82) {滞后};
+\draw[<->,draw=Part4,thick] (axis cs:0.13,0.32) -- (axis cs:0.68,0.32);
+\node[anchor=north,font=\sffamily\scriptsize,text=Part4,fill=white,inner sep=1pt] at (axis cs:0.40,0.30) {平台宽度 $\approx$ 有效容量};
+\end{axis}
+\end{tikzpicture}
+\caption{金属氢化物 P--C--T 曲线与滞后回线（示意，按讲义《储氢材料》第 17--19 页 PCT 曲线与滞后回线重绘）。$T_1<T_2<T_3$，随温度升高平台压力上升、平台缩短；纵轴为对数坐标。}
+\label{fig:ch14-pct}
+\end{figure}
+
+\begin{readingbox}
+读图要点：曲线分为三段，左段上升对应 $\alpha$ 固溶体，中段近似水平对应 $\alpha+\beta$ 两相共存，右段再次上升对应 $\beta$ 氢化物继续吸氢。中段平台高度是给定温度下的平衡分解压，平台长度反映可逆储氢容量。温度从 $T_1$ 升到 $T_3$，平台压力依次由约 1 bar 升至约 10 bar，平台右端向左移动、变短，说明升温提高平衡压力却降低有效氢容量。虚线为 $T_1$ 下的放氢分支，位于吸氢分支下方，二者之间为滞后区；实际评价容量与平台压时须注明吸氢或放氢分支。
+\end{readingbox}
+
+平台压力与温度的关系由 van't Hoff 方程描述。以放氢反应计，每摩尔 \ce{H2} 的反应可写为 \ce{2/x MH_x -> 2/x M + H2}，平衡时 $\Delta G=\Delta G^\circ+RT\ln(p/p^\circ)=0$，结合 $\Delta G^\circ=\Delta H^\circ-T\Delta S^\circ$ 得
+\begin{equation}
+  \ln\frac{p}{p^\circ}=-\frac{\Delta H}{RT}+\frac{\Delta S}{R},
+  \label{eq:ch14-vant}
+\end{equation}
+其中 $\Delta H$、$\Delta S$ 分别为每摩尔 \ce{H2} 的放氢焓变与放氢熵变，放氢吸热 $\Delta H>0$，放出气体 $\Delta S>0$；$p^\circ=10^5\ \mathrm{Pa}=1\ \mathrm{bar}$ 为标准压力。若使用吸氢数据，$\Delta H_{\text{吸}}=-\Delta H$、$\Delta S_{\text{吸}}=-\Delta S$，代入时须相应地改写符号。以 $\ln(p/p^\circ)$ 对 $1/T$ 作图得直线，斜率 $k=-\Delta H/R$，截距 $b=\Delta S/R$（图~\ref{fig:ch14-vant}）。$\Delta S$ 主要来自每摩尔 \ce{H2} 由固相进入气相，通常在 $120\sim135\ \mathrm{J\,mol^{-1}\,K^{-1}}$，于是平台压约为 1 bar 时 $\Delta H\approx T\Delta S$：298 K 附近对应 $\Delta H\approx35\sim40\ \mathrm{kJ\,mol^{-1}}$。$\Delta H$ 过小则室温平台压过高、低压下难以吸氢；$\Delta H$ 过大则放氢需较高温度（如 \ce{MgH2} 的 $\Delta H\approx75\ \mathrm{kJ\,mol^{-1}}$）。因此储氢合金的放氢焓变以 $30\sim50\ \mathrm{kJ\,mol^{-1}}$ 为宜，既保证常温常压附近可逆吸放，又避免过高的放氢能耗。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=5.4cm,
+  xlabel={$1000/T$ / $\mathrm{K^{-1}}$},ylabel={$\ln(p/p^\circ)$},
+  xmin=1.7,xmax=4.2,ymin=-8,ymax=6,
+  tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\small},
+  legend style={font=\sffamily\scriptsize,at={(0.5,1.03)},anchor=south,legend columns=3,draw=none,fill=none},
+  grid=major,grid style={Rule},
+]
+\addplot[Part4,thick,domain=1.8:4.2,samples=2] {-3.608*x+14.435};
+\addlegendentry{$\Delta H=30\ \mathrm{kJ\,mol^{-1}}$}
+\addplot[Part3,thick,domain=1.8:4.2,samples=2] {-5.412*x+14.435};
+\addlegendentry{$\Delta H=45\ \mathrm{kJ\,mol^{-1}}$}
+\addplot[Part2,thick,domain=1.8:4.2,samples=2] {-9.021*x+14.435};
+\addlegendentry{$\Delta H=75\ \mathrm{kJ\,mol^{-1}}$}
+\addplot[only marks,mark=*,mark size=2pt,mark options={fill=Ink,draw=Ink}] coordinates {(3.356,0.405) (3.096,1.504)};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:3.42,-1.15) {298 K，1.5 bar};
+\draw[->,draw=Muted,thin] (axis cs:3.45,-0.95) -- (axis cs:3.36,0.38);
+\node[font=\sffamily\scriptsize,anchor=east] at (axis cs:2.92,2.05) {323 K，4.5 bar};
+\draw[->,draw=Muted,thin] (axis cs:2.95,1.98) -- (axis cs:3.08,1.55);
+\end{axis}
+\end{tikzpicture}
+\caption{van't Hoff 图：不同放氢焓变下平台压力与温度的关系（示意）。三条直线按 $\Delta S=120\ \mathrm{J\,mol^{-1}\,K^{-1}}$、$p^\circ=1\ \mathrm{bar}$ 由式~\eqref{eq:ch14-vant} 计算；黑点为例题 14.1 数据点，拟合得 $\Delta H\approx35.2\ \mathrm{kJ\,mol^{-1}}$、$\Delta S\approx121\ \mathrm{J\,mol^{-1}\,K^{-1}}$。} 
+\label{fig:ch14-vant}
+\end{figure}
+
+\begin{readingbox}
+读图要点：三条直线斜率均为负，斜率绝对值越大对应放氢焓变越大、氢化物越稳定；截距相同是因为三条线取了相同的放氢熵变（约 $120\ \mathrm{J\,mol^{-1}\,K^{-1}}$）。同一温度下（同一横坐标），$\Delta H$ 越大者 $\ln(p/p^\circ)$ 越小、平台压力越低：$\Delta H=30\ \mathrm{kJ\,mol^{-1}}$ 的体系在室温附近即可达到 10 bar 以上，而 $75\ \mathrm{kJ\,mol^{-1}}$ 的镁基体系需 500 K 以上才能达到 1 bar。利用图线求参数时，取两点求斜率 $k$ 得 $\Delta H=-kR$，再由任一温度的平台压求截距 $b=\ln(p/p^\circ)+\Delta H/(RT)$ 得 $\Delta S=bR$。
+\end{readingbox}
+
+\begin{examplebox}[例题 14.1：由两个温度的平台压求 $\Delta H$、$\Delta S$ 并外推平台压]
+某储氢合金在放氢分支测得 298 K 平台压 1.5 bar、323 K 平台压 4.5 bar。假设 $\Delta H$、$\Delta S$ 在所测温度范围内为常数，求该合金的放氢焓变与熵变，并估算 273 K 与 353 K 的平台压。
+
+解：对式~\eqref{eq:ch14-vant} 取两点之差，
+\[
+\ln\frac{p_2}{p_1}=-\frac{\Delta H}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)\ \Rightarrow\
+\Delta H=-\frac{R\ln(p_2/p_1)}{1/T_2-1/T_1}
+=-\frac{8.314\times\ln(4.5/1.5)}{1/323-1/298}=35.2\ \mathrm{kJ\,mol^{-1}} .
+\]
+代回 298 K 数据：
+\[
+\Delta S=R\left(\ln\frac{p}{p^\circ}+\frac{\Delta H}{RT}\right)
+=8.314\times\left(\ln1.5+\frac{35170}{8.314\times298}\right)=121\ \mathrm{J\,mol^{-1}\,K^{-1}} .
+\]
+273 K：$\ln p=-35170/(8.314\times273)+121/8.314=-15.49+14.55=-0.94$，$p=0.39$ bar；353 K：$\ln p=-11.98+14.55=2.57$，$p=13.1$ bar。温度由 298 K 升至 353 K，平台压力提高约一个数量级，说明温度是调节吸放氢方向最敏感的参数。
+\end{examplebox}
+
+\begin{examplebox}[例题 14.2：质量储氢量与体积储氢量]
+某 AB5 型合金在 298 K 的可逆储氢量为 1.35 wt\%，合金密度 $8.2\ \mathrm{g\,cm^{-3}}$。求 1 L 合金可储氢的质量与体积储氢密度；若升温至 323 K 后有效储氢量降至 1.0 wt\%，求容量保持率。若需储存 1.00 kg 氢，分别求所需合金质量与体积。
+
+解：1 L 合金质量 $8200\ \mathrm{g}$，储氢质量 $8200\times1.35\%=110.7\ \mathrm{g}$；体积储氢密度 $110.7\ \mathrm{g\,L^{-1}}=110.7\ \mathrm{kg\,m^{-3}}$，约为液氢（$70.8\ \mathrm{kg\,m^{-3}}$）的 1.6 倍，远高于 200 bar 压缩氢气。容量保持率 $1.0/1.35=74.1\%$，损失约 26\%。储存 1.00 kg 氢需合金 $1000/0.0135=7.41\times10^4\ \mathrm{g}=74.1\ \mathrm{kg}$，体积 $74.1\times10^3/8.2=9.04\times10^3\ \mathrm{cm^3}=9.04\ \mathrm{L}$。可见金属氢化物的体积优势突出，但质量储氢分数仅约 1.35\%，系统质量远大于液氢或高压气瓶。
+\end{examplebox}
+
+储氢材料的热力学评价关注平台压力、平台斜率、滞后与可逆容量，动力学评价关注吸放氢速率、活化能、活化过程与循环衰减。热力学上希望 $\Delta H$ 处于 $30\sim50\ \mathrm{kJ\,mol^{-1}}$、平台平坦、滞后小、平台宽度大；动力学上希望表面催化活性高、氢在固相中扩散快、颗粒细而比表面积大、抗粉化与抗中毒。实际材料的有效容量由温度、压力窗口内的平台长度决定，升高温度提高平台压力，也会缩短平台、降低固定压力下的吸氢量，因此须在热力学平台位置与工作温度之间取折中。吸放氢为放热/吸热反应，床层传热困难会导致局部温度升高、放氢速率下降，装置设计须强化热传导并预留膨胀空间。
+
+\section{储氢材料的应用}
+
+金属氢化物储氢材料的主要应用包括五个方面。储运方面，高容量储氢器可用于氢能汽车、氢电动车、氢回收、氢净化与氢运输，装置要求提高热传导性、提供足够膨胀空间、满足密封抗压抗氢脆与长寿命；镁系与钛铁系氢化物是常用材料。氢的分离、回收与净化利用金属与氢生成氢化物以及储氢材料对氢的选择性吸收：从氯碱、合成氨工业废气中回收氢，可制取 99.9999\%（6 个 9）的超高纯氢，并实现氢与氦等难分离气体的分离，无需深冷。静态压缩机利用平衡压力随温度指数变化的规律，室温吸氢、升温后氢压大幅提高，无需机械压缩即可制高压氢，设备简单、无运转部件、无噪声。热泵与空调利用储氢材料的热效应与压力的温度效应供热、制冷，讲义指出可利用 65--90 $^\circ\mathrm{C}$ 废水升温至 130 $^\circ\mathrm{C}$ 或更高用于产生蒸汽发电，并称新型空调与冰箱可节能约 80\%。此外，\ce{LaNi5} 系合金作为镍氢电池负极材料已大规模应用，氢汽车用金属氢化物储氢箱则需与热媒体供给管路配合（详见第 15 章）。
+
+\begin{cautionbox}
+\begin{itemize}
+  \item van't Hoff 方程中的 $\Delta H$、$\Delta S$ 须与反应方向一致：采用放氢数据时二者均为正，采用吸氢数据时二者均为负；符号混用会得到平台压随温度降低的错误结论。
+  \item 式~\eqref{eq:ch14-vant} 中 $p$ 必须为相对于标准压力 $p^\circ=1\ \mathrm{bar}$ 的无量纲比值；若平台压用 atm 或 MPa，先换算为 bar 再取对数，任意单位直接取对数会引入常数偏差、改变截距。
+  \item PCT 曲线的平台并非严格水平，吸氢与放氢分支不重合（滞后）。求热力学参数应使用平衡平台压（常取吸放氢平台中点或单一分支），并注明所取分支与温度。
+  \item 储氢容量须区分质量分数（wt\%）与体积密度（$\mathrm{kg\,m^{-3}}$ 或 $\mathrm{g\,L^{-1}}$），并说明是材料容量还是含容器、阀件与绝热层的系统容量；理论容量与实际可逆容量差别显著。
+  \item 温度升高同时提高平台压力与放氢速率，但在固定供氢压力下会降低有效吸氢量；评价材料需在给定温度--压力区间内比较可逆容量，不能只凭单一温度的平台压判断优劣。
+\end{itemize}
+\end{cautionbox}
+
+\begin{qbankbox}[题库链接：储氢材料与热力学]
+\begin{itemize}
+  \item 题库 3.5(d)：燃料电池以 500 atm 压缩氢气与 5 wt\% 金属氢化物（密度 $10\ \mathrm{g\,cm^{-3}}$）两种方式储氢，比较所需体积。提示：先由 100 h、1 A 求 \ce{H2} 质量，再用理想气体状态方程与质量分数、密度分别求体积。
+  \item 题库 3.5(c)：100 h 寿命所需 \ce{H2} 质量。提示：$Q=It$，$n(\ce{H2})=Q/(2F)$，再乘摩尔质量。
+  \item 储氢方法比较与 PCT 曲线判读：考点包括气态/液态/固态的优缺点、平台压与温度关系、滞后、有效容量、$\alpha/\beta$ 相变。提示：回答时先定坐标与温压条件，再用 van't Hoff 关系解释平台移动方向。
+  \item 储氢合金类型与性能要求：AB5、AB、AB2、A2B、镁基与配位氢化物的代表、容量与优缺点；易活化、抗粉化、抗中毒的含义。
+  \item 题库第 4 题“燃料电池的燃料包括哪些”：氢是最直接燃料，也可由甲醇、甲烷、天然气等重整或直接氧化供氢；与本章储氢、净化环节相联系。
+\end{itemize}
+\end{qbankbox}

@@ -1,0 +1,322 @@
+\colorlet{MainColor}{Part4}
+\chapter{氢的性质与制氢}
+\label{ch:13}
+
+\begin{keybox}
+\begin{itemize}
+  \item 氢能体系由制取、储存、输运与利用四个环节组成。氢的质量热值高（LHV 约 $120\ \mathrm{MJ\,kg^{-1}}$），常温常压体积密度低，储运决定系统成本与能效。
+  \item 298 K 液态水分解的 $\Delta H=285.84\ \mathrm{kJ\,mol^{-1}}$、$\Delta G=237.14\ \mathrm{kJ\,mol^{-1}}$、$T\Delta S=48.65\ \mathrm{kJ\,mol^{-1}}$，对应理论分解电压 1.23 V 与热中性电压 1.48 V。
+  \item 实际槽电压为理论值的 $1.5\sim2$ 倍，直流电耗 $4.5\sim5.5\ \mathrm{kWh\,Nm^{-3}}$；法拉第定律与法拉第效率是产氢量、电耗与效率计算的共同基础。
+  \item 电解水分为 ALK、PEM、AEM 与 SOEC 四类，在电解质、温度、电流密度、材料与动态响应上差异显著。
+  \item 高温热解需 3000 K 以上；热化学循环（如碘硫循环）把分解温度降至 1073--1273 K；光催化与光电化学受禁带宽度、能带位置与载流子复合制约。
+  \item 可再生电力制氢的关键是电解槽动态响应与电源波动的匹配，电费约占电解制氢成本的 80\%。
+\end{itemize}
+\end{keybox}
+
+\section{氢能体系与氢的物理性质}
+
+氢是无色无味气体，质量热值约为汽油的 3 倍，燃烧产物为水。氢能链条包括制取、储存、输运与终端利用四个环节：一次能源经热化学转化、电解水、高温热解或光化学过程制氢，净化干燥后进入储运环节，最终用于燃料电池、化工合成、冶金与交通。图~\ref{fig:ch13-routes} 汇总主要制氢路线与下游环节。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth,
+  feed/.style={rounded corners=1mm,draw=Muted!70,fill=Muted!7,align=center,inner sep=1.1mm,minimum height=9mm,text width=32mm},
+  rt/.style={rounded corners=1mm,align=center,inner sep=1.1mm,minimum height=11mm,text width=32mm,line width=0.6pt},
+  down/.style={rounded corners=1mm,draw=Part4,fill=Part4!7,align=center,inner sep=1.2mm,minimum height=9mm,line width=0.7pt},
+  arr/.style={->,draw=Muted,line width=0.7pt}
+]
+\node[feed] (f1) at (0,3.1) {化石能源（煤、天然气）\\工业副产氢};
+\node[feed] (f2) at (4.05,3.1) {水\\可再生电力（风、光、水）};
+\node[feed] (f3) at (8.1,3.1) {水\\高温热源（核能、太阳能）};
+\node[feed] (f4) at (12.15,3.1) {水\\太阳光};
+\node[rt,draw=Part2!80,fill=Part2!7] (p1) at (0,1.25) {热化学转化\\蒸汽重整、部分氧化、煤气化};
+\node[rt,draw=Part3!80,fill=Part3!7] (p2) at (4.05,1.25) {电解水\\ALK / PEM / AEM / SOEC};
+\node[rt,draw=Part2!80,fill=Part2!7] (p3) at (8.1,1.25) {高温热解与热化学循环\\碘硫循环、金属氧化物循环};
+\node[rt,draw=Signal!80,fill=Signal!7] (p4) at (12.15,1.25) {光化学转化\\光催化、光电化学分解水};
+\node[down,text width=142mm] (pur) at (6.08,-0.55) {\textbf{氢气净化、干燥与品质控制}：脱氧、脱碱雾、吸附净化、露点与杂质控制};
+\node[down,text width=54mm] (store) at (2.4,-2.25) {\textbf{储存与输运}\\高压气瓶、液氢、固态氢化物、管道};
+\node[down,text width=64mm] (use) at (9.7,-2.25) {\textbf{终端利用}\\燃料电池、化工合成、冶金、交通与储能};
+\foreach \i in {1,2,3,4}{
+  \draw[arr] (f\i) -- (p\i);
+  \draw[arr] (p\i.south) -- ++(0,-0.3) -| (pur.north);
+}
+\draw[arr] (pur.south) -- ++(0,-0.22) -| (store.north);
+\draw[arr] (pur.south) -- ++(0,-0.22) -| (use.north);
+\end{tikzpicture}
+\caption{氢能体系的主要制氢路线与下游环节（按《储氢材料》第 1 页与《氢能源材料与器件》第 2、5 页路线图重绘）。}
+\label{fig:ch13-routes}
+\end{figure}
+
+\begin{readingbox}
+读图要点：四条路线按一次能源输入排列，前两条为成熟的热化学与电化学路线，后两条处于示范或基础研究阶段。四条路线在“净化、干燥与品质控制”处汇合，说明任何工艺的产物均须脱除水分与杂质后才能进入储运和燃料电池。下游的“储存与输运”与“终端利用”并列，体现氢作为二次能源载体须同时满足储量、纯度与加注速率要求。
+\end{readingbox}
+
+氢的沸点为 $-252.77\ ^\circ\mathrm{C}$（20.4 K），标准状态密度 $0.0899\ \mathrm{kg\,m^{-3}}$，约为空气的 1/14.4。表~\ref{tab:ch13-props} 列出常用物性。质量热值与体积热值的差别表明，氢的储运难点集中在体积能量密度。
+
+\begin{table}[htbp]
+\centering
+\caption{氢的主要物理性质与热值}
+\label{tab:ch13-props}
+\small
+\begin{tabularx}{\textwidth}{@{}L{36mm}L{48mm}Y@{}}
+\toprule
+\textbf{性质} & \textbf{数值} & \textbf{条件与说明} \\
+\midrule
+摩尔质量 & $2.016\ \mathrm{g\,mol^{-1}}$ & \ce{H2} 分子 \\
+常压沸点 & $-252.77\ ^\circ\mathrm{C}$（20.4 K） & 液氢须深冷与绝热 \\
+标准状态密度 & $0.0899\ \mathrm{kg\,m^{-3}}$ & 273.15 K、101.325 kPa；空气 $1.293\ \mathrm{kg\,m^{-3}}$ \\
+液态密度 & $70.8\ \mathrm{kg\,m^{-3}}$ & 20.3 K 饱和液氢 \\
+高位热值 HHV & $142\ \mathrm{MJ\,kg^{-1}}$（$285.8\ \mathrm{kJ\,mol^{-1}}$） & 产物为液态水 \\
+低位热值 LHV & $120\ \mathrm{MJ\,kg^{-1}}$（$241.8\ \mathrm{kJ\,mol^{-1}}$） & 产物为气态水；燃料电池与热机常用口径 \\
+标准状态体积热值 & $10.8\ \mathrm{MJ\,m^{-3}}$（LHV） & 273.15 K、101.325 kPa；天然气约 $36\ \mathrm{MJ\,m^{-3}}$ \\
+空气中扩散系数 & $0.61\ \mathrm{cm^2\,s^{-1}}$ & 298 K，远高于甲烷，泄漏后扩散快 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\footnotesize\color{Muted} 来源：《储氢材料》第 3 页沸点；其余为常用参考值（298 K 或标准状态）。}
+\end{table}
+
+\section{水分解热力学}
+
+水分解总反应为 \ce{H2O(l) -> H2(g) + 1/2 O2(g)}。恒温恒压可逆条件下所需总能量为焓变 $\Delta H$，其中必须由电能提供的部分为 $\Delta G$，其余 $T\Delta S$ 可由热量提供：
+\begin{equation}
+  \Delta H=\Delta G+T\Delta S .
+  \label{eq:ch13-dh}
+\end{equation}
+298 K、0.1013 MPa 下，上述反应 $\Delta H=285.84\ \mathrm{kJ\,mol^{-1}}$，$\Delta G=237.14\ \mathrm{kJ\,mol^{-1}}$，$\Delta S=163.16\ \mathrm{J\,mol^{-1}\,K^{-1}}$，$T\Delta S=48.65\ \mathrm{kJ\,mol^{-1}}$。每生成 1 mol \ce{H2O} 转移 2 mol 电子，可逆分解电压与热中性电压为
+\begin{equation}
+  E_{\mathrm{rev}}=\frac{\Delta G}{nF}=\frac{237.14\times10^{3}}{2\times96485}=1.23\ \mathrm{V},\qquad
+  E_{\mathrm{tn}}=\frac{\Delta H}{nF}=\frac{285.84\times10^{3}}{2\times96485}=1.48\ \mathrm{V}.
+  \label{eq:ch13-voltages}
+\end{equation}
+$E_{\mathrm{rev}}$ 是可逆条件下的最小分解电压。槽电压介于 1.23 V 与 1.48 V 之间时电解池从环境吸热；等于 1.48 V 时与环境无净热交换，称为热中性电压；高于 1.48 V 时向外放热。实际电解槽因极化与欧姆损失，工作电压通常为 1.8--2.0 V。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.43\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  \def\s{0.019}
+  \draw[fill=Part3!70,draw=Part3] (0,2.30) rectangle ({237.14*\s},2.70);
+  \draw[fill=Part2!45,draw=Part2] ({237.14*\s},2.30) rectangle ({285.84*\s},2.70);
+  \node[anchor=south,text=Part3!85!black] at ({237.14*\s/2},2.75) {$\Delta G$ 237};
+  \node[anchor=south,text=Part2!85!black] at ({237.14*\s+48.7*\s/2},2.75) {$T\Delta S$ 49};
+  \node[anchor=north] at ({285.84*\s/2},2.20) {$\Delta H=286\ \mathrm{kJ\,mol^{-1}}$（液态水，298 K）};
+  \node[anchor=west,text=Part3!85!black] at (0,1.30) {电能：$E_{\mathrm{rev}}=1.23\ \mathrm{V}$};
+  \node[anchor=west,text=Part2!85!black] at (0,0.72) {热能：$E_{\mathrm{tn}}-E_{\mathrm{rev}}=0.25\ \mathrm{V}$};
+  \node[anchor=west] at (0,0.14) {热中性电压 $E_{\mathrm{tn}}=1.48\ \mathrm{V}$};
+  \draw[->,draw=Muted] (0,-0.35) -- ({285.84*\s},-0.35) node[right,font=\sffamily\scriptsize,text=Muted] {能量};
+\end{tikzpicture}
+\par\vspace{0.5mm}
+{\footnotesize (a) 298 K 液态水分解的能量分配}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.98\textwidth,height=5.2cm,
+  xlabel={温度 $T$ / K},ylabel={能量 / $\mathrm{kJ\,mol^{-1}}$},
+  xmin=0,xmax=4200,ymin=0,ymax=290,
+  xtick={0,1000,2000,3000,4000},
+  tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\scriptsize},
+  legend style={font=\sffamily\scriptsize,at={(0.98,0.03)},anchor=south east,draw=none,fill=none},
+  grid=major,grid style={Rule},
+]
+\addplot[Part2,thick,mark=*,mark size=1.2pt] coordinates {
+ (298,241.82) (800,246.46) (1300,249.51) (2000,251.67) (3000,253.26) (4000,254.85)};
+\addlegendentry{$\Delta H$}
+\addplot[Part3,thick,mark=square*,mark size=1.1pt] coordinates {
+ (298,228.60) (800,203.53) (1300,175.82) (2000,135.57) (3000,77.14) (4000,18.21)};
+\addlegendentry{$\Delta G$}
+\addplot[Part2!60,dashed,thick,mark=triangle*,mark size=1.4pt] coordinates {
+ (298,13.23) (800,42.92) (1300,73.69) (2000,116.10) (3000,176.11) (4000,236.63)};
+\addlegendentry{$T\Delta S$}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{0.5mm}
+{\footnotesize (b) 气态水分解能量随温度的变化}
+\end{minipage}
+\caption{水分解能量关系。(a) 298 K 下 $\Delta H$ 由 $\Delta G$ 与 $T\Delta S$ 构成；(b) 数据取自讲义《氢能源材料与器件》第 4 页高温热解表，反应为 \ce{H2O(g) -> H2(g) + 1/2 O2(g)}，常压下约 4300 K 时 $\Delta G$ 降为 0。}
+\label{fig:ch13-energy}
+\end{figure}
+
+\begin{readingbox}
+读图要点：(a) 中蓝色段为必须由电能提供的 $\Delta G$，橙色段为可逆热量需求，按电压换算为 1.23 V 与 0.25 V 之和 1.48 V。(b) 中 $\Delta H$ 随温度缓慢上升且约为 250 $\mathrm{kJ\,mol^{-1}}$，$\Delta G$ 在 2000 K 以下下降有限，超过 3000 K 后急剧下降，4000 K 时仅 $18.21\ \mathrm{kJ\,mol^{-1}}$；$T\Delta S$ 的快速增长是 $\Delta G$ 下降的直接原因，也是高温电解能用热能替代部分电能的依据。(b) 中气态水在 298 K 的 $\Delta H$ 为 241.82 $\mathrm{kJ\,mol^{-1}}$，与液态水相差 44.0 $\mathrm{kJ\,mol^{-1}}$ 的汽化焓。
+\end{readingbox}
+
+温度升高使 $\Delta G$、$E_{\mathrm{rev}}$ 降低，但电极腐蚀、密封与材料稳定性问题加剧。压力升高使可逆电压增大，常温下压力每增加 10 倍，可逆电压约增加 43 mV；高压电解虽略增电耗，却能直接输出高压氢气、节省下游压缩能耗，工业上普遍采用带压运行。
+
+\begin{formulabox}[水分解热力学与电解槽电压]
+\begin{align}
+  &\Delta H=\Delta G+T\Delta S, && \text{恒温恒压，}\Delta H\text{ 为总能量需求；}\\
+  &E_{\mathrm{rev}}=\frac{\Delta G}{nF},\quad E_{\mathrm{tn}}=\frac{\Delta H}{nF}, && n=2\ \text{（每 mol \ce{H2}），}F=96485\ \mathrm{C\,mol^{-1}};\\
+  &E_{\mathrm{cell}}=E_{\mathrm{rev}}+iR+\left|\eta_{\mathrm{an}}\right|+\left|\eta_{\mathrm{cat}}\right|, && \eta\ \text{为过电位，}iR\ \text{含电解液、隔膜与气泡电阻。}
+\end{align}
+298 K 液态水：$E_{\mathrm{rev}}=1.23\ \mathrm{V}$，$E_{\mathrm{tn}}=1.48\ \mathrm{V}$；气态水进料：$E_{\mathrm{tn}}=241.82/(2F)=1.25\ \mathrm{V}$。高温下 $E_{\mathrm{rev}}$ 下降，1473 K 时 $\Delta G\approx168\ \mathrm{kJ\,mol^{-1}}$、$E_{\mathrm{rev}}\approx0.87\ \mathrm{V}$，差值由高温热提供。
+\end{formulabox}
+
+\section{高温热解与热化学循环}
+
+将水蒸气直接加热到 2200 $^\circ\mathrm{C}$ 以上，部分水可离解为 \ce{H2} 与 \ce{O2}。该路线无中间试剂，但需 2200 $^\circ\mathrm{C}$ 以上热源，金属材料难以承受高温氧化与蠕变，需采用碳材料或陶瓷；高温氢氧混合气冷却时存在逆反应与爆炸风险。常压下 2000 K 时水分解率约 1\%，2500 K 约 9\%，3000 K 约 36\%，约 4300 K 时 $\Delta G$ 为 0。一步高温热解在工程上不具可行性，其价值在于说明升温可降低电能需求。
+
+热化学循环是在水系统中通过不同温度下的一系列化学反应将水分解，中间元素与化合物在封闭回路中循环使用。循环最高温度通常为 1073--1273 K，可与高温气冷堆或聚光太阳能的高温工艺热匹配。按物料分为金属氧化物体系（如 Fe、Co、Mn 氧化物）、卤化物体系与含硫体系。研究最多的是碘硫（I--S）循环：
+\begin{equation}
+  \ce{SO2 + I2 + 2H2O -> 2HI + H2SO4},\qquad
+  \ce{H2SO4 -> H2O + SO2 + 1/2 O2},\qquad
+  \ce{2HI -> H2 + I2}.
+  \label{eq:ch13-is}
+\end{equation}
+三式相加即水分解总反应，\ce{I2}、\ce{SO2} 与 \ce{H2SO4} 循环再生；硫酸分解需约 900 $^\circ\mathrm{C}$。碘硫循环连续操作热效率可达 52\%，成本较低，但存在反应控制、中间产物分离、强腐蚀与高温耐酸材料等问题，仍处于中试研发阶段。
+
+\section{电解水制氢}
+
+\subsection{原理与电极反应}
+
+电解水在直流电作用下将水分解为氢气和氧气。纯水电导率低，须加入强电解质：碱性介质（20\%--30\% KOH 或 NaOH）与酸性介质中的电极反应为
+\begin{align}
+  &\text{碱性：} && \text{阴极 } \ce{2H2O + 2e- -> H2 + 2OH-}, \quad \text{阳极 } \ce{2OH- -> 1/2 O2 + H2O + 2e-}; \label{eq:ch13-alk}\\
+  &\text{酸性：} && \text{阴极 } \ce{2H+ + 2e- -> H2}, \quad \text{阳极 } \ce{H2O -> 1/2 O2 + 2H+ + 2e-}. \label{eq:ch13-acid}
+\end{align}
+总反应的 $\Delta G$ 与 pH 无关，但两侧平衡电位随 pH 移动，析氢与析氧过电位随介质与电极材料变化。槽电压超出 $E_{\mathrm{rev}}$ 的部分包括阴极过电位、阳极过电位与欧姆压降：低电流密度区活化过电位占主导，高电流密度区欧姆压降与气泡附加电阻占主导。升高温度可降低欧姆电阻与活化过电位，提高压力可减少电解液含气量从而降低气泡电阻，加大循环流速可降低浓差极化。
+
+\subsection{法拉第定律、电耗与法拉第效率}
+
+每通过 $1\ \mathrm{F}=96485\ \mathrm{C}$ 电量，任一电极发生得失 1 mol 电子的反应。工业上用安时计量：
+\begin{equation}
+  1\ \mathrm{F}=26.8\ \mathrm{A\cdot h\,mol^{-1}},\qquad
+  n=\frac{It}{NF}=\frac{Q}{NF},\qquad m=nM,
+  \label{eq:ch13-faraday}
+\end{equation}
+其中 $I$ 为电流（A），$t$ 为时间（h），$Q$ 为电量（$\mathrm{A\cdot h}$），$N$ 为每摩尔产物对应的电子数（\ce{H2} 为 2，\ce{O2} 为 4）。电解 1 mol \ce{H2} 需 $2\times26.8=53.6\ \mathrm{A\cdot h}$。标准状况下 1 mol 气体体积 22.4 L，故
+\begin{equation}
+  V_{\mathrm{H_2}}=\frac{22.4\,It}{2F}\ (\mathrm{L}),\qquad
+  1\ \mathrm{Nm^3}\ \ce{H2}\ \Rightarrow\ Q=\frac{1000}{22.4}\times53.6=2390\ \mathrm{A\cdot h}.
+  \label{eq:ch13-volume}
+\end{equation}
+按 1.23 V 计，每 $\mathrm{m^3}$ 氢气理论电耗 $2390\times1.23=2.95\ \mathrm{kWh}$；按 1.48 V 计为 3.53 kWh；实际装置为 $4.5\sim5.5\ \mathrm{kWh\,Nm^{-3}}$。理论耗水量 $1000/22.4\times18.0=804\ \mathrm{g\,m^{-3}}$，考虑气体带出水蒸气后实际为 $840\sim880\ \mathrm{g\,m^{-3}}$。
+
+\begin{formulabox}[产氢量与效率的计算口径]
+\begin{align}
+  &\text{法拉第效率：} && \mathrm{FE}=\frac{V_{\text{实际}}}{V_{\text{理论}}}=\frac{n_{\text{实际}}}{n_{\text{理论}}}\times100\%;\\
+  &\text{电解池能量效率：} && \varepsilon_{\mathrm{cell}}=\frac{n_{\mathrm{H_2}}\,\mathrm{LHV}_{\mathrm{H_2}}}{W_{\mathrm{el}}}=\frac{E_{\mathrm{tn,eff}}}{V_{\mathrm{cell}}}\,\eta_{\mathrm{F}}\quad(\text{以 LHV 计});\\
+  &\text{总制氢效率：} && \varepsilon_{\mathrm{sys}}=\frac{\Delta H_R\,n_{\mathrm{H_2}}}{P_{\mathrm{el}}+\Delta Q}\quad(\text{按一次能源折算计，约 25\%--55\%}).
+\end{align}
+计算前须明确气体体积的状态基准（0 $^\circ\mathrm{C}$ 或 25 $^\circ\mathrm{C}$，101.325 kPa 或 1 bar）、电能与热能的边界以及效率采用 LHV 还是 HHV。讲义中“碱性 56\%、SPE 76\%、SOEC 90\% 以上”为电解效率，“25\%、35\%、55\%”为计入一次能源转换后的系统总制氢效率，二者不可混用。
+\end{formulabox}
+
+\begin{examplebox}[例题 13.1：恒流电解的产氢量、法拉第效率与电耗]
+某碱性电解槽以 $I=2000\ \mathrm{A}$ 恒流运行 $2.00\ \mathrm{h}$，标准状态（273.15 K、101.325 kPa）下产氢 $1.50\ \mathrm{m^3}$，平均槽电压 $1.90\ \mathrm{V}$。求理论产氢量、法拉第效率、直流电耗（$\mathrm{kWh\,Nm^{-3}}$ 与 $\mathrm{kWh\,kg^{-1}}$），以及电价 $0.30\ \text{元\,kWh}^{-1}$ 时的电费。
+
+解：$Q=It=2000\times2.00=4000\ \mathrm{A\cdot h}$，
+\[
+n_{\mathrm{H_2}}=\frac{4000}{2\times26.8}=74.63\ \mathrm{mol},\qquad
+V_{\mathrm{th}}=74.63\times22.4=1671\ \mathrm{L}=1.671\ \mathrm{Nm^3},
+\]
+$\mathrm{FE}=1.50/1.671=0.898$。输入电能 $W=UIt=1.90\times2000\times2.00=7.60\ \mathrm{kWh}$，
+\[
+w_V=\frac{7.60}{1.50}=5.07\ \mathrm{kWh\,Nm^{-3}},\qquad
+m_{\mathrm{H_2}}=\frac{1.50}{22.4}\times2.016=0.135\ \mathrm{kg},\qquad
+w_m=56.3\ \mathrm{kWh\,kg^{-1}}.
+\]
+电费 $7.60\times0.30=2.28$ 元，折合 $1.52\ \text{元\,Nm}^{-3}$（约 $11.3\ \text{元\,kg}^{-1}$）。结果均处于讲义给出的实际范围（$4.5\sim5.5\ \mathrm{kWh\,Nm^{-3}}$，FE 通常 90\% 以上）内。
+\end{examplebox}
+
+\begin{examplebox}[例题 13.2：小电流电解的法拉第效率与电压效率]
+(1) 电流 $0.200\ \mathrm{A}$、通电 $2.00\ \mathrm{h}$，标准状态收集 \ce{H2} $150\ \mathrm{mL}$，求 FE。解：$Q=0.400\ \mathrm{A\cdot h}$，$n=0.400/53.6=7.463\times10^{-3}\ \mathrm{mol}$，$V_{\mathrm{th}}=7.463\times10^{-3}\times22400=167.2\ \mathrm{mL}$，FE $=150/167.2=89.7\%$。讲义同一例题取理论值 169 mL 得 88.7\%，差异来自中间取整；若题目给定 169 mL 则按其计算。
+
+(2) 298 K 液态水电解，实际槽电压 $1.80\ \mathrm{V}$，求按热中性电压与按 $\Delta G$ 定义的电压效率。解：$1.48/1.80=82.2\%$，$1.23/1.80=68.3\%$，两者相差 $T\Delta S/\Delta H=17\%$，须注明基准。
+\end{examplebox}
+
+\begin{cautionbox}
+\begin{itemize}
+  \item $F=96485\ \mathrm{C\,mol^{-1}}=26.8\ \mathrm{A\cdot h\,mol^{-1}}$；用 26.8 时时间取 h，用 96485 时取 s，不可混代。
+  \item 每 mol \ce{H2} 对应 2 mol 电子，每 mol \ce{O2} 对应 4 mol 电子；计算 \ce{O2} 时沿用 $N=2$ 会使结果加倍。
+  \item 1.23 V 对应 $\Delta G$，1.48 V 对应液态水 $\Delta H$；水蒸气进料时热中性电压约 1.25 V。理论电耗 2.95 $\mathrm{kWh\,Nm^{-3}}$ 不能直接与实测电耗比较效率。
+  \item 法拉第效率低于 100\% 主要来自副反应、气体渗透与气液分离损失；能量效率还包含电压损失，二者不可混用。
+\end{itemize}
+\end{cautionbox}
+
+\subsection{电解水技术：ALK、PEM、AEM 与 SOEC}
+
+碱性电解槽（Alkaline Electrolyzer，ALK/AWE）以 20\%--30\% KOH 为电解液，Ni 基合金为电极，石棉布或聚砜为隔膜。其技术成熟、成本低（约 400--600 美元/kW）、单槽规模大、寿命可达 $1.2\times10^5\ \mathrm{h}$；缺点是电流密度低（0.2--0.5 $\mathrm{A\,cm^{-2}}$）、碱液与空气中 \ce{CO2} 生成碳酸盐堵塞多孔催化层、隔膜厚且气体易渗透、快速变载时两侧压差易致气体互串，动态响应慢。
+
+质子交换膜电解槽（Proton Exchange Membrane Electrolyzer，PEM/PEMWE）以全氟磺酸膜（Nafion）传导质子，阳极为 Ir 或 Ir--Ru 氧化物，阴极为 Pt 黑，阳极扩散层为多孔钛板或钛毡（可溅射 20--150 nm 铱），阴极扩散层为碳布，氧侧双极板须用钛或涂层钛。PEM 槽使用纯水，产氢纯度可达 99.99\% 以上，电流密度 1--2 $\mathrm{A\,cm^{-2}}$，电耗较低，动态响应快、结构紧凑，最适合可再生电力制氢；瓶颈是贵金属催化剂与双极板成本高（按讲义约 2000 美元/kW，寿命约 $1.0\times10^5\ \mathrm{h}$），高电位下 Ir 溶解与低载量催化剂稳定性是研究重点。
+
+阴离子交换膜电解槽（Anion Exchange Membrane Electrolyzer，AEM/AEMWE）用阴离子交换膜传导 \ce{OH-}，可在碱性介质中使用 Ni、Co、Fe 等非贵金属催化剂，兼具 ALK 的低成本与 PEM 的紧凑结构，且无碱液夹带污染；主要制约是膜的化学稳定性、热稳定性与离子传导率不足，处于研发阶段。固体氧化物电解槽（Solid Oxide Electrolyzer Cell，SOEC）在 700--1000 $^\circ\mathrm{C}$ 下电解水蒸气，电解质为 YSZ（6\%--10\% \ce{Y2O3} 掺杂 \ce{ZrO2}），阴极为 Ni--YSZ 金属陶瓷，阳极为 LSM 等钙钛矿氧化物；电极反应为阴极 \ce{H2O + 2e- -> H2 + O2-}、阳极 \ce{O2- -> 1/2 O2 + 2e-}。高温使部分电能由热能替代，电解效率可达 85\%--100\%，系统总制氢效率约 55\%，且可用非贵金属；但高温密封、热循环、材料衰减与启停不便限制其规模化，阴极入口须混入少量氢气以保护 Ni 不被氧化。
+
+\begin{table}[htbp]
+\centering
+\caption{四类电解水制氢技术对比}
+\label{tab:ch13-tech}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{17mm}YYYY@{}}
+\toprule
+\textbf{项目} & \textbf{ALK（碱性）} & \textbf{PEM（质子交换膜）} & \textbf{AEM（阴离子交换膜）} & \textbf{SOEC（固体氧化物）} \\
+\midrule
+电解质/隔膜 & 20\%--30\% KOH；石棉或聚砜隔膜 & 纯水；全氟磺酸膜（Nafion） & 1 M KOH 或纯水；阴离子交换膜 & 固体 YSZ 氧离子导体 \\
+电极材料 & Ni、Ni--Mo 合金 & 阳极 Ir/Ir--Ru 氧化物，阴极 Pt/C & Ni、Co、Fe 等非贵金属 & 阴极 Ni--YSZ，阳极 LSM 等 \\
+工作温度 & 70--90 $^\circ\mathrm{C}$ & 65--85 $^\circ\mathrm{C}$ & 65--85 $^\circ\mathrm{C}$ & 700--1000 $^\circ\mathrm{C}$ \\
+电流密度 & 0.2--0.5 $\mathrm{A\,cm^{-2}}$ & 1--2 $\mathrm{A\,cm^{-2}}$ & 0.8--2.2 $\mathrm{A\,cm^{-2}}$ & 1--10 $\mathrm{A\,cm^{-2}}$ \\
+电耗 & 4.5--5.5 $\mathrm{kWh\,Nm^{-3}}$ & 3.8--5.0 $\mathrm{kWh\,Nm^{-3}}$ & 4.0--4.5 $\mathrm{kWh\,Nm^{-3}}$ & 2.6--3.6 $\mathrm{kWh\,Nm^{-3}}$ \\
+电解效率 & 60\%--75\% & 70\%--90\% & 研发阶段 & 85\%--100\% \\
+产氢纯度 & $\ge99.8\%$，需脱碱雾 & $\ge99.99\%$ & 较高，无碱液夹带 & $\ge99.99\%$ \\
+动态响应 & 较慢，受气液平衡限制 & 快，适应波动电源 & 较快 & 慢，启停不便 \\
+寿命与成本 & 约 $1.2\times10^5\ \mathrm{h}$；400--600 美元/kW & 约 $1.0\times10^5\ \mathrm{h}$；约 2000 美元/kW & 受膜寿命限制，成本低于 PEM & 1000--1500 美元/kW；示范阶段 \\
+成熟度 & 商业化程度最高；碱液腐蚀 & 国外商业化，国内工业化前期 & 研发中，膜稳定性为瓶颈 & 高温高效，密封与热循环难 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\footnotesize\color{Muted} 来源：《氢能源材料与器件》第 34、39、53--56、65 页及第 12 页。冲突口径的取舍：一页性能表将 ALK 列为 1--2 $\mathrm{A\,cm^{-2}}$、PEM 列为 0.2--0.4 $\mathrm{A\,cm^{-2}}$，与其余页描述相反，按列错位处理；本表采用与多数页面一致的约 0.2--0.5（ALK）、1--2（PEM）$\mathrm{A\,cm^{-2}}$。}
+\end{table}
+
+\subsection{可再生电力制氢与电网匹配}
+
+风电与光伏出力波动、间歇且存在弃电，电解槽须适应变载与低负荷运行。ALK 槽因碱液循环、气液分离与隔膜压差要求，快速变载易造成氢气渗透与爆炸风险，适合稳定基荷电源或与电池储能、电网互补；PEM 槽响应快、负荷范围宽，适合与波动电源直接耦合；SOEC 热惯性与热循环衰减大，适合与稳定电源及高温热源配合。工程上采用“电网互补 + 储能缓冲 + 多槽协同”提高利用率，如利用弃风弃光电量制氢或建设并网型风光制氢示范。按讲义案例，2022 年建成的河北沽源 10 MW 风电制氢项目是国内较大的示范；兰州新区 10 MW 光伏配套两台 $1000\ \mathrm{Nm^3\,h^{-1}}$ 电解槽。电费占电解制氢生产费用约 80\%，降低电耗与获取低成本电力是两条并行的降本路径。
+
+\section{光催化与光电化学分解水}
+
+1972 年 Fujishima 与 Honda 发现 \ce{TiO2} 光电极可分解水，此后半导体光催化分解水（photocatalytic water splitting）成为太阳能直接制氢的重要方向。半导体吸收能量大于或等于禁带宽度 $E_g$ 的光子后，价带电子跃迁到导带，产生光生电子与空穴；导带电子还原 \ce{H+} 生成 \ce{H2}，价带空穴氧化 \ce{H2O} 生成 \ce{O2}（图~\ref{fig:ch13-photo}）。光催化全分解水须满足：$E_g$ 大于 1.23 eV；导带底电位比 \ce{H+/H2} 更负，价带顶电位比 \ce{O2/H2O} 更正；材料稳定、廉价并能吸收有效光子。实际体系还需为析氢、析氧过电位留出余量，$E_g$ 通常在 1.8--2.2 eV 以上。常见半导体禁带宽度为 \ce{TiO2} 3.2 eV、\ce{SrTiO3} 3.2 eV、\ce{ZnO} 3.2 eV、\ce{SnO2} 3.8 eV、\ce{WO3} 3.6 eV、\ce{Ta2O5} 4.6 eV、\ce{ZrO2} 5.0 eV、\ce{CdS} 2.4 eV、\ce{SiC} 3.0 eV。\ce{TiO2} 等宽禁带氧化物仅吸收紫外光（$\lambda<387\ \mathrm{nm}$）；\ce{CdS} 等窄禁带材料虽响应可见光，却存在光腐蚀与能带位置不满足全分解水的问题。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth]
+  \draw[->,thick,draw=Ink] (0,-2.9) -- (0,2.15) node[above] {$E$ / V (vs NHE, pH 0)};
+  \fill[Part3!25,draw=Part3,thick] (0.9,0.85) rectangle (4.0,1.45);
+  \node[text=Part3!85!black] at (2.45,1.15) {导带 CB（电子）};
+  \fill[Part2!25,draw=Part2,thick] (0.9,-2.05) rectangle (4.0,-1.45);
+  \node[text=Part2!85!black] at (2.45,-1.75) {价带 VB（空穴）};
+  \draw[<->,thick,draw=Ink] (0.55,1.45) -- (0.55,-1.45);
+  \node[anchor=east,align=center] at (0.48,0.0) {禁带宽度\\$E_g\ge1.23\ \mathrm{eV}$};
+  \draw[dashed,draw=Part3,thick] (4.2,0.0) -- (9.0,0.0);
+  \node[anchor=west,text=Part3!85!black] at (9.05,0.0) {\ce{H+/H2}：0 V};
+  \draw[dashed,draw=Part2,thick] (4.2,-1.1) -- (9.0,-1.1);
+  \node[anchor=west,text=Part2!85!black] at (9.05,-1.1) {\ce{O2/H2O}：$+1.23$ V};
+  \node[anchor=west,font=\sffamily\scriptsize,text=Muted] at (0.9,1.9) {吸光激发：$h\nu\ge E_g$};
+  \draw[->,thick,draw=Warn] (2.65,0.85) -- (2.65,-1.45) node[midway,right,font=\sffamily\scriptsize,text=Warn]{$h\nu$};
+  \node[anchor=west,font=\sffamily\scriptsize] at (4.3,0.42) {还原：\ce{2H+ + 2e- -> H2}};
+  \node[anchor=west,font=\sffamily\scriptsize] at (4.3,-1.52) {氧化：\ce{2H2O -> O2 + 4H+ + 4e-}};
+  \node[anchor=north,align=center,text width=8.2cm,font=\sffamily\scriptsize,text=Muted] at (4.6,-2.18) {导带底电位更负、价带顶电位更正才具驱动力；体相或表面复合使电子--空穴能量以热或荧光耗散};
+\end{tikzpicture}
+\caption{半导体光催化分解水的能带与氧化还原电位关系示意。纵轴向下为正，电位相对于可逆氢电极（RHE/NHE，pH 0）；pH 改变时两侧电位同步移动 59 mV/pH，热力学驱动力不变。}
+\label{fig:ch13-photo}
+\end{figure}
+
+\begin{readingbox}
+读图要点：把能带边与水的氧化还原电位放在同一电位标尺上比较，导带底须位于 \ce{H+/H2} 之上（更负），价带顶须位于 \ce{O2/H2O} 之下（更正），禁带宽度至少覆盖 1.23 V 的电位差。实际材料要为析氢、析氧过电位留出余量，合适禁带宽度多在 1.8--2.2 eV，对应约 560--690 nm 吸收边；宽禁带材料只吸收紫外光，窄禁带材料又易受热力学或稳定性限制，这是单一半导体全分解水效率偏低的原因。
+\end{readingbox}
+
+悬浮体系把粉末催化剂分散于水中，结构简单但存在氢氧混合与逆反应；Z 型（Z-scheme）体系用两种半导体分别完成氧化与还原，以电子介质连接，可同时利用可见光并抑制逆反应，按讲义数据其理论效率约 47\%、实际光转换效率约 8\%。光电化学（Photoelectrochemical，PEC）池由半导体光电极与对电极构成回路，光阳极空穴氧化水、电子经外电路到阴极还原质子，必要时施加少量偏压以克服过电位与能带不匹配。
+
+光催化效率受晶体结构、表面性质、助催化剂与反应条件影响。缺陷常成为电子--空穴复合中心，结晶完整、缺陷少的材料载流子寿命与迁移率更高；颗粒尺寸小、比表面积大则活性位点多，表面羟基有利于空穴捕获与电荷分离；Pt、NiO、\ce{RuO2} 等助催化剂降低过电位并提供反应位点；甲醇、三乙醇胺等牺牲剂消耗空穴、抑制复合，但牺牲了全分解水的意义。溶液的 pH、光强与无机离子也影响速率，温度影响相对较小。光催化直接分解水仍受效率低、产物分离难、催化剂稳定性不足与可见光响应窄的制约，尚未达到实际应用要求。
+
+\begin{qbankbox}[题库链接：氢能制取与热力学]
+\begin{itemize}
+  \item 法拉第定律的应用：阳极消耗 $2\ \mathrm{g}$ \ce{H2} 时求通过电荷量与阴极 \ce{O2} 质量。提示：$n(\ce{H2})=1\ \mathrm{mol}$，对应 2 mol 电子，阴极 \ce{O2} 为 0.5 mol。
+  \item 题库 3.5(a)--(c)：便携设备功率、燃料电池片数、100 h 寿命所需 \ce{H2} 质量。提示：先由 $P=UI$ 求功率，再按串联增电压、并联供电流确定片数，电量换算回 \ce{H2} 质量。
+  \item 题库 3.4：两种电极反应的净反应速率比较。提示：$r=I/(nFA)$，电极面积与电子数均不同，不能只比电流。
+  \item 燃料电池热力学效率 $\varepsilon=\Delta G/\Delta H$ 能否大于 1（题库第 8 题）：提示：从 $\Delta G=\Delta H-T\Delta S$ 与符号判断，结合 $\Delta S>0$ 的熵增反应说明。
+  \item 题库 2.4、2.5 与 3.1：$\Delta G$ 与 $E$ 的广度/强度关系、浓度对电压的影响、电极电势变化对反应方向的影响。提示：$E$ 与反应量无关；反应商减小使电压升高。
+\end{itemize}
+\end{qbankbox}

@@ -1,0 +1,475 @@
+\colorlet{MainColor}{Part1}
+\chapter{传质、极化与电化学表征}
+\label{ch:04}
+
+\begin{keybox}
+\begin{itemize}
+  \item 传质由扩散、迁移与对流动量共同贡献，Nernst--Planck 方程把三项作用统一写入物种通量；稀溶液且无外电场时退化为 Fick 定律。
+  \item 稳态扩散层内反应物浓度近似线性下降，表面浓度降至零时达到极限电流密度 $j_L=nFD^{\mathrm{eff}}c^0/\delta$。
+  \item 极化曲线由活化、欧姆与浓差三类损失叠加而成；低电流区受活化控制，中电流区欧姆损失近似线性，高电流区浓差损失急剧增大。
+  \item 电化学阻抗谱用小幅正弦扰动分离欧姆电阻、电荷转移电阻、双电层电容与扩散过程；循环伏安法用线性往返扫描判断可逆性、电容与扩散控制。
+  \item 稳态极化、EIS、CV/LSV、计时电流/电位、电流中断与 GITT 各有适用时间尺度；三电极测量与 $iR$ 降校正是获得可靠动力学参数的前提。
+\end{itemize}
+\end{keybox}
+
+\section{传质基础：Fick 定律与 Nernst--Planck 方程}
+
+电化学体系中的物质传递有三种基本形式：浓度梯度驱动的扩散、电势梯度驱动的迁移、流体运动带动的对流。对稀溶液中的物种 $i$，一维扩散通量由 Fick 第一定律给出：
+\begin{equation}
+  J_i=-D_i\frac{\partial c_i}{\partial x},
+  \label{eq:ch4-fick1}
+\end{equation}
+其中 $J_i$ 为摩尔通量（$\mathrm{mol\,m^{-2}\,s^{-1}}$），$D_i$ 为扩散系数（$\mathrm{m^2\,s^{-1}}$），$c_i$ 为体积摩尔浓度（$\mathrm{mol\,m^{-3}}$）。负号表示净扩散方向由高浓度指向低浓度。结合守恒方程 $\partial c_i/\partial t=-\partial J_i/\partial x$，在 $D_i$ 为常数时得到 Fick 第二定律：
+\begin{equation}
+  \frac{\partial c_i}{\partial t}=D_i\frac{\partial^2 c_i}{\partial x^2}.
+  \label{eq:ch4-fick2}
+\end{equation}
+三维情形写作 $\partial c_i/\partial t=D_i\nabla^2c_i$。Fick 第二定律描述浓度分布随时间趋于稳态的过程；达到稳态后 $\partial c_i/\partial t=0$，Fick 第一定律给出线性浓度分布。
+
+同时考虑扩散、迁移与对流，稀溶液中物种 $i$ 的 Nernst--Planck 方程为
+\begin{equation}
+  \bm{J}_i=-D_i\nabla c_i
+  -\frac{z_iFD_i}{RT}c_i\nabla\phi
+  +c_i\bm{v},
+  \label{eq:ch4-nernst-planck}
+\end{equation}
+其中 $z_i$ 为离子电荷数，$\phi$ 为电势（$\mathrm{V}$），$\bm{v}$ 为电解质流速（$\mathrm{m\,s^{-1}}$）。方程右侧三项依次为扩散项、迁移项与对流项；迁移项来自电势梯度对带电离子的静电力，其系数使用 Einstein 关系把迁移率与扩散系数联系起来。对无净电流、静止的二元对称电解质，扩散与迁移耦合会产生液接电势或扩散电势；在含支持电解质的溶液或高导电电解质中，迁移项常可并入有效电导率处理。多孔电极中孔壁阻碍扩散，常用有效扩散系数
+\begin{equation}
+  D^{\mathrm{eff}}=\varepsilon^{1.5}D\quad(\text{Bruggeman 近似}),
+  \qquad
+  D^{\mathrm{eff}}=\frac{\varepsilon}{\tau}D,
+  \label{eq:ch4-effective-diffusivity}
+\end{equation}
+其中 $\varepsilon$ 为孔隙率，$\tau$ 为曲折度。燃料电池气体扩散层与催化层的 $\varepsilon$ 通常约为 $0.4$，曲折结构使有效扩散系数显著低于自由气体扩散系数。
+
+\section{扩散层、极限电流与浓差极化}
+
+在电极表面的催化层，反应物被消耗、产物被生成；向流道方向，浓度逐渐恢复至体相值 $c^0$。把催化层表面到体相之间浓度发生变化的区域近似为厚度 $\delta$ 的扩散层，稳态下扩散通量近似为
+\begin{equation}
+  J=\frac{D^{\mathrm{eff}}(c^0-c^*)}{\delta},
+  \qquad
+  j=nFJ=\frac{nFD^{\mathrm{eff}}(c^0-c^*)}{\delta},
+  \label{eq:ch4-diffusion-flux}
+\end{equation}
+其中 $c^*$ 为催化层表面反应物浓度。由此得到表面浓度
+\begin{equation}
+  c^*=c^0-\frac{j\delta}{nFD^{\mathrm{eff}}}
+  =c^0\left(1-\frac{j}{j_L}\right),
+  \qquad
+  j_L=\frac{nFD^{\mathrm{eff}}c^0}{\delta}.
+  \label{eq:ch4-limiting-current}
+\end{equation}
+$j_L$ 称为极限电流密度：当 $c^*\to0$ 时反应物供给达到上限，电流密度不能超过 $j_L$。计算 $j_L$ 时 $n$ 必须与所考察的反应物匹配：\ce{H2} 氧化对应 $n=2$，\ce{O2} 还原对应 $n=4$；同一电池的阳极与阴极各有自己的极限电流密度，实际工作电压通常远未达到 $j_L$ 就被欧姆或活化损失拉低至零。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,scale=0.95]
+  % axes
+  \draw[-{Stealth[length=2.2mm]},Ink] (0,0) -- (7.2,0) node[below left] {$x$};
+  \draw[-{Stealth[length=2.2mm]},Ink] (0,0) -- (0,4.4) node[above left] {$c$};
+  % diffusion layer boundaries
+  \draw[dashed,Muted] (0.15,0) -- (0.15,4.15);
+  \draw[dashed,Muted] (4.1,0) -- (4.1,4.15);
+  \node[text=Muted,align=center,font=\sffamily\scriptsize] at (2.1,4.28) {扩散层 $0<x<\delta$};
+  \node[text=Muted,align=center,font=\sffamily\scriptsize] at (5.6,4.28) {体相/流道};
+  \node[text=Ink,align=center,font=\sffamily\scriptsize] at (0.15,-0.35) {催化层表面};
+  \node[text=Ink,align=center,font=\sffamily\scriptsize] at (4.1,-0.35) {$\delta$};
+  % c0 level
+  \draw[dotted,Ink!55] (0.15,3.55) -- (6.8,3.55);
+  \node[text=Ink,anchor=south,font=\sffamily\scriptsize] at (6.35,3.58) {$c^0$};
+  % curves
+  \draw[Muted,thick] (0.15,3.55) -- (6.8,3.55);
+  \node[text=Muted,anchor=west,font=\sffamily\scriptsize] at (6.9,3.55) {$j=0$};
+  \draw[Part1!55,thick] (0.15,2.35) -- (4.1,3.55) -- (6.8,3.55);
+  \node[text=Part1!70!black,anchor=west,font=\sffamily\scriptsize] at (6.9,3.55) {};
+  \node[text=Part1!70!black,anchor=west,font=\sffamily\scriptsize] at (6.9,2.75) {$0<j<j_L$};
+  \draw[Part1!80,thick] (0.15,1.25) -- (4.1,3.55) -- (6.8,3.55);
+  \draw[Part1,very thick] (0.15,0.15) -- (4.1,3.55) -- (6.8,3.55);
+  \node[text=Part1!90!black,anchor=west,font=\sffamily\scriptsize] at (6.9,1.25) {$j\to j_L$};
+  \node[text=Part1!90!black,anchor=west,font=\sffamily\scriptsize] at (6.9,0.35) {$c^*\to0$};
+  \draw[dotted,Part1!70] (0.15,1.25) -- (4.1,1.25);
+  \node[text=Part1!80!black,anchor=east,font=\sffamily\scriptsize] at (0.02,1.25) {$c^*$};
+  \node[text=Ink,anchor=east,font=\sffamily\scriptsize] at (0.02,3.55) {$c^0$};
+\end{tikzpicture}
+\caption{稳态扩散层内的反应物浓度分布（示意）。$x=0$ 为催化层表面，$x=\delta$ 为扩散层外缘；不同曲线对应不同电流密度，$j\to j_L$ 时表面浓度趋近于零，浓度剖面线性假设不再适用于极靠近 $j_L$ 的工况。}
+\label{fig:ch4-diffusion-layer}
+\end{figure}
+
+\begin{readingbox}
+曲线在扩散层内为直线，斜率大小与电流密度成正比；越过 $x=\delta$ 后液相/气相充分混合，浓度保持为体相值 $c^0$。电流密度越大，催化层表面浓度 $c^*$ 越低，浓度梯度越陡；当直线延伸到横轴时达到极限电流。提高 $j_L$ 的途径包括提高体相浓度与总压、增大有效扩散系数、减小扩散层厚度与流道阻力。实际多孔电极中 $D^{\mathrm{eff}}$ 与 $\delta$ 需要通过孔隙结构或实验拟合确定，图中的线性分布是工程近似。
+\end{readingbox}
+
+表面浓度下降通过两条路径造成浓差过电位。热力学路径是 Nernst 电压下降：把式 \eqref{eq:ch4-limiting-current} 代入 Nernst 方程，单反应物近似下
+\begin{equation}
+  \eta_{\mathrm{conc,Nernst}}
+  =\frac{RT}{nF}\ln\frac{c^0}{c^*}
+  =\frac{RT}{nF}\ln\frac{j_L}{j_L-j}.
+  \label{eq:ch4-conc-nernst}
+\end{equation}
+动力学路径是表面反应物浓度下降使式 \eqref{eq:ch3-bv-concentration} 中的正向分电流减小，表观活化过电位增加：
+\begin{equation}
+  \eta_{\mathrm{conc,BV}}
+  =\frac{RT}{\alpha nF}\ln\frac{c^0}{c^*}
+  =\frac{RT}{\alpha nF}\ln\frac{j_L}{j_L-j}.
+  \label{eq:ch4-conc-bv}
+\end{equation}
+两项合并得到常用的浓差过电位表达式
+\begin{equation}
+  \eta_{\mathrm{conc}}
+  =\frac{RT}{nF}\left(1+\frac{1}{\alpha}\right)
+  \ln\frac{j_L}{j_L-j},\qquad j<j_L.
+  \label{eq:ch4-conc-total}
+\end{equation}
+在 $j\ll j_L$ 时浓差损失很小，$j\to j_L$ 时对数发散；实际曲线还会受到孔隙内非稳态扩散、产物积累与气流分布不均的影响。工程上常把浓差项写成经验形式 $\eta_{\mathrm{conc}}=c\ln[j_L/(j_L-j)]$，其中 $c$ 由实验拟合。
+
+\begin{examplebox}[例 4.1 氧阴极极限电流密度]
+某燃料电池阴极在 $80^{\circ}\mathrm{C}$ 下运行，简化取氧的有效扩散系数 $D^{\mathrm{eff}}=1.0\times10^{-2}\ \mathrm{cm^2\,s^{-1}}$，扩散层厚度 $\delta=200\ \mu\mathrm{m}$，催化层表面体相氧浓度 $c^0=1.0\times10^{-5}\ \mathrm{mol\,cm^{-3}}$。求氧还原反应的极限电流密度。
+
+\textbf{解：} 氧还原 \ce{O2 + 4H+ + 4e- -> 2H2O}，$n=4$。先统一单位：$\delta=200\ \mu\mathrm{m}=200\times10^{-4}\ \mathrm{cm}=0.0200\ \mathrm{cm}$。由式 \eqref{eq:ch4-limiting-current}
+\[
+  j_L=\frac{nFD^{\mathrm{eff}}c^0}{\delta}
+  =\frac{4\times96485\times1.0\times10^{-2}\times1.0\times10^{-5}}{0.0200}
+  =1.93\ \mathrm{A\,cm^{-2}}.
+\]
+该数值为扩散供给上限；若工作电流为 $1.50\ \mathrm{A\,cm^{-2}}$，则表面氧浓度为
+\[
+  c^*=c^0\left(1-\frac{j}{j_L}\right)=1.0\times10^{-5}\left(1-\frac{1.50}{1.93}\right)=2.2\times10^{-6}\ \mathrm{mol\,cm^{-3}},
+\]
+已降至体相值的约 $22\%$，说明高电流区必须同时考虑氧传质与催化层利用率。
+\end{examplebox}
+
+\section{欧姆极化与面积比电阻}
+
+电子导体的电阻、离子导体的电阻与接触电阻串联构成电池欧姆电阻。对截面积 $A$、长度 $L$、电导率 $\sigma$ 的均匀导体，
+\begin{equation}
+  R_{\mathrm{ohm}}=R_{\mathrm{elec}}+R_{\mathrm{ionic}}+R_{\mathrm{contact}},
+  \qquad
+  R=\frac{L}{\sigma A},
+  \qquad
+  \eta_{\mathrm{ohmic}}=iR_{\mathrm{ohm}}.
+  \label{eq:ch4-ohmic}
+\end{equation}
+电池面积不同而其他条件相同时，总电阻随面积增大而减小，直接比较 $R$ 会误判性能。用面积比电阻（area-specific resistance, ASR）消除面积影响：
+\begin{equation}
+  \mathrm{ASR}=RA=\frac{L}{\sigma},
+  \qquad
+  \eta_{\mathrm{ohmic}}=j\,\mathrm{ASR}.
+  \label{eq:ch4-asr}
+\end{equation}
+$\mathrm{ASR}$ 的单位为 $\Omega\,\mathrm{cm^2}$ 或 $\Omega\,\mathrm{m^2}$。对膜电极组件，$\mathrm{ASR}=L/\sigma$ 说明减薄电解质或提高电导率都能线性降低欧姆损失；电解质过薄又会带来机械强度下降、针孔、电子短路与反应物穿越，最终性能由多种因素折中。多数燃料电池中离子电阻远大于电子电阻，欧姆损失主要来自电解质与离聚物。
+
+\begin{examplebox}[例 4.2 膜厚度对欧姆损失的影响]
+某质子交换膜燃料电池电极面积 $A=10.0\ \mathrm{cm^2}$，膜电导率 $\sigma=0.10\ \mathrm{S\,cm^{-1}}$，电子与接触电阻合计 $R_{\mathrm{elec}}=0.0050\ \Omega$，工作电流密度 $j=1.00\ \mathrm{A\,cm^{-2}}$。分别求膜厚 $100\ \mu\mathrm{m}$ 与 $50\ \mu\mathrm{m}$ 时的欧姆损失与总 ASR。
+
+\textbf{解：} 工作电流 $i=jA=1.00\times10.0=10.0\ \mathrm{A}$。
+（1）$L=100\ \mu\mathrm{m}=0.0100\ \mathrm{cm}$：
+\[
+  R_{\mathrm{ionic}}=\frac{L}{\sigma A}
+  =\frac{0.0100}{0.10\times10.0}=0.0100\ \Omega,
+\]
+\[
+  \eta_{\mathrm{ohmic}}=i(R_{\mathrm{elec}}+R_{\mathrm{ionic}})
+  =10.0\times(0.0050+0.0100)=0.150\ \mathrm{V},
+\]
+总 ASR$=R_{\mathrm{total}}A=(0.0150)(10.0)=0.150\ \Omega\,\mathrm{cm^2}$。
+（2）$L=50\ \mu\mathrm{m}=0.0050\ \mathrm{cm}$：同理 $R_{\mathrm{ionic}}=0.0050\ \Omega$，$\eta_{\mathrm{ohmic}}=10.0\times0.0100=0.100\ \mathrm{V}$，ASR$=0.100\ \Omega\,\mathrm{cm^2}$。膜厚减半使欧姆损失下降 $1/3$，其余损失来自未减半的电子与接触电阻。
+\end{examplebox}
+
+\section{极化曲线与三区域损失分解}
+
+燃料电池稳态极化曲线把工作电压写成可逆电压减去三类损失：
+\begin{equation}
+  V_{\mathrm{cell}}=E_{\mathrm{rev}}
+  -\underbrace{\eta_{\mathrm{act}}}_{\text{活化}}
+  -\underbrace{j\,\mathrm{ASR}}_{\text{欧姆}}
+  -\underbrace{\eta_{\mathrm{conc}}}_{\text{浓差}},
+  \label{eq:ch4-polarization}
+\end{equation}
+其中 $\eta_{\mathrm{act}}$ 包含阴阳两极活化过电位之和，$\eta_{\mathrm{conc}}$ 包含两极浓差过电位。低电流区 $\eta_{\mathrm{act}}$ 随 $\log j$ 迅速增大，曲线呈陡降；中电流区活化损失变化趋缓，欧姆损失 $j\,\mathrm{ASR}$ 近似线性，曲线呈斜直线；高电流区反应物表面浓度趋近于零，浓差损失按对数发散，曲线快速下弯直至截止。若存在燃料穿越或内部漏电，开路附近还会出现额外的电压降，使 OCV 低于 $E_{\mathrm{rev}}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{axis}[
+  width=0.86\textwidth,height=6.2cm,
+  xmin=0,xmax=1.95,ymin=0.5,ymax=1.25,
+  xlabel={电流密度 $j/(\mathrm{A\,cm^{-2}})$},
+  ylabel={电池电压 $V_{\mathrm{cell}}/\mathrm{V}$},
+  axis line style={Muted},tick style={Muted},
+  legend style={at={(0.02,0.03)},anchor=south west,draw=none,fill=white,fill opacity=0.85,text opacity=1,font=\sffamily\tiny},
+  clip=false
+]
+  \addplot[Ink!55,dashed,thick,domain=0:1.95,samples=2] {1.19};
+  \addlegendentry{可逆电压 $E_{\mathrm{rev}}$}
+  \addplot[Part1!45,thick,domain=0:1.95,samples=180] {1.19-0.05916*log10(1+x/1e-4)};
+  \addlegendentry{扣除活化损失}
+  \addplot[Part1!70,thick,domain=0:1.95,samples=180] {1.19-0.05916*log10(1+x/1e-4)-0.10*x};
+  \addlegendentry{再扣除欧姆损失}
+  \addplot[Part1,very thick,domain=0:1.90,samples=220] {1.19-0.05916*log10(1+x/1e-4)-0.10*x-0.03852*ln(2/(2-x))};
+  \addlegendentry{完整极化曲线}
+  \draw[dashed,Muted] (axis cs:0.25,0.70) -- (axis cs:0.25,1.22);
+  \draw[dashed,Muted] (axis cs:0.95,0.60) -- (axis cs:0.95,1.22);
+  \draw[dashed,Muted] (axis cs:1.78,0.50) -- (axis cs:1.78,1.22);
+  \node[text=Ink,font=\sffamily\tiny,align=center] at (axis cs:0.24,1.235) {活化控制};
+  \node[text=Ink,font=\sffamily\tiny,align=center] at (axis cs:0.95,1.235) {欧姆主导};
+  \node[text=Ink,font=\sffamily\tiny,align=center] at (axis cs:1.78,1.235) {浓差控制};
+\end{axis}
+\end{tikzpicture}
+\caption{极化曲线三区域损失分解（按典型参数计算，示意）。取 $E_{\mathrm{rev}}=1.19\ \mathrm{V}$、$j_0=10^{-4}\ \mathrm{A\,cm^{-2}}$、Tafel 斜率 $59\ \mathrm{mV\,dec^{-1}}$、$\mathrm{ASR}=0.10\ \Omega\,\mathrm{cm^2}$、$j_L=2.0\ \mathrm{A\,cm^{-2}}$、$\alpha=0.5$、$n=2$、$298\ \mathrm{K}$；曲线不代表实验数据。}
+\label{fig:ch4-polarization}
+\end{figure}
+
+\begin{readingbox}
+从可逆电压水平线向下逐层扣除损失：低电流区曲线快速下降，主要由活化过电位控制；中电流区近似直线，斜率约为 ASR（单位 $\Omega\,\mathrm{cm^2}$），若把纵轴换为 $V$、横轴换为 $j$，斜率数值即为面积比电阻；高电流区曲线向下弯曲，渐近于 $j_L$。若实际极化曲线的中段斜率变大，应优先检查膜电阻、接触电阻与电极厚度；若高电流端提前下垂，应检查气体扩散层水淹、催化层孔隙率与流道供气。Tafel 拟合只能取低电流活化区并须先扣除欧姆降。
+\end{readingbox}
+
+\section{电化学阻抗谱：Nyquist 图与等效电路}
+
+电化学阻抗谱（electrochemical impedance spectroscopy, EIS）在工作点叠加小幅正弦扰动，测量阻抗随频率的变化。通常取 $5$--$10\ \mathrm{mV}$ 的交流电压扰动，使工作点附近近似线性；频率从高频扫到低频。复阻抗定义为
+\begin{equation}
+  Z(\omega)=\frac{V(\omega)}{I(\omega)}=Z'(\omega)+jZ''(\omega),
+  \qquad
+  \omega=2\pi f,
+  \label{eq:ch4-impedance}
+\end{equation}
+其中 $Z'$ 为实部，$Z''$ 为虚部，$j=\sqrt{-1}$（与电流密度符号区分）。电容阻抗为 $1/(j\omega C)=-j/(\omega C)$，因此电容性响应的 $Z''<0$；Nyquist 图以 $Z'$ 为横轴、$-Z''$ 为纵轴，使上半平面表示电容性行为。高频时电容近似短路，低频时电容近似开路，这一规律是读图的基本工具。
+
+最简单的界面等效电路是溶液电阻 $R_s$ 与界面并联单元串联。若界面只有双电层电容 $C_{\mathrm{dl}}$ 与电荷转移电阻 $R_{\mathrm{ct}}$ 并联（不含扩散），则
+\begin{equation}
+  Z(\omega)=R_s+\frac{R_{\mathrm{ct}}}{1+j\omega R_{\mathrm{ct}}C_{\mathrm{dl}}},
+  \label{eq:ch4-randles}
+\end{equation}
+实部与虚部分别为
+\begin{equation}
+  Z'=R_s+\frac{R_{\mathrm{ct}}}{1+(\omega R_{\mathrm{ct}}C_{\mathrm{dl}})^2},
+  \qquad
+  -Z''=\frac{\omega R_{\mathrm{ct}}^2C_{\mathrm{dl}}}{1+(\omega R_{\mathrm{ct}}C_{\mathrm{dl}})^2}.
+  \label{eq:ch4-randles-components}
+\end{equation}
+消去 $\omega$ 得到以 $(R_s+R_{\mathrm{ct}}/2,0)$ 为圆心、半径 $R_{\mathrm{ct}}/2$ 的半圆。高频端 $\omega\to\infty$ 时 $Z'\to R_s$、$-Z''\to0$；低频端 $\omega\to0$ 时 $Z'\to R_s+R_{\mathrm{ct}}$、$-Z''\to0$。半圆顶点满足 $\omega_{\max}=1/(R_{\mathrm{ct}}C_{\mathrm{dl}})$，因而
+\begin{equation}
+  R_{\mathrm{ct}}=Z'_{\text{低频}}-Z'_{\text{高频}},\qquad
+  C_{\mathrm{dl}}=\frac{1}{\omega_{\max}R_{\mathrm{ct}}}
+  =\frac{1}{2\pi f_{\max}R_{\mathrm{ct}}}.
+  \label{eq:ch4-eis-parameters}
+\end{equation}
+实际电极存在弥散效应，半圆常被压扁，可用常相位角元件（constant phase element, CPE）$Q$ 与弥散指数 $\alpha$（$0<\alpha\le1$）替代理想电容；此时顶点频率与 $C_{\mathrm{dl}}$ 的换算须使用拟合得到的等效元件参数。
+
+当传质参与时，低频区出现扩散阻抗。半无限扩散的 Warburg 阻抗为
+\begin{equation}
+  Z_{\mathrm{W}}(\omega)=\frac{\sigma_{\mathrm{W}}}{\sqrt{\omega}}(1-j),
+  \qquad
+  \sigma_{\mathrm{W}}\propto\frac{1}{c^0\sqrt{D}},
+  \label{eq:ch4-warburg}
+\end{equation}
+在 Nyquist 图上表现为斜率 $1$ 的 $45^\circ$ 直线；扩散层厚度有限时，低频端会弯回实轴，称为有限长度 Warburg 或阻塞扩散，其低频实轴截距与扩散层厚度相关。Warburg 系数 $\sigma_{\mathrm{W}}$ 与体相浓度和扩散系数平方根成反比：浓度越低或扩散越慢，扩散阻抗越大。完整 Randles 电路可把 $Z_{\mathrm{W}}$ 与 $R_{\mathrm{ct}}$ 串联后，再与 $C_{\mathrm{dl}}$ 并联，整体与 $R_s$ 串联，对应“高频欧姆截距—中频电荷转移半圆—低频扩散斜线”的谱图。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{0.43\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.95]
+  % terminals
+  \draw[Ink,thick] (0,0) -- (0.45,0);
+  \draw[Ink,thick,fill=Part1!8] (0.45,-0.22) rectangle (1.25,0.22);
+  \node[text=Ink,above] at (0.85,0.22) {$R_s$};
+  \draw[Ink,thick] (1.25,0) -- (1.9,0);
+  % split
+  \draw[Ink,thick] (1.9,0) -- (1.9,1.0) -- (2.45,1.0);
+  \draw[Part1,thick] (2.45,0.68) -- (2.45,1.32);
+  \draw[Part1,thick] (2.70,0.68) -- (2.70,1.32);
+  \draw[Ink,thick] (2.70,1.0) -- (4.15,1.0) -- (4.15,0);
+  \node[text=Part1!90!black,above] at (2.58,1.32) {$C_{\mathrm{dl}}$};
+  % lower branch
+  \draw[Ink,thick] (1.9,0) -- (1.9,-1.0) -- (2.08,-1.0);
+  \draw[Ink,thick,fill=Part1!8] (2.08,-1.22) rectangle (2.82,-0.78);
+  \node[text=Ink,below] at (2.45,-1.22) {$R_{\mathrm{ct}}$};
+  \draw[Ink,thick] (2.82,-1.0) -- (3.02,-1.0);
+  \draw[Ink,thick,fill=Part1!14] (3.02,-1.22) rectangle (3.68,-0.78);
+  \node[text=Part1!90!black] at (3.35,-1.0) {$Z_{\mathrm{W}}$};
+  \draw[Ink,thick] (3.68,-1.0) -- (4.15,-1.0) -- (4.15,0);
+  \draw[Ink,thick] (4.15,0) -- (4.65,0);
+  \node[text=Muted,align=center,font=\sffamily\tiny] at (2.45,-1.75) {简化 Randles 电路};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.95]
+  \draw[-{Stealth[length=2.2mm]},Ink] (0,0) -- (5.4,0) node[below left] {$Z'$};
+  \draw[-{Stealth[length=2.2mm]},Ink] (0,0) -- (0,3.45) node[above left] {$-Z''$};
+  \draw[Part1,very thick] (0.85,0) arc[start angle=180,end angle=0,radius=1.6];
+  \draw[Part1!75,thick] (4.05,0) -- (4.95,0.90);
+  \draw[dashed,Muted] (2.45,1.60) -- (2.45,0);
+  \fill[Ink] (2.45,1.60) circle (0.045);
+  \node[text=Ink,anchor=south,font=\sffamily\tiny] at (2.45,1.66) {$\omega_{\max}=1/(R_{\mathrm{ct}}C_{\mathrm{dl}})$};
+  \node[text=Muted,anchor=west,font=\sffamily\tiny] at (4.62,0.74) {Warburg $45^\circ$};
+  \node[text=Muted,anchor=west,font=\sffamily\tiny] at (0.15,0.30) {高频};
+  \node[text=Muted,anchor=west,font=\sffamily\tiny] at (4.18,0.32) {低频};
+  % arrows under axis
+  \draw[<->,Ink] (0,-0.30) -- (0.85,-0.30) node[midway,below] {$R_s$};
+  \draw[<->,Ink] (0.85,-0.30) -- (4.05,-0.30) node[midway,below] {$R_{\mathrm{ct}}$};
+  \node[text=Part1!85!black,anchor=west] at (4.5,0.03) {};
+\end{tikzpicture}
+\end{minipage}
+\caption{Nyquist 图与等效电路（示意）。左图为溶液电阻 $R_s$ 串联“双电层电容 $C_{\mathrm{dl}}$ 与电荷转移电阻 $R_{\mathrm{ct}}$、Warburg 阻抗 $Z_{\mathrm{W}}$ 支路”的简化 Randles 电路；右图为对应的半圆与低频 $45^\circ$ 扩散线。}
+\label{fig:ch4-nyquist}
+\end{figure}
+
+\begin{readingbox}
+先看高频端与实轴的交点，它给出溶液、电解质及接触电阻之和 $R_s$；半圆的直径给出电荷转移电阻 $R_{\mathrm{ct}}$，直径越小说明界面反应越快、$j_0$ 越大；半圆顶点对应的频率 $f_{\max}$ 满足 $f_{\max}=1/(2\pi R_{\mathrm{ct}}C_{\mathrm{dl}})$，可求双电层电容；低频区出现斜率 $45^\circ$ 的直线，说明扩散开始主导，直线越长或越偏离理想直线，浓差极化越显著。若低频端弯回实轴，说明扩散层有限厚；若高频半圆被压扁，需用常相位角元件拟合，不能直接用理想 RC 公式。
+\end{readingbox}
+
+\begin{examplebox}[例 4.3 由 Nyquist 图提取 $R_{\mathrm{ct}}$ 与 $C_{\mathrm{dl}}$]
+某电极的 Nyquist 图在高频端与实轴交于 $0.08\ \Omega\,\mathrm{cm^2}$，中频半圆低频端交于 $0.50\ \Omega\,\mathrm{cm^2}$，半圆顶点频率为 $50\ \mathrm{Hz}$。求溶液电阻 $R_s$、电荷转移电阻 $R_{\mathrm{ct}}$ 与双电层电容 $C_{\mathrm{dl}}$。
+
+\textbf{解：} 高频截距即为 $R_s=0.08\ \Omega\,\mathrm{cm^2}$。半圆直径
+\[
+  R_{\mathrm{ct}}=0.50-0.08=0.42\ \Omega\,\mathrm{cm^2}.
+\]
+由式 \eqref{eq:ch4-eis-parameters}
+\[
+  C_{\mathrm{dl}}=\frac{1}{2\pi f_{\max}R_{\mathrm{ct}}}
+  =\frac{1}{2\pi\times50\times0.42}
+  =7.6\times10^{-3}\ \mathrm{F\,cm^{-2}}
+  =7.6\ \mathrm{mF\,cm^{-2}}.
+\]
+该电容值按几何面积归一化，明显高于光滑电极的 $10$--$40\ \mu\mathrm{F\,cm^{-2}}$，反映多孔电极具有较大的真实界面面积。
+\end{examplebox}
+
+\begin{table}[htbp]
+\centering
+\caption{EIS 谱图特征与物理含义}
+\label{tab:ch4-eis-features}
+\small
+\begin{tabularx}{\textwidth}{@{}L{34mm}L{45mm}Y@{}}
+\toprule
+\textbf{Nyquist 特征} & \textbf{对应过程} & \textbf{提取量与注意事项} \\
+\midrule
+高频实轴截距 & 溶液、膜、接触电阻 & $R_s$；须确认高频感性伪影已排除 \\
+中频半圆直径 & 界面电荷转移 & $R_{\mathrm{ct}}$；多时间常数时需分峰拟合 \\
+半圆顶点频率 & 界面 RC 时间常数 & $C_{\mathrm{dl}}=1/(2\pi f_{\max}R_{\mathrm{ct}})$；弥散体系用 CPE 修正 \\
+低频 $45^\circ$ 直线 & 半无限扩散 & Warburg 系数 $\sigma_{\mathrm{W}}$；与 $c^0\sqrt{D}$ 成反比 \\
+低频回弯 & 有限层扩散 & 扩散层厚度与低频实轴截距有关 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{循环伏安、计时方法与暂态表征}
+
+循环伏安法（cyclic voltammetry, CV）控制工作电极电势在两个电位限之间按恒定扫速 $v=\dd E/\dd t$ 往返线性扫描，记录电流随电势的变化。正向扫描时发生氧化反应出现阳极峰，反向扫描时还原产物被还原出现阴极峰；峰的形状与位置由电荷转移速率、扩散系数、扫描速率与耦合化学反应共同决定。对可逆的扩散控制体系，$298.15\ \mathrm{K}$ 下峰电流满足 Randles--Sevcik 方程：
+\begin{equation}
+  i_p=2.69\times10^{5}\,n^{3/2}A\,D^{1/2}c\,v^{1/2},
+  \label{eq:ch4-randles-sevcik}
+\end{equation}
+其中 $i_p$ 单位为 $\mathrm{A}$，$A$ 为电极面积（$\mathrm{cm^2}$），$D$ 为扩散系数（$\mathrm{cm^2\,s^{-1}}$），$c$ 为体相浓度（$\mathrm{mol\,cm^{-3}}$），$v$ 为扫速（$\mathrm{V\,s^{-1}}$）。可逆体系的理论峰电位差 $\Delta E_p=E_{pa}-E_{pc}\approx59/n\ \mathrm{mV}$，峰电流比 $i_{pa}/i_{pc}\approx1$。当体系不可逆时，峰电位差随扫速增大而增大，反向峰减弱甚至消失；当物种吸附在电极表面或形成薄层时，峰电流正比于 $v$，与扩散控制体系的 $v^{1/2}$ 关系不同，理想表面可逆过程的 $\Delta E_p\approx0$。双电层充电产生近似矩形的背景电流 $i_c=C_{\mathrm{dl}}Av$；扫速越高，背景电流越大，因此低浓度或小信号测量须扣除电容背景。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,scale=0.95]
+  \draw[-{Stealth[length=2.2mm]},Ink] (-0.3,0) -- (5.9,0) node[below left] {$E$};
+  \draw[-{Stealth[length=2.2mm]},Ink] (0,-1.45) -- (0,1.55) node[above left] {$i$};
+  % capacitive background
+  \draw[dashed,Part1!55,thick] (0.2,0.25) -- (5.0,0.25);
+  \draw[dashed,Part1!55,thick] (0.2,-0.25) -- (5.0,-0.25);
+  \draw[dashed,Part1!55] (0.2,-0.25) -- (0.2,0.25);
+  \draw[dashed,Part1!55] (5.0,-0.25) -- (5.0,0.25);
+  \node[text=Part1!70!black,anchor=west,font=\sffamily\scriptsize] at (5.05,0.25) {$+i_c$};
+  \node[text=Part1!70!black,anchor=west,font=\sffamily\scriptsize] at (5.05,-0.25) {$-i_c$};
+  \node[text=Part1!70!black,anchor=west,font=\sffamily\tiny,align=left] at (4.55,0.62) {$i_c=C_{\mathrm{dl}}Av$};
+  % CV curve
+  \draw[Part1,very thick] plot[smooth,tension=0.65] coordinates {
+    (0.2,0.02) (0.85,0.08) (1.55,0.15) (2.05,0.30) (2.35,0.88)
+    (2.62,1.05) (2.86,0.62) (3.35,0.36) (4.15,0.28) (5.0,0.22)
+  };
+  \draw[Part1,very thick] plot[smooth,tension=0.65] coordinates {
+    (5.0,0.22) (4.65,-0.08) (4.05,-0.20) (3.35,-0.26) (3.05,-0.45)
+    (2.80,-0.90) (2.55,-0.98) (2.30,-0.52) (1.95,-0.20) (1.25,-0.10) (0.2,-0.05)
+  };
+  % arrows
+  \draw[-{Stealth[length=2mm]},Ink] (1.0,0.08) -- (1.55,0.15);
+  \draw[-{Stealth[length=2mm]},Ink] (4.2,-0.22) -- (3.7,-0.20);
+  % peak labels
+  \draw[dotted,Ink!60] (2.62,1.05) -- (2.62,-1.45);
+  \node[text=Part1!90!black,anchor=south,font=\sffamily\scriptsize] at (2.62,1.08) {$E_{pa}$};
+  \draw[dotted,Ink!60] (2.80,-0.90) -- (2.80,-1.45);
+  \node[text=Ink,anchor=north,font=\sffamily\scriptsize] at (2.80,-1.10) {$E_{pc}$};
+  \node[text=Ink,anchor=east,font=\sffamily\scriptsize] at (2.22,1.15) {$i_{pa}$};
+  \node[text=Ink,anchor=west,font=\sffamily\scriptsize] at (3.15,-1.02) {$i_{pc}$};
+\end{tikzpicture}
+\caption{循环伏安曲线与双电层充电背景（示意）。实线为包含氧化峰与还原峰的法拉第电流，虚线矩形为 $C_{\mathrm{dl}}$ 引起的充电背景；扫速、电极面积与非法拉第电流的标注见正文。}
+\label{fig:ch4-cv}
+\end{figure}
+
+\begin{readingbox}
+先看背景：虚线矩形的高、低平台分别为正向与反向扫描的双电层充电电流，其高度正比于扫速与电容；扣除背景后剩下的峰对应法拉第反应。可逆扩散控制体系的阳极峰与阴极峰电位差约为 $59/n\ \mathrm{mV}$，两峰电流大小接近且峰电流随 $v^{1/2}$ 线性增大；不可逆体系峰电位差增大、反向峰变小；吸附物种的峰电流随 $v$ 线性增大。峰电位随 pH、配体与扫速移动可提供电子数、质子耦合与反应机理信息；峰电流用于定量时须确保扫描起始电位、吸附时间与电极预处理一致。
+\end{readingbox}
+
+线性扫描伏安法（linear sweep voltammetry, LSV）只沿一个方向扫描，常用于测量 HER/OER 极化曲线并比较过电位，例如报告电流密度达到 $10\ \mathrm{mA\,cm^{-2}}$ 时的过电位；LSV 受扫速与电容电流影响，定量比较应在低扫速与 $iR$ 校正后进行。计时电流法（chronoamperometry, CA）对工作电极施加电位阶跃并记录电流随时间衰减；在平面电极、半无限扩散且无对流条件下，扩散控制电流满足 Cottrell 方程：
+\begin{equation}
+  I(t)=\frac{nFAD^{1/2}c}{\sqrt{\pi t}}.
+  \label{eq:ch4-cottrell}
+\end{equation}
+$I\propto t^{-1/2}$，作 $I$ 对 $t^{-1/2}$ 直线可求 $D$ 或浓度。计时电位法（chronopotentiometry, CP）施加恒定电流阶跃，记录电位随时间变化；反应物耗尽时电位突变，过渡时间 $\tau$ 与 $I\tau^{1/2}$ 的关系由 Sand 方程描述，可用于估算扩散系数或浓度，但需避免对流与副反应。
+
+电流中断法在稳态电流下突然断开电流，记录电压随时间的恢复。断开瞬间的电压跃升 $\Delta V_{\mathrm{inst}}$ 来自欧姆电阻，$\Delta V_{\mathrm{inst}}=iR_{\mathrm{ohm}}$，由此可直接得到 $R_{\mathrm{ohm}}$；随后较慢的电压恢复反映活化过电位与浓差过电位的弛豫。该方法测量快速、设备简单，可在高功率电堆上实施，缺点是断流瞬间的开关响应与双电层放电会影响欧姆跃变的精度。恒电流间歇滴定（galvanostatic intermittent titration technique, GITT）在样品上施加短时恒电流脉冲 $\tau$，随后断开电流使体系弛豫到新的准平衡态；通过脉冲期间的总电压变化 $\Delta E_\tau$ 与两次稳态之间的电压变化 $\Delta E_s$，在平面半无限扩散、单相均质假设下估算化学扩散系数：
+\begin{equation}
+  D_{\mathrm{GITT}}=\frac{4}{\pi\tau}
+  \left(\frac{m_BV_m}{M_BA}\right)^2
+  \left(\frac{\Delta E_s}{\Delta E_\tau}\right)^2,
+  \label{eq:ch4-gitt}
+\end{equation}
+其中 $m_B$ 为活性物质质量，$M_B$ 为摩尔质量，$V_m$ 为摩尔体积，$A$ 为电极面积。GITT 广泛用于电池材料锂离子扩散系数测定，使用时须扣除 $iR$ 降、确认 $\Delta E_\tau$ 处于线性响应区，并注意多相反应、相变与浓度依赖扩散系数会使单值结果失去严格意义。
+
+\subsection{$iR$ 降补偿与三电极测量}
+
+三电极测量中，电流在工作电极与辅助电极之间流动，溶液电阻会在工作电极与参比电极之间产生欧姆压降 $iR_u$。恒电位仪测得的电势 $E_{\mathrm{meas}}$ 与真实界面电势 $E_{\mathrm{true}}$ 的关系为
+\begin{equation}
+  E_{\mathrm{true}}=E_{\mathrm{meas}}-iR_u
+  \label{eq:ch4-ir-correction}
+\end{equation}
+（符号随电流方向调整；阴极电流常使实测电势偏负）。降低 $R_u$ 的措施包括把鲁金毛细管尖端靠近工作电极、提高电解质电导率、减小工作电极与参比电极间距；电子补偿可采用正反馈电路，但补偿过度会引起振荡。离线数据处理时，可从 EIS 高频截距或电流中断实验独立测定 $R_u$，再对极化曲线逐点校正。报告 HER/OER 过电位、Tafel 斜率与 CV 峰电位时，若不说明 $iR$ 校正方式，数据无法与文献直接比较。
+
+\begin{table}[htbp]
+\centering
+\caption{常用电化学表征方法对比}
+\label{tab:ch4-methods}
+\small
+\begin{tabularx}{\textwidth}{@{}L{29mm}L{28mm}L{31mm}Y@{}}
+\toprule
+\textbf{方法} & \textbf{控制变量} & \textbf{主要输出} & \textbf{适用与限制} \\
+\midrule
+稳态极化曲线 & 电流或电压（准稳态） & $V$--$j$ 曲线、ASR、极限电流 & 评价整体性能；须保证稳态与工况一致 \\
+EIS & 小幅正弦电压/电流 & 阻抗谱、$R_s$、$R_{\mathrm{ct}}$、$C_{\mathrm{dl}}$、扩散 & 分离损失过程；耗时，需等效电路与拟合检验 \\
+CV/LSV & 线性扫描电势 & 氧化还原峰、活性面积、过电位 & 判断可逆性、电容与活性；受扫描速度与 $iR$ 影响 \\
+CA/CP & 电位阶跃/电流阶跃 & 电流--时间或电位--时间曲线 & 测扩散系数与动力学；须满足扩散模型假设 \\
+电流中断 & 突然切断电流 & 瞬时欧姆跃变与慢弛豫 & 快速测 $R_{\mathrm{ohm}}$；对开关与双电层敏感 \\
+GITT & 短时电流脉冲+弛豫 & 准平衡电压与扩散系数 & 电池材料扩散；依赖单相与线性扩散假设 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{由 CV 与 EIS 判断可逆性、电容与扩散的要点}
+\label{tab:ch4-cv-eis-criteria}
+\small
+\begin{tabularx}{\textwidth}{@{}L{24mm}YY@{}}
+\toprule
+\textbf{判据} & \textbf{CV 中的表现} & \textbf{EIS 中的表现} \\
+\midrule
+可逆性 & 峰电位差接近 $59/n\ \mathrm{mV}$，峰电流比接近 $1$，反向峰明显 & 半圆直径 $R_{\mathrm{ct}}$ 小，低频不出现大圆弧或扩散尾 \\
+不可逆/准可逆 & 峰电位差随扫速增大，反向峰减弱 & $R_{\mathrm{ct}}$ 大，半圆直径大，可能出现多时间常数 \\
+双电层电容 & 矩形背景电流 $i_c=C_{\mathrm{dl}}Av$，正比于扫速 & 半圆顶点频率给出 $C_{\mathrm{dl}}$；多孔电极需 CPE 修正 \\
+扩散控制 & 峰电流正比于 $v^{1/2}$；吸附物种正比于 $v$ & 低频 $45^\circ$ Warburg 线；有限层扩散回弯至实轴 \\
+欧姆降 & 峰电位随电流/扫速偏移，峰形倾斜 & 高频实轴截距 $R_s$，用于离线 $iR$ 校正 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cautionbox}
+读图与数据处理中的常见错误：把 EIS 高频截距当作总电阻，忽略半圆直径对应的电荷转移电阻；用理想 RC 公式处理压扁的半圆而不引入常相位角元件；把低频 $45^\circ$ 线误判为电荷转移半圆；CV 中未扣除双电层背景就积分峰面积；用高扫速 LSV 比较 HER/OER 过电位而未做 $iR$ 校正；把三电极测得的电势直接与两电极全电池电压对照。报告时须写明参比电极种类、电解液、温度、扫速、电极面积与 $iR$ 校正方式。
+\end{cautionbox}
+
+\begin{qbankbox}
+题库 2026 对应题号：T07（由 $I$--$V$ 曲线说明极化损失的组成）；T14--T19（根据电池装置图判断电极反应、离子迁移与电子流向）；T28（电极电势改变对反应方向与输出电压的影响）。上述题目与本章极化曲线、三电极体系及电极过程判读相关。
+\end{qbankbox}

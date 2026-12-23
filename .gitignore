@@ -1,0 +1,13 @@
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+latex/*.listing
+latex/main.pdf
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

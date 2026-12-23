@@ -1,0 +1,255 @@
+\colorlet{MainColor}{Part2}
+\chapter{电池性能指标与测试}\label{ch:05}
+
+电池把电极上的化学能与外电路中的电能相互转化，其性能由热力学平衡电势、电极反应动力学、离子与电子输运以及器件结构共同决定。评价电池时需要同时说明容量、能量、功率、效率和寿命的基准，任何只给出数值而不说明质量或面积基准的“比容量”都没有可比性。
+
+\begin{keybox}
+\begin{itemize}
+  \item 电池由正极、负极、电解质、隔膜、集流体与封装组成；放电时负极氧化、正极还原，充电时反应与离子迁移方向相反。
+  \item 开路电压由电极平衡电势差决定；工作电压低于开路电压，差值来自活化、浓差与欧姆过电位。
+  \item 容量以电荷量计，能量为容量与电压的乘积；比容量、比能量和比功率必须注明活性物质、电极或全电池基准。
+  \item 充放电曲线、微分容量 $\dd Q/\dd V$、恒电流/恒电位间歇滴定（GITT/PITT）、电化学阻抗谱（EIS）、循环伏安（CV）与 Ragone 图分别给出容量、相变、扩散、阻抗和功率能力的信息。
+\end{itemize}
+\end{keybox}
+
+\section{电池组成与工作原理}
+
+电池的基本单元包括负极、正极、电解质、隔膜、集流体和封装。负极是放电时发生氧化反应的电极，正极是放电时发生还原反应的电极；电解质传导离子并阻隔电子，隔膜防止正负极直接接触造成内短路，集流体把电极反应产生的电子汇集到外电路。放电过程中电子经外电路由负极流向正极，离子在电解质内部由负极侧向正极侧迁移以维持电中性；充电时电子与离子的迁移方向反转。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.98,transform shape,font=\sffamily\small,>=Stealth,
+  wire/.style={draw=Ink!75,line width=0.9pt}]
+  \fill[MainColor!6,rounded corners=2mm] (-5.8,-1.6) rectangle (5.8,1.6);
+  \draw[Ink!60,line width=0.8pt,rounded corners=2mm] (-5.8,-1.6) rectangle (5.8,1.6);
+  \fill[Ink!55,rounded corners=0.5mm] (-4.45,-1.3) rectangle (-3.85,1.3);
+  \fill[MainColor!72,rounded corners=0.5mm] (3.85,-1.3) rectangle (4.45,1.3);
+  \fill[white,draw=Ink!45] (-0.12,-1.3) rectangle (0.12,1.3);
+  \draw[Ink!45,dashed] (-0.12,-1.0) -- (0.12,-0.7);
+  \draw[Ink!45,dashed] (-0.12,-0.2) -- (0.12,0.1);
+  \draw[Ink!45,dashed] (-0.12,0.6) -- (0.12,0.9);
+  \node[anchor=south,text=white,font=\sffamily\bfseries] at (-4.15,-1.42) {负极};
+  \node[anchor=south,text=white,font=\sffamily\bfseries] at (4.15,-1.42) {正极};
+  \node[anchor=south,text=Ink!70] at (0,-1.42) {隔膜};
+  \node[text=Ink!75,font=\sffamily\scriptsize] at (-4.15,-2.0) {放电：氧化};
+  \node[text=Ink!75,font=\sffamily\scriptsize] at (4.15,-2.0) {放电：还原};
+  \node[anchor=west,text=Ink!70] at (-3.25,0.95) {电解质};
+  \node[anchor=west,text=Ink!60,font=\sffamily\scriptsize] at (-3.25,-1.02) {离子导体、电子绝缘};
+  \draw[-{Stealth[length=2.6mm]},MainColor!85,line width=0.9pt] (-3.3,-0.2) -- node[above,font=\sffamily\scriptsize,text=MainColor!85!black]{离子迁移（放电方向）} (3.3,-0.2);
+  \draw[wire] (-4.15,1.3) -- (-4.15,3.0) -- (-1.1,3.0);
+  \draw[wire] (1.1,3.0) -- (4.15,3.0) -- (4.15,1.3);
+  \draw[fill=white,draw=Ink!75,line width=0.8pt,rounded corners=0.8mm] (-1.1,2.65) rectangle (1.1,3.35);
+  \node[font=\sffamily\scriptsize,text=Ink!80] at (0,3.0) {负载或电源};
+  \draw[-{Stealth[length=2.6mm]},Ink!75,line width=0.8pt] (-3.0,3.0) -- (-2.0,3.0);
+  \node[font=\sffamily\scriptsize,text=Ink!75] at (-2.5,3.3) {$\mathrm{e^-}$};
+\end{tikzpicture}
+\caption{电池基本组成与放电回路示意。左侧为负极，右侧为正极，中间为隔膜与电解质；外电路电子由负极流向正极，充电时外电源驱动电子和离子反向迁移。}
+\label{fig:battery-composition}
+\end{figure}
+
+\begin{readingbox}
+外电路只允许电子通过，电解质内部依靠离子迁移完成电荷闭合。隔膜的作用是阻止电子导通和正负极接触，同时允许离子通过；隔膜厚度、孔隙率和润湿性影响内阻与倍率性能。充电时外电源做功，电子被抽出负极并注入正极，离子迁移方向与放电相反。
+\end{readingbox}
+
+\begin{formulabox}[开路电压与工作电压]
+\begin{align}
+E_{\mathrm{OCV}} &= E_{+}^{\mathrm{eq}} - E_{-}^{\mathrm{eq}}, &
+E &= E^{\ominus} - \frac{RT}{nF}\ln Q \quad \text{（半反应，活度商 }Q\text{）},\\
+V_{\mathrm{dis}} &= E_{\mathrm{OCV}} - \eta_{\mathrm{act}} - \eta_{\mathrm{conc}} - \eta_{\mathrm{ohm}}, &
+V_{\mathrm{chg}} &= E_{\mathrm{OCV}} + \eta_{\mathrm{act}} + \eta_{\mathrm{conc}} + \eta_{\mathrm{ohm}} .
+\end{align}
+\end{formulabox}
+
+式中的 $E_{\mathrm{OCV}}$ 为开路电压，$E_{+}^{\mathrm{eq}}$ 与 $E_{-}^{\mathrm{eq}}$ 分别为正极和负极的平衡电势；$n$ 为半反应转移电子数，$F=96485\ \mathrm{C\,mol^{-1}}$。工作电压偏离开路电压的差值统称过电位，$\eta_{\mathrm{act}}$、$\eta_{\mathrm{conc}}$、$\eta_{\mathrm{ohm}}$ 分别对应活化极化、浓差极化和欧姆极化，均取正值；欧姆项也可写成 $I R_{\mathrm{int}}$，其中 $R_{\mathrm{int}}$ 包含电解质、电极、集流体与接触电阻。工作电流增大时，活化与浓差过电位通常上升，工作电压下降，充电电压上升。
+
+\section{容量、能量与效率}
+
+容量是电池在给定条件下能够释放的电荷量。理论容量由活性物质的本征电子转移数和摩尔质量决定，实际容量还受材料可利用区间、电极配方、电解液稳定窗口、截止电压、电流倍率与温度影响。
+
+\begin{formulabox}[容量、能量、功率与效率]
+\begin{align}
+Q_{\mathrm{th}} &= \frac{nF}{3.6\,M}\ \left(\mathrm{mAh\,g^{-1}}\right), &
+Q &= \int I\,\dd t, \qquad q_m=\frac{Q}{m},\quad q_A=\frac{Q}{A},\quad q_V=\frac{Q}{V},\\
+E &= \int V I\,\dd t \approx \bar V\,Q, &
+E_m &= \frac{E}{m},\qquad E_V=\frac{E}{V},\qquad P=VI,\quad P_m=\frac{P}{m},\\
+I &= k\,C_{\mathrm{nom}}, &
+\mathrm{CE} &= \frac{Q_{\mathrm{dis}}}{Q_{\mathrm{chg}}}\times100\%,\qquad
+\mathrm{EE} = \frac{E_{\mathrm{dis}}}{E_{\mathrm{chg}}} = \mathrm{CE}\cdot\frac{\bar V_{\mathrm{dis}}}{\bar V_{\mathrm{chg}}},\\
+\mathrm{SOC} &= \frac{Q_{\mathrm{rem}}}{Q_{\mathrm{nom}}}\times100\%, &
+\mathrm{DOD} &= 1-\mathrm{SOC},\qquad
+U = \frac{Q_{\mathrm{actual}}}{Q_{\mathrm{theory}}}\times100\%.
+\end{align}
+\end{formulabox}
+
+其中 $Q_{\mathrm{th}}$ 为理论克容量（$\mathrm{mAh\,g^{-1}}$，$M$ 取 $\mathrm{g\,mol^{-1}}$），$1\ \mathrm{mAh}=3.6\ \mathrm{C}$；$Q$ 为电流对时间的积分，$q_m$、$q_A$、$q_V$ 分别为质量比容量、面积容量和体积比容量；$E$ 为能量（$\mathrm{Wh}$），$\bar V$ 为放电平均电压，$E_m$ 与 $E_V$ 分别为比能量（$\mathrm{Wh\,kg^{-1}}$）和体积能量密度（$\mathrm{Wh\,L^{-1}}$）；$P=VI$ 为功率（$\mathrm{W}$），$P_m$ 为比功率（$\mathrm{W\,kg^{-1}}$）；$k$ 为充放电倍率（C-rate），$C_{\mathrm{nom}}$ 为额定容量（$\mathrm{Ah}$），理想恒流放电时间 $t(\mathrm{h})=1/k$；$\mathrm{CE}$ 为库仑效率（Coulombic efficiency），$\mathrm{EE}$ 为能量效率（energy efficiency），$\mathrm{SOC}$ 为荷电状态（state of charge），$\mathrm{DOD}$ 为放电深度（depth of discharge），$U$ 为活性物质利用率。$U$ 的分子与分母必须采用同一材料或同一电极基准。
+
+\begin{table}[H]
+\centering
+\caption{电池性能指标的定义、单位与口径提醒}
+\label{tab:metrics}
+\small
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{48mm}Y L{30mm}@{}}
+\toprule
+\textbf{指标} & \textbf{定义或关系} & \textbf{单位与物理含义} & \textbf{口径提醒} \\
+\midrule
+\rowcolor{MainColor!7} 开路电压 & $E_{\mathrm{OCV}}=E_{+}^{\mathrm{eq}}-E_{-}^{\mathrm{eq}}$ & $\mathrm{V}$；无电流时的平衡电势差 & 受 SOC、温度、电解液组成影响 \\
+工作电压 & $V_{\mathrm{dis}}=E_{\mathrm{OCV}}-\sum\eta$ & $\mathrm{V}$；放电曲线上的瞬时端电压 & 与倍率、温度、SOC 相关，不能与标称电压混用 \\
+理论容量 & $Q_{\mathrm{th}}=nF/(3.6M)$ & $\mathrm{mAh\,g^{-1}}$；按活性物质计 & 需指定每化学式转移电子数 $n$ \\
+比容量 & $q_m=Q/m$，$q_A=Q/A$ & $\mathrm{mAh\,g^{-1}}$ 或 $\mathrm{mAh\,cm^{-2}}$ & 必须说明按正极、负极、电极还是全电池称量 \\
+比能量 & $E_m=E/m$，$E_V=E/V$ & $\mathrm{Wh\,kg^{-1}}$ 或 $\mathrm{Wh\,L^{-1}}$ & 与平均电压和容量同时相关；区分电芯级与材料级 \\
+比功率 & $P_m=VI/m$ & $\mathrm{W\,kg^{-1}}$；单位质量输出功率 & 由极化与内阻控制；短时峰值与持续值不同 \\
+倍率 & $I=kC_{\mathrm{nom}}$ & $k$ 无量纲（C）；$1\mathrm{C}$ 为名义容量一小时放完 & 额定容量非实际容量；高倍率下实际容量降低 \\
+库仑效率 & $\mathrm{CE}=Q_{\mathrm{dis}}/Q_{\mathrm{chg}}$ & 无量纲或 \%；衡量可逆电荷回收 & 首圈效率与循环效率分开报告 \\
+能量效率 & $\mathrm{EE}=E_{\mathrm{dis}}/E_{\mathrm{chg}}$ & 无量纲或 \%；包含电压滞后与库仑损失 & 与充放电平均电压的比值共同决定 \\
+自放电 & $Q_{\mathrm{self}}/Q_0$（静置容量损失） & \%/月 或 \%/天；可逆与不可逆损失 & 须注明静置温度、SOC 与时间 \\
+循环寿命 & 容量保持率降至指定值时的循环数 & 次；常用 80\% 容量保持率作寿命终点 & 需注明 DOD、倍率、温度与截止电压 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表 \ref{tab:metrics} 中各项指标相互关联，但基准不同。以质量比容量为例，同一颗锂离子电芯可以给出四种常见数值：按正极活性物质计、按负极活性物质计、按正极涂层总质量计、按全电池质量计。全电池还必须满足正负极面容量匹配与电解液、隔膜、集流体、封装等非活性组分的质量分摊。因此，比较材料本征容量时应使用活性物质基准；比较器件水平时应使用电芯或系统基准，并在图注与表格中标明称量范围。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=5.6cm,
+  xmin=0,xmax=190,ymin=2.8,ymax=4.4,
+  xlabel={比容量 $q$ / ($\mathrm{mAh\,g^{-1}}$)},ylabel={电压 $V$ / V},
+  label style={font=\sffamily\scriptsize},tick label style={font=\sffamily\scriptsize},
+  title={恒流充放电曲线（示意）},title style={font=\sffamily\small,yshift=-1.5mm},
+  legend style={font=\sffamily\scriptsize,draw=none,fill=none,at={(0.03,0.97)},anchor=north west}]
+\addplot[MainColor,very thick,domain=0:170,samples=120] {3.38+0.78*(x/170)^0.55+0.09*(x/170)^9};
+\addlegendentry{充电}
+\addplot[Ink!65,very thick,domain=0:170,samples=120] {4.16-0.92*(x/170)^0.38-0.20*(x/170)^12};
+\addlegendentry{放电}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=5.6cm,
+  xmin=3.0,xmax=4.35,ymin=0,ymax=2.2,
+  xlabel={电压 $V$ / V},ylabel={$\dd Q/\dd V$（任意单位）},
+  label style={font=\sffamily\scriptsize},tick label style={font=\sffamily\scriptsize},
+  ytick=\empty,
+  title={$\dd Q/\dd V$ 曲线（示意）},title style={font=\sffamily\small,yshift=-1.5mm}]
+\addplot[MainColor,thick,domain=3.05:4.3,samples=180]
+  {0.12+1.25*exp(-((x-3.46)/0.035)^2)+1.05*exp(-((x-3.66)/0.045)^2)
+   +0.75*exp(-((x-4.02)/0.055)^2)+0.55*exp(-((x-4.19)/0.040)^2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{典型锂离子电池恒流充放电曲线与 $\dd Q/\dd V$ 曲线示意。左图充电曲线由低电压上升至高截止电压，放电曲线由高电压下降至低截止电压；右图峰位对应平台或相变区间。曲线为教学示意，不代表特定材料实测数据。}
+\label{fig:charge-discharge}
+\end{figure}
+
+\begin{readingbox}
+恒流充放电曲线的平台高度反映反应平衡电势与极化，平台长度对应容量；充电与放电曲线之间的间距体现电压滞后与过电位。放电电压随倍率增大而整体下移，可用容量通常同时下降。$\dd Q/\dd V$ 曲线的峰值位置对应充电或放电过程中的相变与固溶区间，峰位移动可反映极化增大或材料结构变化；峰高与峰面积不能直接当作容量，必须结合电压窗口与积分基准解读。
+\end{readingbox}
+
+\begin{cautionbox}
+容量、能量与效率计算中常见三类错误。第一类是把正极活性物质克容量直接当作全电池比容量，忽略负极、电解液、隔膜、集流体与封装质量。第二类是把标称电压代入效率计算，忽略充电平均电压高于放电平均电压；能量效率应使用 $E_{\mathrm{dis}}/E_{\mathrm{chg}}$，不能只用库仑效率代替。第三类是单位换算出错：$1\ \mathrm{Ah}=3600\ \mathrm{C}$，$1\ \mathrm{mAh}=3.6\ \mathrm{C}$，$1\ \mathrm{Wh}=3600\ \mathrm{J}$，$1\ \mathrm{kWh}=3.6\ \mathrm{MJ}$。C-rate 中的容量取额定容量，实际可用容量会随倍率、温度与老化状态变化。
+\end{cautionbox}
+
+\begin{examplebox}[例 5.1 容量、能量与质量基准]
+某锂离子电芯正极活性物质为 NMC811，质量 $m_{\mathrm{cat}}=10.0\ \mathrm{g}$，克容量 $q=200\ \mathrm{mAh\,g^{-1}}$，全电池平均工作电压 $\bar V=3.7\ \mathrm{V}$。匹配的石墨负极活性物质质量为 $6.3\ \mathrm{g}$，电芯总质量 $32.0\ \mathrm{g}$，体积 $15.0\ \mathrm{cm^3}$。分别求正极活性物质对应的容量与能量、按正负极活性物质总质量计的比能量，以及电芯级比能量与体积能量密度。
+
+解：正极活性物质容量
+$$
+Q=q\,m_{\mathrm{cat}}=200\ \mathrm{mAh\,g^{-1}}\times10.0\ \mathrm{g}=2000\ \mathrm{mAh}=2.00\ \mathrm{Ah}.
+$$
+对应能量
+$$
+E=\bar V\,Q=3.7\ \mathrm{V}\times2.00\ \mathrm{Ah}=7.40\ \mathrm{Wh}.
+$$
+活性物质总质量 $m_{\mathrm{act}}=10.0+6.3=16.3\ \mathrm{g}$，按活性物质总质量计的比能量
+$$
+E_{m,\mathrm{act}}=\frac{7.40\ \mathrm{Wh}}{0.0163\ \mathrm{kg}}=454\ \mathrm{Wh\,kg^{-1}}.
+$$
+电芯级比能量与体积能量密度分别为
+$$
+E_{m,\mathrm{cell}}=\frac{7.40\ \mathrm{Wh}}{0.0320\ \mathrm{kg}}=231\ \mathrm{Wh\,kg^{-1}},\qquad
+E_{V,\mathrm{cell}}=\frac{7.40\ \mathrm{Wh}}{0.0150\ \mathrm{L}}=493\ \mathrm{Wh\,L^{-1}}.
+$$
+同一组数据因质量基准不同得到 $454$ 与 $231\ \mathrm{Wh\,kg^{-1}}$ 两个结果；前者只计活性物质，后者计及电解液、隔膜、集流体与封装。报告结果须同时写明基准与平均电压。
+\end{examplebox}
+
+\begin{examplebox}[例 5.2 倍率、库仑效率与能量效率]
+某电芯额定容量 $C_{\mathrm{nom}}=2.00\ \mathrm{Ah}$。求 $0.5\mathrm{C}$、$2\mathrm{C}$ 与 $10\ \mathrm{min}$ 充满对应的电流和理想时长。若一次循环充电电量 $Q_{\mathrm{chg}}=2.10\ \mathrm{Ah}$、放电电量 $Q_{\mathrm{dis}}=2.00\ \mathrm{Ah}$，充电平均电压 $4.25\ \mathrm{V}$、放电平均电压 $3.65\ \mathrm{V}$，求库仑效率与能量效率。
+
+解：由 $I=kC_{\mathrm{nom}}$ 与 $t(\mathrm{h})=1/k$，
+$$
+0.5\mathrm{C}:\ I=0.5\times2.00=1.00\ \mathrm{A},\quad t=2.00\ \mathrm{h};
+\qquad
+2\mathrm{C}:\ I=4.00\ \mathrm{A},\quad t=0.500\ \mathrm{h}=30.0\ \mathrm{min}.
+$$
+$10\ \mathrm{min}=1/6\ \mathrm{h}$，理想倍率 $k=6$，$I=6\times2.00=12.0\ \mathrm{A}$。库仑效率与能量效率为
+$$
+\mathrm{CE}=\frac{2.00}{2.10}\times100\%=95.2\%,\qquad
+\mathrm{EE}=\frac{2.00\times3.65}{2.10\times4.25}\times100\%=81.8\%.
+$$
+能量效率也可写成 $\mathrm{EE}=\mathrm{CE}\times(\bar V_{\mathrm{dis}}/\bar V_{\mathrm{chg}})=0.952\times(3.65/4.25)=0.818$，两种算法一致。实际电池在高倍率下极化增大，可用容量与能量效率通常低于上述理想恒流估算。
+\end{examplebox}
+
+\section{电化学测试与评价方法}
+
+充放电测试给出容量、电压曲线、倍率性能与循环寿命，是电池评价的基础。恒流充放电时，截止电压、电流倍率、温度与静置时间必须固定并写明；倍率性能通常以不同 C-rate 下的放电容量与额定容量之比表示。循环寿命以容量保持率降至规定值（常用 80\%）时的循环数定义，同时报告测试温度、DOD、充放电倍率与是否更换电解液。
+
+$\dd Q/\dd V$ 曲线由充放电曲线对电压求导得到，峰位对应两相反应平台或固溶体中的有序化区间。峰位移动、峰形展宽或峰消失可指示极化增大、活性锂损失、相变可逆性下降或材料失活。由于微分对电压噪声敏感，测试时应采用较小电压步长或对原始曲线作平滑处理，并保持不同样品之间的截止电压与倍率一致。
+
+GITT 与 PITT 通过间歇施加电流或电势阶跃，并记录弛豫过程来逼近准平衡开路电压。恒电流间歇滴定技术（galvanostatic intermittent titration technique，GITT）在恒流脉冲期间测量总电压变化 $\Delta E_t$，在断电弛豫后测量相邻平衡态的开路电压变化 $\Delta E_s$。恒电位间歇滴定技术（potentiostatic intermittent titration technique，PITT）以电势阶跃后的电流衰减为观测量，短时间电流与 $t^{-1/2}$ 成正比时同样受扩散控制。在半无限线性扩散、脉冲时间远小于扩散时间尺度且忽略欧姆降的条件下，可由 GITT 数据估算化学扩散系数：
+\begin{equation}
+D=\frac{4}{\pi\tau}\left(\frac{m_B V_M}{M_B A}\right)^2
+\left(\frac{\Delta E_s}{\Delta E_t}\right)^2
+\end{equation}
+估算化学扩散系数，其中 $\tau$ 为脉冲时长，$m_B$、$M_B$、$V_M$ 分别为活性物质质量、摩尔质量和摩尔体积，$A$ 为电极几何面积。该式的适用性依赖电极厚度、孔隙率与脉冲幅值；浓差极化严重或两相反应时，结果只宜作半定量比较。
+
+电化学阻抗谱（electrochemical impedance spectroscopy，EIS）在平衡或稳态附近施加小幅正弦扰动，扫描频率得到复数阻抗。Nyquist 图中高频实轴截距对应欧姆电阻 $R_{\mathrm{ohm}}$，中高频半圆对应 SEI 膜电阻与电荷转移电阻，低频斜线对应扩散过程。EIS 解析需要满足线性、因果性与稳定性条件，等效电路必须与物理过程对应，不能仅凭半圆个数指认具体机理。循环伏安（cyclic voltammetry，CV）通过线性扫描电压观察氧化还原峰，峰电流与扫描速率的关系可用于区分扩散控制与表面电容贡献；峰位差还受溶液电阻与电子转移速率影响。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.94\textwidth,height=7.1cm,
+  xmode=log,ymode=log,
+  xmin=10,xmax=100000,ymin=1,ymax=1000,
+  xlabel={比功率 $P_m$ / ($\mathrm{W\,kg^{-1}}$)},
+  ylabel={比能量 $E_m$ / ($\mathrm{Wh\,kg^{-1}}$)},
+  label style={font=\sffamily\small},tick label style={font=\sffamily\scriptsize},
+  grid=major,grid style={Rule!45},minor grid style={Rule!25},
+  legend style={draw=none,fill=none,font=\sffamily\scriptsize}]
+\addplot[fill=Part3!16,draw=Part3!70,opacity=0.75] coordinates {(1200,2.0)(30000,2.0)(60000,6.0)(40000,18.0)(1500,20.0)} \closedcycle;
+\addplot[fill=Ink!12,draw=Ink!55,opacity=0.75] coordinates {(70,22)(70,48)(380,48)(600,25)(300,22)} \closedcycle;
+\addplot[fill=Part1!18,draw=Part1!75,opacity=0.75] coordinates {(140,55)(140,115)(650,115)(1100,70)(600,55)} \closedcycle;
+\addplot[fill=MainColor!20,draw=MainColor!85,opacity=0.80] coordinates {(280,100)(280,255)(1800,255)(3200,150)(1500,100)} \closedcycle;
+\addplot[fill=Warn!12,draw=Warn!70,opacity=0.80] coordinates {(50,260)(50,520)(230,520)(420,300)(160,260)} \closedcycle;
+\addplot[fill=Part4!14,draw=Part4!70,opacity=0.80] coordinates {(8,600)(8,950)(60,950)(110,650)(45,600)} \closedcycle;
+\addplot[fill=Back!12,draw=Back!65,opacity=0.80] coordinates {(45,12)(45,32)(280,32)(420,16)(160,12)} \closedcycle;
+\addplot[Ink!55,dashed,domain=100:30000,samples=2] {x/10};
+\node[font=\sffamily\scriptsize,text=Part3!85!black] at (axis cs:8000,7.0) {超级电容器};
+\node[font=\sffamily\scriptsize,text=Ink!80] at (axis cs:160,36) {铅酸};
+\node[font=\sffamily\scriptsize,text=Part1!75!black] at (axis cs:300,82) {Ni--MH};
+\node[font=\sffamily\scriptsize,text=MainColor!65!black] at (axis cs:850,175) {锂离子};
+\node[font=\sffamily\scriptsize,text=Warn!85!black] at (axis cs:140,375) {Li--S};
+\node[font=\sffamily\scriptsize,text=Part4!70!black] at (axis cs:30,720) {Li--O$_2$};
+\node[font=\sffamily\scriptsize,text=Back!85!black] at (axis cs:120,20) {液流};
+\node[font=\sffamily\scriptsize,text=Ink!75,rotate=32] at (axis cs:2500,190) {$0.1\ \mathrm{h}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Ragone 图示意。横轴为比功率，纵轴为比能量，双对数坐标；各色区域表示常见体系的典型量级，不作为实测边界。虚线为恒放电时间 $t=E_m/P_m=0.1\ \mathrm{h}$ 的参考线。锂空气与锂硫区域为研发或早期示范水平，实际器件性能随结构、倍率与寿命条件显著变化。}
+\label{fig:ragone}
+\end{figure}
+
+\begin{readingbox}
+Ragone 图用于同时比较能量与功率。双对数坐标中，斜率为 $-1$ 的直线对应恒定放电时间 $t=E_m/P_m$，曲线越靠右上表示单位质量可输出更多能量与功率。电池体系通常受扩散与电荷转移限制，功率提高时可用能量下降；超级电容器位于高功率、低能量区域，锂离子电池位于中等功率与较高能量区域，锂硫、锂空气等区域的高能量值多为材料理论上限或小器件演示，不能直接等同于成熟电芯指标。读图时须核对比能量的质量基准与测试倍率。
+\end{readingbox}
+
+\begin{notebox}[公式适用条件与符号提醒]
+$E_{\mathrm{OCV}}$ 是平衡量，只有在电极反应可逆、温度与各物种活度确定时才能由 Nernst 方程计算；实际电池的端电压包含不可逆损失。$Q_{\mathrm{th}}=nF/(3.6M)$ 中的 $n$ 必须按一个化学式单元内实际可逆转移的电子数取值，不能把材料中所有变价元素的全部电子数简单相加。比能量中的电压应使用能量加权平均电压或直接积分 $\int V I\,\dd t$，不能把起始电压、平台电压和截止电压混用。
+\end{notebox}
+
+\begin{qbankbox}
+T18、T19：锂空气与锂氧电池的正极反应和充放电产物，可与第 5 章的比能量、倍率与能量效率指标联合分析。
+\end{qbankbox}

@@ -1,0 +1,138 @@
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Ink] (current page.north west) rectangle ([yshift=-160mm]current page.north east);
+  \fill[Part1] ([yshift=-160mm]current page.north west) rectangle ++(0.25\paperwidth,-3.2mm);
+  \fill[Part2] ([xshift=0.25\paperwidth,yshift=-160mm]current page.north west) rectangle ++(0.25\paperwidth,-3.2mm);
+  \fill[Part3] ([xshift=0.50\paperwidth,yshift=-160mm]current page.north west) rectangle ++(0.25\paperwidth,-3.2mm);
+  \fill[Part4] ([xshift=0.75\paperwidth,yshift=-160mm]current page.north west) rectangle ++(0.25\paperwidth,-3.2mm);
+  \fill[Part1!8] (current page.south east) circle[radius=48mm];
+  \fill[Part3!6] ([xshift=-22mm,yshift=10mm]current page.south east) circle[radius=62mm];
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{35}{42}\selectfont]
+    at ([xshift=22mm,yshift=-33mm]current page.north west) {电化学与新能源};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{28}{34}\selectfont]
+    at ([xshift=23mm,yshift=-59mm]current page.north west) {学习资料};
+  \node[anchor=north west,text=white!82,font=\sffamily\fontsize{12}{18}\selectfont]
+    at ([xshift=24mm,yshift=-88mm]current page.north west) {电化学基础\enspace·\enspace 电池\enspace·\enspace 燃料电池\enspace·\enspace 氢能源};
+  \node[anchor=north west,text=white!72,font=\sffamily\fontsize{10}{15}\selectfont]
+    at ([xshift=24mm,yshift=-136mm]current page.north west) {知识精讲\quad 题库详解\quad 公式速查};
+  \node[anchor=north west,text=Ink,font=\sffamily\bfseries\fontsize{20}{26}\selectfont]
+    at ([xshift=23mm,yshift=-181mm]current page.north west) {四部分知识精讲};
+  \node[anchor=north west,text=Ink,font=\sffamily\bfseries\fontsize{20}{26}\selectfont]
+    at ([xshift=23mm,yshift=-195mm]current page.north west) {题库 2026 逐题详解};
+  \node[anchor=north west,text=Ink,font=\sffamily\bfseries\fontsize{20}{26}\selectfont]
+    at ([xshift=23mm,yshift=-209mm]current page.north west) {公式、符号与复习速查};
+  \draw[Part1,line width=1.2pt] ([xshift=23mm,yshift=-173mm]current page.north west) -- ++(44mm,0);
+  \node[anchor=south west,text=Muted,font=\sffamily\fontsize{10}{14}\selectfont]
+    at ([xshift=23mm,yshift=22mm]current page.south west) {2026 年 12 月};
+  \node[anchor=south east,text=Muted,font=\sffamily\fontsize{9}{13}\selectfont]
+    at ([xshift=-23mm,yshift=22mm]current page.south east) {适用：电化学与新能源课程学习};
+\end{tikzpicture}
+\vspace*{\fill}\null
+\clearpage
+
+\pagestyle{fancy}
+\chapter*{使用说明}
+\addcontentsline{toc}{chapter}{使用说明}
+\markboth{使用说明}{}
+
+本资料按课程的四条主线编排：电化学基础提供共同的语言与工具，电池与燃料电池分别讨论能量储存和能量转换，氢能源把制氢、储氢、输运与终端利用连成完整系统。每部分开头给出知识地图与速查页，正文中的公式、图表和例题均可按目录、页码或索引直接定位。
+
+\begin{table}[H]
+\centering
+\caption{学习资料结构与查阅方式}
+\small
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{24mm}YL{30mm}@{}}
+\toprule
+\textbf{部分} & \textbf{主题} & \textbf{主要内容} & \textbf{学习用途} \\
+\midrule
+\rowcolor{Part1!9} 第一部分 & 电化学基础 & 界面结构、电化学热力学、电极动力学、传质与电化学方法 & 公式推导、曲线判读、基础计算 \\
+\rowcolor{Part2!9} 第二部分 & 电池 & 性能指标、锂离子电池、其他二次电池、衰减与安全 & 材料对比、容量与能量计算、机理分析 \\
+\rowcolor{Part3!9} 第三部分 & 燃料电池 & 类型与结构、热力学、动力学、极化、水热管理与系统 & 电压损失分解、效率计算、系统比较 \\
+\rowcolor{Part4!9} 第四部分 & 氢能源 & 氢的性质、制氢、储氢材料、氢能器件、安全与系统 & 路线比较、P--C--T 与热力学分析 \\
+\rowcolor{Back!9} 第五部分 & 题库与速查 & 题库 2026 逐题详解、公式表、符号表、易错点 & 复习检索、题型对照、最后复习 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{查阅方法}
+
+\begin{keybox}[四条使用建议]
+\begin{enumerate}
+  \item 复习某个知识点时，先读该章的“考点速查”，再沿正文推导理解公式的适用条件。
+  \item 图下“读图要点”给出曲线、截距、斜率和平台对应的物理量，可用于快速判读陌生图。
+  \item 正文中的“题库链接”指向题库 2026 的对应题号；题库详解保留原题号并给出思路、步骤、结论与易错点。
+  \item 复习后期直接使用第五部分的公式表、符号表和“复习速查”，遇到模糊概念再回到正文定位。
+\end{enumerate}
+\end{keybox}
+
+\section*{全书知识地图}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={rounded corners=1.6mm,draw=#1,fill=#1!8,text=Ink,align=center,minimum height=15mm,minimum width=31mm,inner sep=1.8mm,line width=0.6pt},
+  arr/.style={-{Stealth[length=3mm]},line width=0.8pt,draw=Muted}
+]
+\node[box=Part1] (base) at (0,0) {\textbf{电化学基础}\\[-1pt]热力学 · 动力学\\界面 · 传质};
+\node[box=Part2] (bat) at (5.2,2.45) {\textbf{电池}\\[-1pt]储存与释放\\材料与安全};
+\node[box=Part3] (fc) at (5.2,0) {\textbf{燃料电池}\\[-1pt]转化与极化\\电堆与系统};
+\node[box=Part4] (h2) at (5.2,-2.45) {\textbf{氢能源}\\[-1pt]制取 · 储运\\器件与安全};
+\node[box=Back,minimum width=27mm] (qb) at (-4.15,0) {\textbf{题库与速查}\\[-1pt]题号索引\\公式与易错};
+\draw[arr] (qb.east) -- (base.west);
+\draw[arr] (base.east) -- (bat.west);
+\draw[arr] (base.east) -- (fc.west);
+\draw[arr] (base.east) -- (h2.west);
+\draw[arr] (h2.north) -- node[right,font=\sffamily\scriptsize,text=Part4!85!black]{供氢} (fc.south);
+\end{tikzpicture}
+\caption{四部分知识的相互联系。箭头表示基础理论、器件与氢源之间的支撑关系；题库与速查页作为检索入口。}
+\label{fig:frontmap}
+\end{figure}
+
+\section*{常数、单位与符号约定}
+
+\begin{table}[H]
+\centering
+\caption{常用常数与单位换算}
+\small
+\begin{tabularx}{\textwidth}{@{}L{54mm}L{47mm}Y@{}}
+\toprule
+\textbf{量} & \textbf{数值与单位} & \textbf{说明} \\
+\midrule
+法拉第常数 $F$ & $9.6485\times10^{4}\ \mathrm{C\,mol^{-1}}$ & 每摩尔电子所带电荷，常用 $96485\ \mathrm{C\,mol^{-1}}$ \\
+摩尔气体常数 $R$ & $8.3145\ \mathrm{J\,mol^{-1}\,K^{-1}}$ & 理想气体状态方程与 Nernst 方程 \\
+基本电荷 $e$ & $1.6022\times10^{-19}\ \mathrm{C}$ & 单电子电荷 \\
+阿伏伽德罗常数 $N_{\mathrm A}$ & $6.0221\times10^{23}\ \mathrm{mol^{-1}}$ & 物质的数量换算 \\
+标准压力 $p^{\ominus}$ & $10^{5}\ \mathrm{Pa}=1\ \mathrm{bar}$ & 与 $1\ \mathrm{atm}=101.325\ \mathrm{kPa}$ 区分 \\
+标准摩尔体积（STP） & $22.414\ \mathrm{L\,mol^{-1}}$ & $273.15\ \mathrm{K}$、$1\ \mathrm{atm}$ 下理想气体 \\
+能量换算 & $1\ \mathrm{eV}=96.485\ \mathrm{kJ\,mol^{-1}}$ & 单粒子能量与摩尔能量换算 \\
+电能换算 & $1\ \mathrm{kWh}=3.6\ \mathrm{MJ}$ & 电池能量与电量计算 \\
+电量换算 & $1\ \mathrm{mAh}=3.6\ \mathrm{C}$ & 容量与电子摩尔数换算 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{常用符号约定}
+\small
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{56mm}L{42mm}L{38mm}@{}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{常用单位} & \textbf{备注} \\
+\midrule
+$E$ & 电极电势、电池电动势或电压 & $\mathrm{V}$ & 区分平衡电势与工作电压 \\
+$E^{\ominus}$ & 标准电极电势 & $\mathrm{V}$ & 标准态、指定温度 \\
+$\eta$ & 过电位 & $\mathrm{V}$ 或 $\mathrm{mV}$ & 常取正值，$\eta=E-E_{\mathrm{eq}}$（阳极）或 $E_{\mathrm{eq}}-E$（阴极） \\
+$j$ & 电流密度 & $\mathrm{A\,m^{-2}}$ 或 $\mathrm{mA\,cm^{-2}}$ & $j=I/A$，面积口径须注明 \\
+$j_0$ & 交换电流密度 & $\mathrm{A\,m^{-2}}$ 或 $\mathrm{mA\,cm^{-2}}$ & 平衡态正逆反应速率相等的电流密度 \\
+$\alpha$ & 电荷传递系数 & 无量纲 & 常接近 0.5，对称性越好越接近 0.5 \\
+$D$ & 扩散系数 & $\mathrm{m^2\,s^{-1}}$ 或 $\mathrm{cm^2\,s^{-1}}$ & 注意 $1\ \mathrm{cm^2\,s^{-1}}=10^{-4}\ \mathrm{m^2\,s^{-1}}$ \\
+$c$ & 体积摩尔浓度 & $\mathrm{mol\,L^{-1}}$ 或 $\mathrm{mol\,m^{-3}}$ & 热力学式与动力学式所用单位须统一 \\
+$w$ & 质量分数 & 无量纲或 wt\% & 储氢容量常用质量分数 \\
+$\Delta H$ & 反应焓变 & $\mathrm{kJ\,mol^{-1}}$ & 放热为负，吸热为正 \\
+$\Delta G$ & 吉布斯自由能变 & $\mathrm{kJ\,mol^{-1}}$ & $\Delta G=-nFE$（可逆、恒温恒压） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage

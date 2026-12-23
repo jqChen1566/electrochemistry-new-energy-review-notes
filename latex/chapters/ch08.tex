@@ -1,0 +1,220 @@
+\colorlet{MainColor}{Part2}
+\chapter{电池衰减、安全与新型体系}\label{ch:08}
+
+电池在循环与储存过程中同时经历可逆的锂（或钠）库存变化与不可逆的界面、结构和机械损伤。衰减表现为容量下降与功率下降，安全风险则来自放热副反应的连锁自加速。理解衰减机制、热失控阶段与滥用边界，是电池管理、梯次利用和新型体系评估的共同基础。
+
+\begin{keybox}
+\begin{itemize}
+  \item 容量衰减源于活性锂损失、活性材料失活与阻抗上升；SEI 增厚、颗粒开裂、过渡金属溶出、电解液氧化、析锂、产气与集流体腐蚀相互耦合。
+  \item 日历老化由时间、温度与荷电状态驱动；循环老化由电流、深度、机械应力与析锂驱动。
+  \item 热失控是自热、隔膜失效、正极分解释氧与电解液燃烧的链式反应；过充、过放、短路、挤压、针刺与高温均可触发。
+  \item 电池管理系统承担监测、状态估计、均衡、热管理与故障保护；安全设计覆盖材料、电芯、模组与系统四个层级。
+  \item 退役电池可先经安全评估用于梯次利用，最终通过火法、湿法或直接再生回收；固态、锂硫、锂空气、钠离子与多价离子体系处于不同发展阶段。
+\end{itemize}
+\end{keybox}
+
+\section{容量与功率衰减机制}
+
+容量衰减指规定条件下放电容量的下降，功率衰减指相同荷电状态与温度下可输出功率的下降。二者常同时发生：界面膜增厚与孔隙堵塞提高阻抗，导致相同电流下极化增大、可用容量降低；活性材料损失与活性锂损失则直接减少可逆电荷。工程上以容量保持率、等效内阻增长与能量效率变化共同描述老化状态：
+\begin{formulabox}[老化状态指标]
+\begin{align*}
+\mathrm{SOH}_Q &= \frac{Q_n}{Q_0}\times100\%, &
+\mathrm{SOH}_R &= \frac{R_n-R_0}{R_0}\times100\%,\\
+\mathrm{fade}_{\mathrm{avg}} &= \frac{1-\mathrm{SOH}_Q}{N}\times100\%/\mathrm{cycle}, &
+Q_{\mathrm{loss}} &\approx k\,t^{1/2}\quad \text{（扩散控制阶段，经验近似）}.
+\end{align*}
+\end{formulabox}
+其中 $Q_0$ 与 $Q_n$ 分别为初始与第 $n$ 次循环的放电容量，$R_0$ 与 $R_n$ 为初始与老化后的内阻，$\mathrm{SOH}_Q$ 为容量健康状态（state of health，SOH），$\mathrm{SOH}_R$ 为内阻增长幅度，$N$ 为循环次数。容量损失与 $t^{1/2}$ 成正比的关系只在 SEI 生长受扩散控制的特定阶段成立，不能外推到全寿命；反应控制阶段的老化速率常随温度按 Arrhenius 关系 $k=A\exp(-E_a/RT)$ 增大，但高温下还会触发隔膜收缩、电解液分解等新的机制。
+
+负极侧的老化以 SEI 增厚与破裂、析锂和颗粒开裂为主。SEI 持续生长消耗活性锂与电解液，增大界面电阻；SEI 在循环应力下破裂后，暴露的新鲜石墨表面会再次还原电解液，形成“破裂—再生—再消耗”的循环。快充、低温、高荷电状态或厚电极条件下，石墨表面局部电位可降至 $0\ \mathrm{V}$ vs \ce{Li/Li+} 以下，\ce{Li+} 优先还原为金属锂，形成枝晶、死锂与新的副反应界面；析出的金属锂比表面积大，会加速电解液分解和产气。硅基负极的体积膨胀可达约 $300\%$，颗粒粉化与电极厚度变化会破坏导电网络并反复暴露新表面。
+
+正极侧的老化包括颗粒开裂、CEI 增厚、过渡金属溶出与结构退化。高镍层状正极在深度脱锂后晶格应变增大，二次颗粒沿晶界开裂，新鲜表面暴露后与电解液反应生成 CEI 并释放气体。电解液中的 \ce{HF} 与正极表面反应，使 \ce{Mn}、\ce{Co}、\ce{Ni} 等过渡金属离子溶出；溶出的金属离子迁移至负极，在石墨表面还原沉积，催化电解液分解并破坏 SEI 的稳定性。高电压下电解液氧化分解产生 \ce{CO2}、\ce{CO}、烷基碳酸酯与 \ce{HF}，气体在电芯内部积聚会使内压升高、极片间隙增大、局部接触恶化。铝集流体在高电压或 \ce{HF} 存在下腐蚀，铜集流体在过放或高电位下溶解并在负极侧沉积，均会引入额外的阻抗与内短路风险。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.94,transform shape,font=\sffamily\scriptsize,>=Stealth,
+  box/.style={draw=#1!70,fill=#1!7,rounded corners=1.2mm,line width=0.6pt,align=center,text width=3.65cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=2.2mm]},draw=Ink!60,line width=0.7pt}]
+  \node[draw=Warn!75,fill=Warn!9,rounded corners=1.5mm,line width=0.8pt,align=center,text width=3.2cm,inner sep=3pt] (fade) at (0,0) {\textbf{容量与功率衰减}\\[-1pt]容量保持率下降\\阻抗上升、产气与安全风险};
+  \node[box=Ink] (sei) at (-4.55,2.05) {SEI 增厚、破裂与再生\\消耗活性锂；界面阻抗升高};
+  \node[box=Ink] (li) at (-4.55,0.55) {石墨负极析锂\\枝晶、死锂、副反应加剧};
+  \node[box=Ink] (crack) at (-4.55,-0.95) {负极颗粒开裂/粉化\\新表面暴露，SEI 反复再生};
+  \node[box=Ink] (cu) at (-4.55,-2.45) {集流体腐蚀\\过放溶铜、高电压腐蚀铝};
+  \node[box=MainColor] (cei) at (4.55,2.05) {正极颗粒开裂与 CEI 增厚\\界面阻抗上升、产气};
+  \node[box=MainColor] (tm) at (4.55,0.55) {过渡金属溶出与迁移\\沉积负极，催化电解液分解};
+  \node[box=MainColor] (ox) at (4.55,-0.95) {电解液氧化与产气\\高电压、高温下加剧};
+  \node[box=MainColor] (active) at (4.55,-2.45) {活性物质失活与结构退化\\容量与电压衰减};
+  \node[font=\sffamily\scriptsize,text=Ink!70] at (-4.55,3.25) {负极与界面侧};
+  \node[font=\sffamily\scriptsize,text=MainColor!85!black] at (4.55,3.25) {正极与电解液侧};
+  \foreach \n in {sei,li,crack,cu,cei,tm,ox,active} {\draw[arr] (\n.east) -- (fade.west);}
+  \node[draw=Ink!40,fill=white,rounded corners=1mm,align=center,font=\sffamily\tiny,text=Ink!70] at (0,-3.1) {交叉耦合：溶出金属沉积负极、析锂产气、阻抗升高进一步加剧析锂};
+\end{tikzpicture}
+\caption{锂离子电池容量与功率衰减机制示意。左侧列出负极与界面侧过程，右侧列出正极与电解液侧过程，中心为宏观衰减表现；箭头表示各副反应对容量、阻抗与安全的贡献，实际体系中存在交叉耦合。}
+\label{fig:degradation}
+\end{figure}
+
+\begin{readingbox}
+衰减由多种反应共同造成。SEI 增厚直接消耗活性锂并提高阻抗，阻抗升高又在快充时加剧析锂；正极溶出的过渡金属迁移到负极后催化电解液分解，进一步破坏 SEI；产气使极片接触松散、内阻上升。分析容量跳水或阻抗突增时，需要结合循环历史、温度、充放电倍率、截止电压与拆解表征，区分“活性锂损失型”“活性材料损失型”和“阻抗增长型”老化。
+\end{readingbox}
+
+日历老化发生在电池静置或储存期间，主要受时间、温度与荷电状态控制。高荷电状态下正极电位高、负极锂含量高，电解液氧化与 SEI 生长速率增大；高温同时加速 SEI 增厚、电解液分解、粘结剂降解与集流体腐蚀。循环老化叠加电流引起的极化、机械应力与热效应：大倍率、深放电、低温和过充会加剧析锂、颗粒开裂与产气。低温充电时电解液黏度增大、电荷转移阻抗升高、石墨嵌锂困难，析锂风险显著高于室温；高温循环则加速界面副反应与过渡金属溶出。
+
+\begin{examplebox}[例 8.1 容量保持率、健康状态与平均衰减率]
+某磷酸铁锂电芯初始额定容量 $Q_0=5.00\ \mathrm{Ah}$，平均工作电压 $3.20\ \mathrm{V}$。经 $1000$ 次循环后，室温 $0.5\mathrm{C}$ 放电容量为 $Q_n=4.00\ \mathrm{Ah}$。求容量保持率、$\mathrm{SOH}_Q$、平均每循环容量衰减率以及循环前后的放电能量，并判断是否达到常用寿命终点。
+
+解：容量保持率与健康状态为
+$$
+\mathrm{SOH}_Q=\frac{Q_n}{Q_0}\times100\%=\frac{4.00}{5.00}\times100\%=80.0\%,
+$$
+其中容量保持率定义为 $Q_n/Q_0$，数值与 $\mathrm{SOH}_Q$ 相同。平均每循环衰减率
+$$
+\mathrm{fade}_{\mathrm{avg}}=\frac{1-0.800}{1000}\times100\%=0.0200\%/\mathrm{cycle}.
+$$
+初始与循环后的放电能量（按恒定平均电压估算）：
+$$
+E_0=Q_0\bar V=5.00\ \mathrm{Ah}\times3.20\ \mathrm{V}=16.0\ \mathrm{Wh},\qquad
+E_n=4.00\times3.20=12.8\ \mathrm{Wh}.
+$$
+容量保持率降至 $80.0\%$，恰好达到常用的寿命终点判据。若循环后内阻上升，实际可用能量还会因极化增大而低于 $12.8\ \mathrm{Wh}$；若测试温度、倍率或截止电压不同，寿命终点对应的循环数也会变化。
+\end{examplebox}
+
+\section{安全边界、热失控与电池管理}
+
+锂离子电池的安全风险来自电、热、机械滥用触发的自加速放热反应。温度升高时，SEI 分解放热并暴露负极表面，负极中的嵌锂与电解液发生还原反应；随后隔膜闭孔、收缩或熔融，正负极失去隔离；高荷电状态下正极分解释放氧气，氧气与电解液在高温下发生氧化燃烧；电解液汽化、产气使内压升高，安全阀开启后可燃气体喷出并与空气混合，形成火灾或爆炸风险。上述步骤相互供给热量与反应物，构成热失控链式反应。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.60\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth,height=6.0cm,
+  xmin=0,xmax=8.4,ymin=0,ymax=900,
+  xlabel={时间（示意）},ylabel={温度 / $^\circ\mathrm{C}$},
+  label style={font=\sffamily\small},tick label style={font=\sffamily\scriptsize},
+  xtick=\empty,ytick={0,200,400,600,800},
+  tick align=outside]
+\addplot[fill=Ink!7,draw=none,forget plot] coordinates {(0,0)(2.8,0)(2.8,900)(0,900)} \closedcycle;
+\addplot[fill=MainColor!10,draw=none,forget plot] coordinates {(2.8,0)(4.3,0)(4.3,900)(2.8,900)} \closedcycle;
+\addplot[fill=Part4!10,draw=none,forget plot] coordinates {(4.3,0)(5.45,0)(5.45,900)(4.3,900)} \closedcycle;
+\addplot[fill=Warn!12,draw=none,forget plot] coordinates {(5.45,0)(8.4,0)(8.4,900)(5.45,900)} \closedcycle;
+\addplot[Warn!85,very thick,smooth,mark=none] coordinates {(0,30)(1,45)(2,65)(2.8,88)(3.4,112)(4.0,142)(4.5,178)(5.0,248)(5.5,365)(5.9,525)(6.2,760)(6.8,680)(7.5,520)(8.2,430)};
+\draw[dashed,Ink!55] (axis cs:2.8,0) -- (axis cs:2.8,900);
+\draw[dashed,Ink!55] (axis cs:4.3,0) -- (axis cs:4.3,900);
+\draw[dashed,Ink!55] (axis cs:5.45,0) -- (axis cs:5.45,900);
+\node[font=\sffamily\tiny,text=Ink!70,align=center] at (axis cs:1.4,820) {I};
+\node[font=\sffamily\tiny,text=Ink!70,align=center] at (axis cs:3.55,820) {II};
+\node[font=\sffamily\tiny,text=Ink!70,align=center] at (axis cs:4.9,820) {III};
+\node[font=\sffamily\tiny,text=Ink!70,align=center] at (axis cs:6.9,820) {IV};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+\small
+阶段 I（约 $80\text{--}120^\circ\mathrm{C}$）：SEI 分解放热，负极与电解液开始反应，自热速率上升。\\[3pt]
+阶段 II（约 $130\text{--}160^\circ\mathrm{C}$）：PE 与 PP 隔膜闭孔、收缩或熔融，内短路风险迅速增大。\\[3pt]
+阶段 III（约 $200\text{--}300^\circ\mathrm{C}$）：高荷电状态正极分解释氧，氧化反应与产气显著加剧。\\[3pt]
+阶段 IV（数百摄氏度）：电解液燃烧、压力升高、安全阀开启，出现喷阀、燃烧或爆炸。\\[3pt]
+各阶段温度随正极体系、荷电状态（state of charge，SOC）、电解液、封装与散热条件变化；磷酸铁锂（LFP）的放热起始温度通常高于高镍三元与钴酸锂（LCO）。
+\end{minipage}
+\caption{锂离子电池热失控阶段示意。左图曲线与背景色带给出温度随时间演化的典型阶段，特征温度标注为常见范围，不作为特定电芯实测值；右图列出各阶段主要反应与后果。}
+\label{fig:thermal-runaway}
+\end{figure}
+
+\begin{readingbox}
+热失控防护的目标是延缓或阻断阶段之间的正反馈：降低放热量、提高隔膜闭孔与热稳定性、使用热稳定性更高的正极、抑制正极释氧与电解液燃烧、及时导出热量并定向排出气体。阶段 I 的早期自热通常伴随电压微降、内阻变化与微量产气；阶段 II 以后温升速率显著加快，外部电压与温度监测的预警窗口变窄。高荷电状态会同时增加负极嵌锂量与正极释氧倾向，因此储存与运输通常要求降低 SOC。
+\end{readingbox}
+
+\begin{table}[H]
+\centering
+\caption{常见电池滥用方式、主要过程与工程对策}
+\label{tab:abuse}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{19mm}L{47mm}L{44mm}Y@{}}
+\toprule
+\textbf{滥用方式} & \textbf{主要过程} & \textbf{直接后果} & \textbf{工程对策} \\
+\midrule
+\rowcolor{MainColor!7} 过充 & 正极过度脱锂、电解液氧化、锂在负极析出；电压超过截止上限 & 产气、SEI 破坏、析锂枝晶、热失控 & 充电截止电压控制、冗余电压监测、过充保护、管理系统断电 \\
+过放 & 负极电位升高，铜集流体氧化溶解；正极过度嵌锂，SEI/负极结构破坏 & 容量损失、铜沉积内短路、电池反极 & 放电截止电压、欠压保护、休眠断电、运输前荷电控制 \\
+\rowcolor{MainColor!7} 短路 & 外电路电阻过小或内部隔膜破损，大电流与局部焦耳热 & 温升、隔膜熔融、热失控；内短路难以提前识别 & 熔断器、继电器、绝缘监测、陶瓷涂覆隔膜、极片毛刺控制 \\
+挤压、针刺 & 机械载荷刺穿或压溃隔膜与电极，形成内部短路通道 & 局部高温、喷阀、起火；依赖材料韧性与结构设计 & 泄压阀、定向排气、防穿刺隔膜、模组热障与结构加强 \\
+\rowcolor{MainColor!7} 高温、热滥用 & 环境温度或相邻电芯传热使副反应加速 & 自热、隔膜收缩、热失控在模组内蔓延 & 液冷/相变材料/隔热垫、云母板、热蔓延阻断、温度传感与预警 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+电池管理系统（battery management system，BMS）通过电压、电流与温度传感器采集数据，完成荷电状态（state of charge，SOC）、健康状态（state of health，SOH）与功率状态（state of power，SOP）估计，执行充放电限流、均衡、热管理、故障诊断与保护动作。SOC 估计常采用安时积分结合开路电压校正、卡尔曼滤波或模型辨识；SOH 估计结合容量标定与内阻增长；SOP 估计受当前温度、SOC、极化和电压上下限约束。被动均衡通过电阻耗散高电压串的电量，主动均衡通过电感、电容或变压器转移能量，二者在大规模串并联电池组中用于抑制不一致性。BMS 的局限在于传感器数量有限、模型依赖参数辨识、内短路与析锂等早期故障信号微弱，因此需要与电芯设计、热管理和消防安全协同。
+
+安全设计覆盖材料、电芯、模组与系统层级。材料层面可采用热稳定性更高的正极、陶瓷涂覆隔膜、阻燃或成膜添加剂、固态电解质与更稳定的负极；电芯层面通过泄压阀、正温度系数元件、电流切断装置、极耳与集流体设计控制内压与电流；模组与系统层面采用隔热垫、云母板、定向排气通道、熔断器、继电器、液冷板、相变材料与防爆结构，避免单颗电芯热失控向相邻电芯蔓延。安全设计不能只依赖单一措施：析锂、内短路与产气往往先后出现，需要电气保护、热管理与早期预警形成冗余。
+
+\section{梯次利用与回收}
+
+动力电池退役时容量通常仍保持初始值的 $70\%\text{--}80\%$，但内阻、倍率能力、自放电与安全性已明显分化。梯次利用前需经过信息追溯、外观与绝缘检查、容量标定、内阻测试、自放电与安全筛查，再按一致性重组并配置适配的 BMS 与热管理，用于电网/工商业储能、通信备电、低速车或应急电源。梯次利用的难点在于退役电池来源复杂、历史工况不完整、老化状态不一致、重组与检测成本高，以及安全责任与残值评估缺少统一标准；异常电芯混入可能引发热失控，因此安全筛查与全生命周期追溯不可省略。
+
+最终报废的电池进入回收流程。预处理包括放电、拆解、模组与电芯分离、破碎、分选与电解液处理，得到富含锂、镍、钴、锰、石墨与铝铜的中间产物。火法冶金流程简短、适应性广，但能耗高、锂易进入渣相而回收率有限；湿法冶金通过酸浸、萃取、沉淀与结晶回收金属盐，选择性与回收率较高，但产生废液与含氟废水，需严格处理；直接再生通过补锂、退火与表面修复恢复正极材料结构与电化学性能，能耗与碳排放较低，但对来料纯度、老化程度与杂质控制要求高。磷酸铁锂因不含钴镍、经济价值低，回收更多依赖直接再生或综合回收；全钒液流电池的电解液可通过价态调节与净化再生，钒回收具有经济驱动力。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,transform shape,font=\sffamily\scriptsize,>=Stealth,
+  box/.style={draw=#1!70,fill=#1!7,rounded corners=1.2mm,line width=0.65pt,align=center,text width=3.9cm,minimum height=0.9cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=2.3mm]},draw=Ink!65,line width=0.8pt}]
+  \node[box=Ink] (retire) at (0,2.75) {退役动力电池};
+  \node[box=Ink] (assess) at (0,1.45) {信息追溯、安全评估与分选\\容量、内阻、自放电、外观};
+  \node[box=MainColor] (echelon) at (-3.25,0.02) {梯次利用\\储能、备电、低速车};
+  \node[box=MainColor] (eol) at (-3.25,-1.25) {梯次失效/最终退役};
+  \node[box=Warn] (dismantle) at (3.25,0.02) {拆解与预处理\\放电、拆解、破碎分选};
+  \node[box=Warn] (metal) at (3.25,-1.25) {湿法/火法/直接再生\\浸出、萃取、沉淀或补锂退火};
+  \node[box=Part4] (reuse) at (3.25,-2.52) {材料回用\\Li、Ni、Co、Mn、石墨、Al/Cu};
+  \node[draw=Ink!45,fill=white,rounded corners=1mm,align=center,text width=3.9cm,font=\sffamily\tiny,text=Ink!70] at (-3.25,-2.78) {梯次利用不能替代最终回收；\\安全筛查与全生命周期追溯贯穿始终};
+  \draw[arr] (retire) -- (assess);
+  \draw[arr] (assess.west) -- ++(-1.1,0) node[midway,above,font=\sffamily\tiny]{可梯次} |- (echelon.north);
+  \draw[arr] (assess.east) -- ++(1.1,0) node[midway,above,font=\sffamily\tiny]{直接回收} |- (dismantle.north);
+  \draw[arr] (echelon) -- (eol);
+  \draw[arr] (dismantle) -- (metal);
+  \draw[arr] (metal) -- (reuse);
+  \draw[arr,dashed,Ink!55] (eol.south) -- ++(0,-0.35) -- (1.15,-1.95) -- (2.5,-1.95) -- (2.5,-1.7);
+\end{tikzpicture}
+\caption{退役电池梯次利用与回收流程示意。退役电池先经过安全评估与分选，可梯次利用者进入储能、备电或低速车场景，梯次失效后进入回收；不满足梯次条件者直接进入拆解、预处理与冶金或直接再生流程。}
+\label{fig:recycling}
+\end{figure}
+
+\begin{readingbox}
+梯次利用与回收都是退役电池管理的组成部分，选择路径需同时考虑安全、性能、经济性与环境效益。梯次利用适合对能量密度要求不高、对成本敏感且具备状态监测条件的场景；对历史不清、绝缘异常、析锂风险高或结构损伤的电池，直接进入规范化回收更为稳妥。回收工艺的选择取决于正极体系、来料杂质、金属价格与环保约束，火法、湿法与直接再生各有适用边界，实际产线常组合使用。
+
+\end{readingbox}
+
+\section{新型电池体系与产业化边界}
+
+固态电池以固态电解质替代液态电解液，按电解质材质可分为聚合物、氧化物与硫化物体系。聚合物电解质柔性好、易加工，但室温离子电导率与抗氧化能力有限；氧化物电解质（如石榴石型 \ce{Li7La3Zr2O12}、钠超离子导体 NASICON 型 \ce{Li1.3Al0.3Ti1.7(PO4)3}）化学稳定性好、机械强度高，但界面接触电阻大、脆性高；硫化物电解质（如 \ce{Li6PS5Cl}）室温电导率高、易冷压成型，却对水分敏感、易释放 \ce{H2S}，且与高镍正极和金属锂的界面稳定性仍需改善。固态电池有望兼容金属锂负极并提高安全性，但界面阻抗、枝晶沿晶界扩展、循环压力、干燥间制造与成本问题尚未完全解决。半固态或混合固液电池已有小批量装车与示范，全固态电池仍处于研发、中试与早期示范阶段，距离大规模商业化仍有距离。
+
+锂硫电池以硫或硫化锂为正极、金属锂为负极，总反应为 \ce{16Li + S8 -> 8Li2S}。硫的理论比容量约 $1675\ \mathrm{mAh\,g^{-1}}$，按锂与硫总质量计理论比能量约 $2600\ \mathrm{Wh\,kg^{-1}}$，平均放电电压约 $2.1\ \mathrm{V}$。锂硫电池的瓶颈包括多硫化物溶解与穿梭效应、硫与硫化锂的绝缘性、充放电体积变化、锂负极枝晶与循环寿命；目前仍以实验室研究和小批量试用为主。锂空气（锂氧）电池以金属锂为负极、氧气为正极，非水体系总反应为 \ce{2Li + O2 -> Li2O2}，水系或混合体系可生成 \ce{LiOH}（\ce{4Li + O2 + 2H2O -> 4LiOH}）。按锂与氧计理论比能量约 $3500\ \mathrm{Wh\,kg^{-1}}$ 量级，但开放体系需要选择性透氧膜，电解液易挥发分解，\ce{Li2O2} 绝缘且难分解，铋/碳正极与锂负极的循环寿命短，往返效率低，仍处于基础研究阶段，不能把理论能量密度等同于可产品化性能。
+
+钠离子电池已在第 6 章讨论，其资源丰富、可使用铝集流体、可 $0\ \mathrm{V}$ 运输，当前处于规模示范与早期商业化阶段，适合储能与成本敏感场景。多价离子电池（\ce{Mg^{2+}}、\ce{Ca^{2+}}、\ce{Al^{3+}}）通过二电子或三电子转移，理论上可提高体积容量并减少对锂资源的依赖；\ce{Mg} 金属负极和 \ce{Al} 金属负极具有较高体积容量，但多价离子电荷密度高，在固相中的扩散能垒大、极化严重，电解液与正极材料的匹配、界面副反应与可逆沉积/剥离仍是主要挑战，整体处于实验室阶段。液流电池已在第 6 章介绍，其能量与功率解耦、循环寿命长，适合长时储能；全钒液流电池已实现商业化应用，但能量密度低、钒与膜成本高，其他液流体系多处于示范或研发阶段。
+
+\begin{table}[H]
+\centering
+\caption{新型电池体系比较（典型特征与产业化阶段为概括性判断，随技术路线、地区与时间变化）}
+\label{tab:new-systems}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{18mm}L{36mm}L{29mm}L{37mm}Y@{}}
+\toprule
+\textbf{体系} & \textbf{原理与典型特征} & \textbf{优势} & \textbf{主要瓶颈} & \textbf{发展阶段} \\
+\midrule
+\rowcolor{MainColor!7} 固态锂电池 & 聚合物/氧化物/硫化物固态电解质；可兼容金属锂，工作电压 $3.5\text{--}4.5\ \mathrm{V}$ 量级 & 安全性潜力高、能量密度提升空间大 & 界面阻抗、枝晶与机械稳定性、干燥间制造、成本 & 半固态小批量；全固态研发/中试/早期示范 \\
+锂硫电池 & \ce{16Li + S8 -> 8Li2S}；理论约 $2600\ \mathrm{Wh\,kg^{-1}}$，平均约 $2.1\ \mathrm{V}$ & 能量密度潜力高、硫资源丰富、成本低 & 多硫化物穿梭、体积变化、锂负极、循环寿命 & 实验室与小批量试用 \\
+\rowcolor{MainColor!7} 锂空气/锂氧 & \ce{2Li + O2 -> Li2O2} 或 \ce{4Li + O2 + 2H2O -> 4LiOH}；理论约 $3500\ \mathrm{Wh\,kg^{-1}}$ 量级 & 理论能量密度最高，开放体系 & 电解液挥发分解、氧选择性、\ce{Li2O2} 绝缘、往返效率与循环寿命 & 基础研究/实验室，距商业化远 \\
+钠离子电池 & \ce{Na+} 在硬碳与层状氧化物等之间嵌脱；典型 $100\text{--}160\ \mathrm{Wh\,kg^{-1}}$ & 钠资源丰富、铝集流体、可 $0\ \mathrm{V}$ 运输、成本潜力 & 能量密度低于锂电、循环与材料体系仍需优化 & 规模示范与早期商业化 \\
+\rowcolor{MainColor!7} 多价离子电池 & \ce{Mg^{2+}}/\ce{Ca^{2+}}/\ce{Al^{3+}} 二/三电子转移；金属负极 & 体积容量潜力高、资源替代 & 固相扩散慢、电解液匹配难、界面副反应、沉积剥离可逆性 & 实验室阶段 \\
+液流电池储能 & 电解液储罐与电堆解耦；全钒体系商业化 & 寿命长、功率与能量独立设计、安全性较好 & 能量密度低、钒/膜成本高、泵耗与维护 & 全钒商业化；其他体系示范/研发 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cautionbox}
+新型体系的评价须区分理论极限、材料级性能、单体器件的实验室演示与规模化产品。锂空气的理论比能量按锂与氧计，不包括开放式空气净化和压力管理附件；锂硫的高比能量在低硫载量、过量电解液或低面容量条件下难以保持；固态电池的“高安全”取决于电解质与界面稳定性，仍可能发生短路与热失控；钠离子电池的能量密度与循环寿命需按具体体系报告，不能泛指所有钠电产品。比较时应统一质量/体积基准、倍率、温度、循环寿命终点与测试标准。
+\end{cautionbox}
+
+\begin{qbankbox}
+T18、T19：锂空气/锂氧电池的正极反应、放电产物、电解液分解与循环瓶颈，对应本章第 8.4 节与第 6 章开放体系电池的比较；涉及 SEI、析锂、过渡金属溶出与热失控的材料安全题，可按第 8.1--8.2 节的机制链组织答案。
+\end{qbankbox}

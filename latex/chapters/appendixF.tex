@@ -1,0 +1,164 @@
+\chapter{补充专题：PPT 重点补遗}
+\label{app:ppt}
+
+本附录汇总课程 PPT 中正文未单独展开、但与大纲和例题直接相关的内容，按对应章节归并：能量/功率与密度（第 9 章）、热力学势与热容修正（第 10 章）、Butler--Volmer 方程与 Nernst 方程的联系（第 11 章）、析氢/析氧机理与 SOEC 材料（第 13 章）。正文已有的推导不再重复，本附录只补充 PPT 的细节与例题。
+
+\section{能量、功率与密度（配合第 9 章）}
+
+能量是做功的能力，功率是能量转换或传递的速率，二者满足
+\begin{equation*}
+  E=Pt,\qquad P=\frac{E}{t},\qquad 1\ \mathrm{Wh}=3600\ \mathrm J,\qquad 1\ \mathrm{kWh}=3.6\ \mathrm{MJ}.
+\end{equation*}
+燃料电池评价中需要区分四个密度指标：质量功率密度（比功率）$P/m$，单位 $\mathrm{W\,g^{-1}}$ 或 $\mathrm{kW\,kg^{-1}}$；体积功率密度 $P/V$，单位 $\mathrm{W\,cm^{-3}}$ 或 $\mathrm{kW\,m^{-3}}$；质量能量密度（比能量）$E/m$，单位 $\mathrm{Wh\,g^{-1}}$ 或 $\mathrm{kWh\,kg^{-1}}$；体积能量密度 $E/V$，单位 $\mathrm{Wh\,cm^{-3}}$ 或 $\mathrm{kWh\,m^{-3}}$。对车用和便携装置，质量与体积同时受限，因此比能量和比功率需成对比较，不能只比较总能量或总功率。
+
+\begin{table}[H]
+\centering
+\caption{燃料电池、电池与太阳能电池的“水桶”类比}
+\small
+\begin{tabularx}{\textwidth}{@{}L{22mm}L{40mm}L{40mm}Y@{}}
+\toprule
+\textbf{体系} & \textbf{体系属性} & \textbf{输出特征} & \textbf{容量与功率来源} \\
+\midrule
+燃料电池 & 开放体系，燃料与氧化剂持续输入 & 稳态供料时输出较稳定；电流密度大，内阻与传质限制显著 & 容量由燃料罐决定，功率由电堆面积与片数决定 \\
+电池 & 封闭体系，活性物质储存在电极中 & 输出电压随荷电状态下降，活性物质耗尽后停止放电 & 能量与功率均由电极材料、极片与封装决定，相互耦合 \\
+太阳能电池 & 开放的能量通量系统，依赖光照 & 输出随辐照度、温度与负载变化，具有间歇性 & 容量由光照与储能配置决定，本身不储存燃料 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+燃料电池的 $i$--$V$ 曲线由电化学反应速率与内阻共同决定，工作电流密度越高，欧姆损失 $j\,ASR$ 与传质损失越显著，因此需要低电阻膜、薄电解质、高效催化层和合理流场。水桶类比只用于区分“储存能量”与“持续供能”，不能用来估算具体电压或效率。
+
+风光—电解水—储氢—燃料电池构成的闭环可把间歇性可再生能源转为可调度电能与氢能，但制氢、储氢、转换效率、成本与寿命共同决定其实际可行性。
+
+\section{热力学势、热容修正与典型例题（配合第 10 章）}
+
+\subsection{四个热力学势与勒让德变换}
+
+内能 $U(S,V)$ 是最基本的热力学势，但其自然变量是实验上不易直接控制的熵 $S$ 与体积 $V$。通过勒让德变换，可换用温度 $T$、压力 $p$ 等易测量作自变量：
+\begin{equation*}
+  H=U+pV,\qquad F=U-TS,\qquad G=U+pV-TS=H-TS,
+\end{equation*}
+\begin{equation*}
+  \dd U=T\dd S-p\dd V,\quad
+  \dd H=T\dd S+V\dd p,\quad
+  \dd F=-S\dd T-p\dd V,\quad
+  \dd G=-S\dd T+V\dd p .
+\end{equation*}
+恒压且只做体积功时 $\dd H=\dd Q_p$，所以反应焓变等于恒压反应热；恒温恒压且只做体积功和电功时 $\dd G=-\dd W_{\mathrm{elec}}$，所以 $-\Delta G$ 是可逆条件下能输出的最大电功。$F$（Helmholtz 自由能）的自然变量为 $(T,V)$，$H$ 的自然变量为 $(S,p)$，$G$ 的自然变量为 $(T,p)$；燃料电池通常恒温恒压运行，因此用 $G$ 最方便。
+
+熵的统计解释为 $S=k_{\mathrm B}\ln\Omega$，其中 $\Omega$ 是体系微观状态数；完美晶体在绝对零度附近 $\Omega=1$，$S=0$。这一关系说明熵是微观状态无序度的量度，也是“反应后气体分子数减少使熵降低”的微观依据。
+
+\subsection{焓、熵随温度变化与热容}
+
+若温度从 $T_0$ 变到 $T$，且过程中无相变，则
+\begin{equation*}
+  \Delta H(T)=\Delta H(T_0)+\int_{T_0}^{T}\Delta C_p(T')\,\dd T',
+  \qquad
+  \Delta S(T)=\Delta S(T_0)+\int_{T_0}^{T}\frac{\Delta C_p(T')}{T'}\,\dd T',
+\end{equation*}
+其中 $\Delta C_p=\sum_i\nu_i C_{p,i}$。若在讨论温区内近似取 $\Delta C_p$ 为常数，则
+\begin{equation*}
+  \Delta H(T)=\Delta H(T_0)+\Delta C_p(T-T_0),\qquad
+  \Delta S(T)=\Delta S(T_0)+\Delta C_p\ln\frac{T}{T_0}.
+\end{equation*}
+存在熔化、汽化或晶型转变时，还需在相应转变温度处加入潜热 $\Delta H_{\mathrm{tr}}$ 与 $\Delta H_{\mathrm{tr}}/T_{\mathrm{tr}}$。许多燃料电池计算在室温附近取 $\Delta H$、$\Delta S$ 为常数，误差不大；但从 298 K 外推到 1000 K 以上时必须重新核对热容与相变。氢氧反应从液态水变为气态水时，汽化焓约 $44\ \mathrm{kJ\,mol^{-1}}$，温度系数和理想效率都会随之改变。
+
+\subsection{例题：直接甲醇燃烧的反应焓、熵与理想电动势}
+
+25 $^\circ$C 下液态甲醇完全燃烧：
+\begin{equation*}
+  \ce{CH3OH(l) + 3/2 O2(g) -> CO2(g) + 2H2O(l)} .
+\end{equation*}
+查生成焓与标准熵：$\Delta_{\mathrm f}H^\ominus(\ce{CH3OH,l})=-238.5$，$\ce{O2}$ 为 $0$，$\ce{CO2}$ 为 $-393.51$，$\ce{H2O(l)}$ 为 $-285.83\ \mathrm{kJ\,mol^{-1}}$；$S^\ominus$ 依次为 $127.19$、$205.00$、$213.79$、$69.95\ \mathrm{J\,mol^{-1}\,K^{-1}}$。于是
+\begin{align*}
+  \Delta H^\ominus&=[2(-285.83)+(-393.51)]-[(-238.5)+0]
+  =-726.67\ \mathrm{kJ\,mol^{-1}},\\
+  \Delta S^\ominus&=[2(69.95)+213.79]-[1.5(205.00)+127.19]
+  =-81.00\ \mathrm{J\,mol^{-1}\,K^{-1}},\\
+  \Delta G^\ominus&=\Delta H^\ominus-T\Delta S^\ominus
+  =-726.67-298.15(-0.0810)=-702.5\ \mathrm{kJ\,mol^{-1}} .
+\end{align*}
+每摩尔甲醇完全氧化转移 $n=6$ mol 电子，故
+\begin{equation*}
+  E^\ominus=-\frac{\Delta G^\ominus}{nF}
+  =\frac{702.5\times10^3}{6\times96485}\approx1.214\ \mathrm V .
+\end{equation*}
+该值与用标准电极电势表（$\ce{CO2/CH3OH}$ 取 $+0.03\ \mathrm V$）算得约 $1.199\ \mathrm V$ 有差异，原因是表值只保留两位小数且不同数据源的相态、温度和修约不同，答题时以给定数据为准。
+
+\subsection{例题：水煤气变换反应失去自发性的温度}
+
+水煤气变换 \ce{CO(g) + H2O(g) -> CO2(g) + H2(g)}（高温燃料电池重整气的关键反应）在 298 K 时
+\begin{equation*}
+  \Delta H^\ominus=-41.15\ \mathrm{kJ\,mol^{-1}},\qquad
+  \Delta S^\ominus=-42.03\ \mathrm{J\,mol^{-1}\,K^{-1}} .
+\end{equation*}
+取 $\Delta H$、$\Delta S$ 不随温度变化，则
+\begin{equation*}
+  \Delta G(T)=\Delta H^\ominus-T\Delta S^\ominus
+  \approx-41.15+0.04203\,T\ \mathrm{kJ\,mol^{-1}} .
+\end{equation*}
+令 $\Delta G=0$，得 $T\approx979\ \mathrm K\approx706\ ^\circ\mathrm C$。低于该温度时标准态下正向自发，高于该温度时标准态下不再自发。实际高温电池中反应物与产物分压偏离标准态，且产物可被移走以拉动平衡，因此“高温下变换反应不利”不等于高温不能利用 CO；高温有利于反应速率，低温有利于提高平衡转化率，工业上常采用高温段与低温段串联。
+
+\section{Butler--Volmer 方程与 Nernst 方程的连接（配合第 11 章）}
+
+Butler--Volmer 方程描述非平衡态净电流，Nernst 方程描述 $j=0$ 的平衡电压。把 BV 方程用于阳极与阴极两个半反应，并令净电流分别等于零，正、逆分支各自相等；两个界面的平衡条件相加时，单个界面的伽伐尼电位差相互抵消，只剩可测量的电池电动势。对氢氧反应
+\begin{equation*}
+  \ce{H2 -> 2H+ + 2e-},\qquad
+  \ce{1/2 O2 + 2H+ + 2e- -> H2O},
+\end{equation*}
+平衡时 $j=0$，整理得
+\begin{equation*}
+  E=E^\ominus-\frac{RT}{2F}\ln\frac{a_{\ce{H2O}}}{a_{\ce{H2}}\,a_{\ce{O2}}^{1/2}}
+  =E^\ominus-\frac{RT}{2F}\ln\frac{1}{a_{\ce{H2}}\,a_{\ce{O2}}^{1/2}},
+\end{equation*}
+这正是 Nernst 方程（水为纯液体时活度取 1）。所以 Butler--Volmer 方程在 $j\to0$ 时退化为 Nernst 方程，而 Nernst 方程并不包含电流；实际电池工作时 $j_A=j_C=j\neq0$，阳极与阴极各自承担不同的活化过电位，二者之和构成极化曲线中的活化损失。催化剂主要改变活化能垒 $\Delta G^\ddagger$ 与 $j_0$，传递系数 $\alpha$ 反映能垒对称性，通常取 $0.2$--$0.5$，工程上优先通过提高 $j_0$ 和增加有效位点降低活化损失。
+
+\section{析氢/析氧机理与 SOEC 材料（配合第 13 章）}
+
+\subsection{析氢反应的 Volmer--Tafel 与 Volmer--Heyrovsky 路径}
+
+析氢反应（hydrogen evolution reaction，HER）在酸性介质中由水合氢离子得电子，在碱性介质中由水分子解离提供质子。用 $\ce{H*}$ 表示催化剂表面吸附氢，酸性介质中的基元步骤为
+\begin{align*}
+  \text{Volmer：}&\quad \ce{H3O+ + e- -> H* + H2O},\\
+  \text{Tafel：}&\quad \ce{2H* -> H2},\\
+  \text{Heyrovsky：}&\quad \ce{H3O+ + H* + e- -> H2 + H2O}.
+\end{align*}
+碱性介质中相应的步骤为
+\begin{align*}
+  \text{Volmer：}&\quad \ce{H2O + e- -> H* + OH-},\\
+  \text{Tafel：}&\quad \ce{2H* -> H2},\\
+  \text{Heyrovsky：}&\quad \ce{H2O + H* + e- -> H2 + OH-}.
+\end{align*}
+Volmer 步生成吸附氢是必经步骤，随后可通过两个 $\ce{H*}$ 结合（Tafel 步）或另一个质子/水分子参与的电化学脱附（Heyrovsky 步）生成 \ce{H2}。碱性介质缺少自由 \ce{H+}，必须先解离水，水解离能垒使 Volmer 步更慢，因此碱性 HER 通常需要更高过电位；催化剂设计需同时优化水的吸附解离和 \ce{H*} 的吸附强度。
+
+\subsection{析氧反应的吸附物演化与晶格氧机制}
+
+析氧反应（oxygen evolution reaction，OER）每生成 1 mol \ce{O2} 转移 4 mol 电子并伴随四步质子耦合电子转移，动力学比 HER 更慢。常规“吸附物演化机制”（adsorbate evolution mechanism，常缩写 AEM，须与阴离子交换膜 AEM 区分）中，氧物种始终吸附在催化剂表面，酸性条件下可概括为
+\begin{equation*}
+  *\xrightarrow{\ce{H2O}}\ce{OH*}\xrightarrow{}\ce{O*}\xrightarrow{\ce{H2O}}\ce{OOH*}\xrightarrow{}\ce{O2}+*,
+\end{equation*}
+每一步伴随质子与电子转移（\ce{OH* -> O* + H+ + e-} 等）；碱性条件下对应步骤由 \ce{OH-} 参与。该路径的标度关系使过电位难以无限降低。
+
+“晶格氧机制”（lattice oxygen mechanism，LOM）则让催化剂晶格中的氧参与 O--O 键形成，反应后形成氧空位，再由水或 \ce{OH-} 填补空位。LOM 可绕开常规吸附物路径的部分标度限制，在部分 Co、Ni、Fe 基氧化物/氧氢氧化物上表现出较低过电位；课件举例提到过电位可降至约 0.37 V，但晶格氧流失会导致表面重构、金属溶出与稳定性下降。因此 OER 催化剂评价必须同时看过电位、电流密度与长期稳定性，不能只看起始活性。
+
+\subsection{SOEC 的电解质、电极与密封材料}
+
+固体氧化物电解池（SOEC）的电解质须致密气密、在氧化与还原气氛中稳定、氧离子电导率高而电子电导率低，并与电极热膨胀匹配。主要材料分为萤石结构与钙钛矿结构两类。
+
+\begin{table}[H]
+\centering
+\caption{SOEC 关键部件材料与要求}
+\small
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{47mm}Y@{}}
+\toprule
+\textbf{部件} & \textbf{典型材料} & \textbf{作用与注意事项} \\
+\midrule
+电解质 & YSZ（$6\%$--$10\%$ \ce{Y2O3} 掺杂 \ce{ZrO2}）；ScSZ、YbSZ；Gd/Sm 掺杂 \ce{CeO2}；LSGM（\ce{La_{1-x}Sr_xGa_{1-y}Mg_yO3}） & YSZ 最成熟，高温氧离子电导率高；ScSZ/YbSZ 电导率更高但成本高；掺杂 \ce{CeO2} 适合中温，在强还原气氛下可能产生电子电导；LSGM 为钙钛矿结构，离子电导率高、化学稳定性好，但含 Ga、成本较高，长期化学相容性仍需与电极匹配 \\
+燃料电极（阴极） & Ni--YSZ 金属陶瓷（多孔） & Ni 提供电子导电与氢氧化活性，YSZ 提供氧离子传导并扩大三相界面；须保持还原气氛，入口混入少量 \ce{H2} 防止 Ni 氧化 \\
+氧电极（阳极） & LSM（\ce{La_{1-x}Sr_xMnO3}）、LSCF 等钙钛矿氧化物 & 高 OER 活性、电子与氧离子混合导电、孔隙率高，并与 YSZ 化学相容、热膨胀匹配 \\
+连接体与密封 & 掺杂铬酸镧或抗氧化涂层金属连接体；玻璃、玻璃--陶瓷复合密封 & 连接体须在高温氧化/还原气氛中导电、抗腐蚀、热膨胀匹配；密封须高温气密、化学稳定并耐热循环 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+SOEC 在 800--1000 $^\circ$C 运行，部分电能可由高温热能替代，电解效率可达 90\% 以上；但氧电极极化、电解质欧姆损失、密封失效、热循环与材料衰减仍限制其规模化，且阴极入口需防止 Ni 被氧化。高温热源（核能、太阳能聚光或工业余热）与高温电解槽匹配，是 SOEC 相比低温电解的主要系统优势。

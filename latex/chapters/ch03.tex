@@ -1,0 +1,268 @@
+\colorlet{MainColor}{Part1}
+\chapter{电极动力学}
+\label{ch:03}
+
+\begin{keybox}
+\begin{itemize}
+  \item 电极反应速率与电流密度通过 $j=nFJ$ 联系；平衡时正向与逆向反应仍在进行，交换电流密度 $j_0$ 衡量其快慢。
+  \item Butler--Volmer 方程描述过电位如何改变正逆活化能垒，从而产生净电流；低过电位近似为线性，高过电位简化为 Tafel 方程。
+  \item Tafel 图的斜率给出传递系数 $\alpha$，外推到零过电位的截距给出 $j_0$；$298.15\ \mathrm{K}$、$\alpha=0.5$、$n=2$ 时斜率约为 $59\ \mathrm{mV}$ 每数量级。
+  \item 催化剂降低活化能垒、提高 $j_0$，不改变反应的标准自由能变与平衡电势；Sabatier 火山图说明中等吸附强度最优。
+  \item 氢氧化反应（HOR）在 Pt 上很快，氧还原反应（ORR）慢约六个数量级以上，是低温燃料电池的主要活化损失来源；析氧反应（OER）在电解池阳极同样困难，析氢反应（HER）在酸性 Pt 上较快而在碱性介质中变慢。
+\end{itemize}
+\end{keybox}
+
+\section{反应速率、电流密度与交换电流密度}
+
+电化学反应的净速率可用单位电极面积上单位时间反应的反应进度表示，记作 $J$，单位为 $\mathrm{mol\,m^{-2}\,s^{-1}}$。对每摩尔反应转移 $n$ 摩尔电子的反应，
+\begin{equation}
+  j=nFJ=\frac{I}{A},
+  \label{eq:ch3-rate-current}
+\end{equation}
+其中 $j$ 为电流密度（$\mathrm{A\,m^{-2}}$ 或 $\mathrm{A\,cm^{-2}}$），$A$ 为电极几何面积。$nF$ 把摩尔反应速率换算为电荷通量；当反应式乘以系数 $k$ 时，$n$ 与 $J$ 按相同比例变化，$j$ 不变。电极反应只能在电极、电解质与电子通道交汇的界面区域发生，燃料电池中该区域称为三相界面（triple-phase boundary, TPB）；提高界面粗糙度与孔隙连通性可增加有效反应位点。
+
+\begin{examplebox}[例 3.1 由电流计算净反应速率]
+反应 A 每摩尔反应物转移 $2$ 摩尔电子，在 $2.0\ \mathrm{cm^2}$ 电极上产生 $5.0\ \mathrm{A}$ 电流；反应 B 每摩尔反应物转移 $3$ 摩尔电子，在 $5.0\ \mathrm{cm^2}$ 电极上产生 $15.0\ \mathrm{A}$ 电流。分别求两反应的净反应速率，并比较大小。
+
+\textbf{解：} 反应 A：
+\[
+  j_A=\frac{5.0}{2.0}=2.5\ \mathrm{A\,cm^{-2}},\qquad
+  J_A=\frac{j_A}{n_A F}=\frac{2.5}{2\times96485}=1.30\times10^{-5}\ \mathrm{mol\,cm^{-2}\,s^{-1}}.
+\]
+反应 B：
+\[
+  j_B=\frac{15.0}{5.0}=3.0\ \mathrm{A\,cm^{-2}},\qquad
+  J_B=\frac{3.0}{3\times96485}=1.04\times10^{-5}\ \mathrm{mol\,cm^{-2}\,s^{-1}}.
+\]
+反应 A 的净反应速率较高。比较反应速率时必须同时考虑电流密度与每摩尔反应的电子数，不能只看总电流 $I$；电流密度还须统一面积基准。
+\end{examplebox}
+
+电极反应需要反应物跨越自由能面上的活化态（activated state）。活化态与反应物之间的自由能差称为活化自由能 $\Delta G^{\ddagger}$，它决定反应速率对温度的指数依赖：$k\propto\exp[-\Delta G^{\ddagger}/(RT)]$。在电极/电解质界面，电荷转移伴随电子进出电极，活化能垒还受到界面电势差的调制；改变电极电势相当于改变带电反应物或过渡态的静电势能，从而不对称地改变正、逆反应的能垒。
+
+平衡状态下，正向氧化电流密度与逆向还原电流密度大小相等、方向相反，净电流为零：
+\begin{equation}
+  j_{\mathrm{forward}}=j_{\mathrm{reverse}}=j_0\qquad(\eta=0),
+  \label{eq:ch3-j0-definition}
+\end{equation}
+$j_0$ 称为交换电流密度（exchange current density）。平衡是动态平衡，微观上正逆反应持续进行，只是速率相等。对以还原方向书写的反应，若正向速率常数记作 $f_1$，则
+\begin{equation}
+  j_0=nFc_R^*f_1\exp\!\left(-\frac{\Delta G^{\ddagger}}{RT}\right),
+  \label{eq:ch3-j0-expression}
+\end{equation}
+其中 $c_R^*$ 为电极表面反应物浓度。式 \eqref{eq:ch3-j0-expression} 给出提高 $j_0$ 的四条途径：提高表面反应物浓度、降低活化能垒（催化）、升高温度、增加单位几何面积上的活性位点。真实电极的真实表面积 $A$ 与光滑电极面积 $A'$ 之比可写成面积增强因子 $j_0=j_0' A/A'$；多孔 Pt 电极的 $j_0$ 可比光滑 Pt 高数个数量级。表 3.1 列出常见反应的典型值，数值按真实表面积归一化，并强烈依赖晶面、电解质、温度与覆盖度。
+
+\section{Butler--Volmer 方程与浓度修正}
+
+设电极电势相对于平衡电势的偏差为带符号过电位 $\eta=E-E_{\mathrm{eq}}$：$\eta>0$ 对应阳极极化，$\eta<0$ 对应阴极极化。若阳极方向与阴极方向的传递系数分别为 $\alpha_a$ 与 $\alpha_c$，且 $\alpha_a+\alpha_c=1$，则净阳极电流密度为
+\begin{equation}
+  j=j_0\left[
+  \exp\!\left(\frac{\alpha_a nF\eta}{RT}\right)
+  -\exp\!\left(-\frac{\alpha_c nF\eta}{RT}\right)
+  \right].
+  \label{eq:ch3-bv}
+\end{equation}
+$j_0$ 为平衡时的交换电流密度。第一项随 $\eta$ 增大而指数增大，代表阳极分电流；第二项随 $\eta$ 增大而指数衰减，代表阴极分电流。$\eta=0$ 时两项相等，$j=0$。对称势垒对应 $\alpha_a=\alpha_c=0.5$；实际电极反应的传递系数常在 $0.2$--$0.7$ 之间，具体数值由过渡态在反应坐标上的位置与电极表面性质决定。多数教材把 $\alpha$ 简写为 $\alpha_a$，并把阴极分支的系数写成 $1-\alpha$，使用时须核对定义。
+
+当电极表面反应物或产物浓度偏离参考值时，$j_0$ 本身随浓度变化，式 \eqref{eq:ch3-bv} 需改写为
+\begin{equation}
+  j=j_0^{0}\left[
+  \frac{c_R^*}{c_R^{0*}}\exp\!\left(\frac{\alpha_a nF\eta}{RT}\right)
+  -\frac{c_P^*}{c_P^{0*}}\exp\!\left(-\frac{\alpha_c nF\eta}{RT}\right)
+  \right],
+  \label{eq:ch3-bv-concentration}
+\end{equation}
+其中 $j_0^0$ 是在参考表面浓度 $c_R^{0*}$、$c_P^{0*}$ 下测得的交换电流密度。高电流密度下反应物在电极表面消耗，$c_R^*$ 下降，正逆分电流同时受到影响，这一耦合是浓差极化的动力学来源，在第 4 章与 Nernst 效应合并处理。式 \eqref{eq:ch3-bv} 假定电荷转移是单一控制步骤；对多步反应，若存在唯一速控步（rate-determining step, RDS），常可用等效的 $\alpha$、$j_0$ 近似；若多步速率相近，则需建立基元反应与表面覆盖度的微动力学模型。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{axis}[
+  width=0.84\textwidth,height=5.8cm,
+  xmin=-8.5,xmax=8.5,ymin=-60,ymax=60,
+  xlabel={无量纲过电位 $x=nF\eta/(RT)$},
+  ylabel={$j/j_0$},
+  axis line style={Muted},tick style={Muted},
+  legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white,fill opacity=0.82,text opacity=1,font=\sffamily\tiny},
+  clip=false
+]
+  \addplot[Part1!45,dashed,thick,domain=-8:8,samples=120] {exp(0.5*x)};
+  \addlegendentry{正向分电流 $j_1/j_0$}
+  \addplot[Part1!45,dashdotted,thick,domain=-8:8,samples=120] {-exp(-0.5*x)};
+  \addlegendentry{逆向分电流 $j_2/j_0$}
+  \addplot[Part1,very thick,domain=-8:8,samples=200] {exp(0.5*x)-exp(-0.5*x)};
+  \addlegendentry{净电流 $j=j_1+j_2$}
+  \node[text=Ink,font=\sffamily\tiny,align=center] at (axis cs:0,20) {低过电位线性区\\$j\approx j_0 nF\eta/(RT)$};
+  \node[text=Ink,font=\sffamily\tiny,align=center] at (axis cs:5.3,44) {高过电位 Tafel 区};
+  \draw[-{Stealth[length=1.8mm]},Muted] (axis cs:3.4,39) -- (axis cs:4.3,38);
+\end{axis}
+\end{tikzpicture}
+\caption{按 Butler--Volmer 方程式 \eqref{eq:ch3-bv} 计算的电流--过电位曲线（示意，取 $\alpha_a=\alpha_c=0.5$）。虚线为正向分电流，点划线为逆向分电流，粗实线为净电流；横坐标为无量纲过电位，曲线形状与温度无关。}
+\label{fig:ch3-bv}
+\end{figure}
+
+\begin{readingbox}
+横轴为带符号过电位 $x=nF\eta/(RT)$，纵轴为归一化电流密度 $j/j_0$。原点附近两条分电流都接近线性，净电流近似为直线，斜率 $nF/(RT)$ 与 $\alpha$ 无关；$|x|>4$ 后一个分电流指数增长、另一个可忽略，净电流进入 Tafel 区。正向分电流与逆向分电流在 $x=0$ 处相交于 $1$，该交点对应平衡态 $j_0$。$j_0$ 越大，相同过电位下的净电流越大；$\alpha$ 改变曲线的不对称性，但不改变 $j_0$ 的定义。
+\end{readingbox}
+
+\subsection{低过电位线性区与电荷转移电阻}
+
+当 $|\eta|\ll RT/(nF)$（室温下通常小于约 $15\ \mathrm{mV}$）时，对指数项作一阶展开 $e^u\approx1+u$，式 \eqref{eq:ch3-bv} 化为
+\begin{equation}
+  j\approx j_0\frac{nF\eta}{RT},\qquad
+  \eta\approx\frac{RT}{nFj_0}\,j=R_{\mathrm{ct}}j,
+  \qquad
+  R_{\mathrm{ct}}=\frac{RT}{nFj_0}.
+  \label{eq:ch3-linear}
+\end{equation}
+$R_{\mathrm{ct}}$ 为单位面积电荷转移电阻（$\Omega\,m^2$ 或 $\Omega\,cm^2$）。线性区的斜率反比于 $j_0$，因而可用于估算交换电流密度；实际测量中，低电流区的溶液欧姆降、杂质反应与传质干扰常使线性区难以准确读取，故 $j_0$ 更多由高过电位区的 Tafel 外推获得。
+
+\subsection{高过电位 Tafel 区与参数提取}
+
+当 $|\eta|$ 足够大（室温下通常大于 $50$--$100\ \mathrm{mV}$）时，逆反应项可忽略。阳极分支与阴极分支分别写成
+\begin{equation}
+  j=j_0\exp\!\left(\frac{\alpha_a nF\eta}{RT}\right),
+  \qquad
+  j_c=j_0\exp\!\left(\frac{\alpha_c nF\eta_c}{RT}\right),
+  \label{eq:ch3-tafel-exponential}
+\end{equation}
+其中 $\eta_c=E_{\mathrm{eq}}-E>0$ 为阴极正过电位，$j_c$ 为阴极电流密度的大小。取常用对数，得到 Tafel 方程：
+\begin{equation}
+  \eta=a+b\log_{10}j,\qquad
+  b=\frac{2.303RT}{\alpha nF},\qquad
+  a=-b\log_{10}j_0.
+  \label{eq:ch3-tafel}
+\end{equation}
+阳极分支用 $\alpha_a$，阴极分支用 $\alpha_c$；$b$ 为 Tafel 斜率（$\mathrm{V\,dec^{-1}}$ 或 $\mathrm{mV\,dec^{-1}}$），$a$ 为截距。$298.15\ \mathrm{K}$ 时 $2.303RT/F=0.05916\ \mathrm{V}$，故
+\begin{equation}
+  b=\frac{59.16}{\alpha n}\ \mathrm{mV\,dec^{-1}}.
+  \label{eq:ch3-tafel-298}
+\end{equation}
+当 $\alpha=0.5$、$n=2$ 时 $b=59.2\ \mathrm{mV\,dec^{-1}}$，即电流密度每增加十倍所需过电位约为 $60\ \mathrm{mV}$；每增加六个数量级约增加 $0.355\ \mathrm{V}$。这一估算解释了为何 $j_0$ 仅 $10^{-9}\ \mathrm{A\,cm^{-2}}$ 量级的氧还原反应需要 $0.3$--$0.4\ \mathrm{V}$ 的活化过电位才能达到工程电流密度。式 \eqref{eq:ch3-tafel-298} 中的 $n$ 是基元电荷转移步骤或等效机理的电子数，多电子总反应的计量数 $n$ 不能未经机理分析直接代入。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{axis}[
+  width=0.84\textwidth,height=5.8cm,
+  xmin=-7,xmax=0.5,ymin=-0.02,ymax=0.78,
+  xlabel={$\log_{10}\!\left(j/\mathrm{A\,cm^{-2}}\right)$},
+  ylabel={$\eta/\mathrm{V}$},
+  axis line style={Muted},tick style={Muted},
+  clip=false
+]
+  \addplot[Part1,thick,mark=*,mark size=1.5pt] coordinates {
+    (-6,0) (-5.699,0.0453) (-5.301,0.0846) (-5,0.1188)
+    (-4,0.2366) (-3,0.3547) (-2,0.4728) (-1,0.5909) (0,0.7090)
+  };
+  \addplot[Ink,dashed,thick,domain=-6:0,samples=2] {0.1183*(x+6)};
+  \addplot[only marks,mark=square*,mark size=2.2pt,Warn] coordinates {(-6,0)};
+  \node[text=Ink,anchor=west,font=\sffamily\tiny,align=left] at (axis cs:-6.6,0.63) {方形标记：外推截距 $j_0=10^{-6}\ \mathrm{A\,cm^{-2}}$};
+  \node[text=Ink,anchor=west,font=\sffamily\tiny] at (axis cs:-3.9,0.50) {Tafel 斜率 $b=118\ \mathrm{mV\,dec^{-1}}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Tafel 图与参数提取（按 Butler--Volmer 方程计算，示意；取 $j_0=10^{-6}\ \mathrm{A\,cm^{-2}}$、$\alpha=0.5$、$n=1$、$298.15\ \mathrm{K}$）。圆点为完整动力学曲线，虚线为高过电位 Tafel 外推，方形标记为截距 $j_0$。}
+\label{fig:ch3-tafel}
+\end{figure}
+
+\begin{readingbox}
+横轴为电流密度的常用对数，纵轴为阳极正过电位。高电流区数据落在直线上，直线斜率 $b=2.303RT/(\alpha nF)$，由斜率可求 $\alpha n$；直线外推到 $\eta=0$ 的横轴截距为 $\log_{10}j_0$。低电流区曲线向 $\eta=0$ 弯曲，此时正逆分电流同时显著，Tafel 近似失效。若用自然对数作图，斜率为 $RT/(\alpha nF)$，与常用对数斜率相差 $2.303$ 倍；读图时先确认横轴底数。
+\end{readingbox}
+
+\begin{examplebox}[例 3.2 由 Tafel 图求 $j_0$ 与 $\alpha$]
+某电极反应在 $298.15\ \mathrm{K}$ 下测得阳极 Tafel 斜率为 $118\ \mathrm{mV\,dec^{-1}}$，在 $j=1.0\ \mathrm{mA\,cm^{-2}}$ 时过电位为 $0.180\ \mathrm{V}$。基元电荷转移步骤转移 $n=1$ 个电子，求传递系数 $\alpha$ 与交换电流密度 $j_0$。
+
+\textbf{解：} 由式 \eqref{eq:ch3-tafel-298}
+\[
+  \alpha=\frac{59.16}{bn}=\frac{59.16}{118\times1}=0.501.
+\]
+Tafel 方程给出 $\eta=b\log_{10}(j/j_0)$，故
+\[
+  j_0=j\times10^{-\eta/b}
+  =1.0\times10^{-3}\times10^{-0.180/0.118}
+  =2.98\times10^{-5}\ \mathrm{A\,cm^{-2}}.
+\]
+检验：$\log_{10}(j/j_0)=\log_{10}(1.0\times10^{-3}/2.98\times10^{-5})=1.525$，乘以 $0.118\ \mathrm{V}$ 得 $0.180\ \mathrm{V}$，与题设一致。
+\end{examplebox}
+
+\begin{examplebox}[例 3.3 $60\ \mathrm{mV}$ 每数量级估算]
+氧还原反应的交换电流密度为 $j_0=10^{-9}\ \mathrm{A\,cm^{-2}}$，取其 Tafel 斜率约为 $60\ \mathrm{mV\,dec^{-1}}$。若要求阴极电流密度达到 $1.0\times10^{-3}\ \mathrm{A\,cm^{-2}}$，估算所需的活化过电位。
+
+\textbf{解：} 电流密度增大的倍数为
+\[
+  \frac{j}{j_0}=\frac{10^{-3}}{10^{-9}}=10^{6},
+  \qquad
+  \log_{10}\frac{j}{j_0}=6.
+\]
+因此
+\[
+  \eta_{\mathrm{act}}\approx(60\ \mathrm{mV\,dec^{-1}})(6\ \mathrm{dec})=360\ \mathrm{mV}=0.36\ \mathrm{V}.
+\]
+实际燃料电池还需要扣除欧姆损失与浓差损失，阴极 ORR 的活化过电位通常在 $0.3$--$0.4\ \mathrm{V}$，与上述估算量级一致。若把斜率误当作 $60\ \mathrm{mV}$ 每自然对数单位，会低估过电位约 $2.303$ 倍。
+\end{examplebox}
+
+\section{催化作用、Sabatier 原理与电子结构描述符}
+
+催化剂通过提供新的反应路径降低活化自由能 $\Delta G^{\ddagger}$，在式 \eqref{eq:ch3-j0-expression} 的指数项中放大 $j_0$。催化剂不改变反应物与产物的始态、终态自由能，因此不改变 $\Delta G^{\ominus}$、平衡电势 $E^{\ominus}$ 与平衡常数 $K$；它只改变达到平衡或维持净电流所需的过电位。由于 $\Delta G^{\ddagger}$ 位于指数上，降低 $0.1\ \mathrm{eV}$ 级的能垒即可使 $j_0$ 提高数十倍，这是电催化剂设计的核心杠杆。催化层还须兼顾电子导电、离子导电、气体孔隙与抗腐蚀性能；高比表面积载体可增加活性位点，但过厚的催化层会增大传质阻力。
+
+Sabatier 原理指出，最优催化剂对反应中间体的吸附强度应当适中：吸附过强时中间体难以脱附或进一步转化，活性位点被占据；吸附过弱时反应物难以活化，覆盖度太低。把催化活性（如转化频率 turnover frequency, TOF）的对数对某个描述符作图，常得到火山形曲线。对氢析出与氢氧化，常用氢吸附自由能 $\Delta G_{\mathrm{H}^*}$ 作描述符，理想值接近 $0$；对氧还原与析氧，常用 $\Delta G_{\mathrm{OH}^*}$、$\Delta G_{\mathrm{O}^*}$ 或氧结合能作描述符。电子结构层面，过渡金属的 $d$ 带中心相对费米能级的位置与吸附强度相关：$d$ 带中心上移通常增强吸附，下移减弱吸附。火山图说明活性峰位于中等吸附区，Pt 基催化剂在 ORR 火山附近，但过强的含氧中间体吸附仍限制其本征活性，合金化与应变工程可微调吸附能。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{axis}[
+  width=0.84\textwidth,height=5.6cm,
+  xmin=-2.6,xmax=2.6,ymin=-7.2,ymax=1.7,
+  xlabel={吸附自由能描述符 $\Delta G_{\mathrm{ads}}/\mathrm{eV}$},
+  ylabel={$\log_{10}(\mathrm{TOF}/\mathrm{s^{-1}})$},
+  axis line style={Muted},tick style={Muted},
+  clip=false
+]
+  \addplot[Part1,very thick,domain=-2.4:2.4,samples=120] {-0.95*(x-0.1)^2+0.35};
+  \addplot[Ink,dashed,thin] coordinates {(0.1,-7.0) (0.1,0.5)};
+  \node[text=Part1!90!black,font=\sffamily\scriptsize,align=center] at (axis cs:0.15,1.05) {火山峰：中等吸附强度};
+  \node[text=Muted,font=\sffamily\scriptsize,align=center] at (axis cs:-1.55,-3.7) {吸附过强\\中间体难以转化};
+  \node[text=Muted,font=\sffamily\scriptsize,align=center] at (axis cs:1.55,-3.7) {吸附过弱\\反应物难以活化};
+  \node[text=Ink,font=\sffamily\tiny,anchor=west,align=left] at (axis cs:0.32,-1.25) {Pt 基催化剂\\常位于峰附近};
+  \draw[-{Stealth[length=1.6mm]},Ink] (axis cs:0.32,-0.70) -- (axis cs:0.14,-0.10);
+\end{axis}
+\end{tikzpicture}
+\caption{Sabatier 火山关系示意。横轴为中间体吸附自由能描述符，数值越负表示吸附越强；纵轴为转化频率的对数。曲线为定性示意，不对应特定实验数据集。}
+\label{fig:ch3-sabatier}
+\end{figure}
+
+\begin{readingbox}
+火山左侧吸附过强，中间体占据表面、产物脱附困难；右侧吸附过弱，反应物难以被捕获与活化；峰顶附近吸附强度适中，活性最高。描述符可以是 $\Delta G_{\mathrm{H}^*}$、$\Delta G_{\mathrm{OH}^*}$ 或氧结合能，不同反应选取不同描述符。实际火山图还会受到覆盖度、溶剂效应、pH 与电解质、电位依赖的吸附能以及稳定性范围的影响，计算筛选得到的候选材料仍须实验验证。
+\end{readingbox}
+
+\section{多步反应、速控步与四类反应动力学差异}
+
+多电子反应通常由多个基元步骤组成，包括反应物吸附、电子转移、质子耦合、中间体转化、产物脱附与表面位点再生。若某一步的活化能显著高于其他步骤，总速率近似等于该步速率，称为速控步；此时总反应动力学可近似写成单一 Tafel 形式，但其表观传递系数与电子数来自速控步及其前的预平衡步骤，可能与总反应计量数不一致。若多个步骤速率相当，或表面覆盖度随过电位显著变化，Tafel 斜率会在不同电流区间改变，单一直线拟合将给出偏差。CO 在低温 Pt 表面的强吸附会占据位点、阻断 HOR 与 ORR，属于反应中间体或杂质导致的毒化；提高温度或采用抗 CO 催化剂可缓解。
+
+\begin{table}[htbp]
+\centering
+\caption{四类电极反应在酸性介质中的动力学差异（典型趋势）}
+\label{tab:ch3-four-reactions}
+\small
+\begin{tabularx}{\textwidth}{@{}L{13mm}YYL{34mm}@{}}
+\toprule
+\textbf{反应} & \textbf{酸性半反应} & \textbf{动力学特征} & \textbf{催化剂与主要限制} \\
+\midrule
+HOR & \ce{H2 -> 2H+ + 2e-} & 极快；光滑 Pt 上 $j_0\sim10^{-3}\ \mathrm{A\,cm^{-2}}$ & Pt、Pd；低温下受 CO 毒化，高电流下受 \ce{H2} 传质限制 \\
+ORR & \ce{O2 + 4H+ + 4e- -> 2H2O} & 很慢；光滑 Pt 上 $j_0\sim10^{-9}\ \mathrm{A\,cm^{-2}}$ & Pt/C、Pt 合金；主要活化损失来源，受氧传质与质子耦合步骤限制 \\
+OER & \ce{2H2O -> O2 + 4H+ + 4e-} & 很慢；过电位高，Tafel 斜率随机理变化 & \ce{IrO2}、\ce{RuO2}；电解池阳极核心损失，伴随稳定性问题 \\
+HER & \ce{2H+ + 2e- -> H2} & 快；酸性 Pt 上过电位小 & Pt/C、Ni 基；碱性介质中受水解离步骤拖慢 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表 \ref{tab:ch3-four-reactions} 中 $j_0$ 取值来自光滑 Pt 在酸性电解质、约 $300\ \mathrm{K}$、$1\ \mathrm{atm}$ 下的典型数据（按真实表面积归一化）。HOR 与 ORR 的 $j_0$ 相差约六个数量级，且 ORR 需要断裂 \ce{O=O} 键、完成四电子与四质子耦合，涉及多种含氧中间体与显著分子重组，因此低温氢氧燃料电池的活化损失主要集中在阴极。使用空气替代纯氧时，氧分压降至约 $1/5$，氧还原动力学还承受约五倍的表观惩罚；热力学电压仅下降约 $10\ \mathrm{mV}$，动力学损失却更显著。高温固体氧化物燃料电池中氧还原与燃料氧化动力学随温度升高而加快，CO 可作为燃料参与反应，但硫中毒与积碳仍会降低活性。
+
+碱性介质中的电极反应书写与酸性介质不同：HOR 为 \ce{H2 + 2OH- -> 2H2O + 2e-}，ORR 为 \ce{O2 + 2H2O + 4e- -> 4OH-}，HER 为 \ce{2H2O + 2e- -> H2 + 2OH-}，OER 为 \ce{4OH- -> O2 + 2H2O + 4e-}。反应式改变不意味着电子数改变，但反应物种、pH 依赖与催化剂选择会改变；例如碱性 HER 须先解离水提供质子，通常比酸性 HER 慢，因此碱性电解水与燃料电池催化剂设计须分别优化。比较不同文献的 $j_0$、Tafel 斜率或过电位时，应核对电解质、温度、压力、面积归一化方式与 $iR$ 校正条件。
+
+\begin{cautionbox}
+常见错误包括：把总反应的电子数直接代入 Tafel 公式中的 $n$；把 Tafel 斜率单位 $\mathrm{mV\,dec^{-1}}$ 与 $\mathrm{mV\,e^{-1}}$ 混用；在未校正 $iR$ 降的极化曲线高电流区拟合 Tafel 斜率；把 $j_0$ 的不同面积基准直接比较。Tafel 拟合应选取过电位足够大、传质与欧姆损失可分离或已校正的区间，并至少覆盖一个数量级以上的电流，最好覆盖两个数量级以上。
+\end{cautionbox}
+
+\begin{qbankbox}
+题库 2026 对应题号：T24（$\Delta G$ 与反应速率的区别）；T28（改变电极电势对正逆反应方向与电池输出电压的影响）；T29（Tafel 斜率 $b$ 与截距 $a$ 的关系）；T30（固体氧化物燃料电池中 CO 的阳极半反应）；T31（由电流与电子数计算净反应速率）；T32（便携设备功率、电池数量、氢气质量与储氢体积）。
+\end{qbankbox}

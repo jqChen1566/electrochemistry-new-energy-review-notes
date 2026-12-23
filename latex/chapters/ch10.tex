@@ -1,0 +1,284 @@
+\colorlet{MainColor}{Part3}
+\chapter{燃料电池热力学}
+\label{ch:10}
+
+\begin{keybox}
+\begin{itemize}
+  \item 反应焓 $\Delta H$ 是恒压反应热，$\Delta G=\Delta H-T\Delta S$ 是可逆电功上限（恒温恒压 $W_{\mathrm{elec,max}}=-\Delta G$）；桥梁公式 $\Delta G=-nFE$（可逆、恒温恒压），氢氧电池 $E^\ominus=1.229\ \mathrm{V}$，理想效率 $\Delta g/\Delta h_{\mathrm{HHV}}\approx83\%$。
+  \item 温度系数 $\left(\partial E/\partial T\right)_p=\Delta s/(nF)$，氢氧电池产物为气态水时约 $-0.23\ \mathrm{mV\,K^{-1}}$，液态水时约 $-0.85\ \mathrm{mV\,K^{-1}}$。
+  \item 能斯特方程统一处理压力与浓度：$E=E^\ominus-\dfrac{RT}{nF}\ln Q$；活度按化学计量数取幂，固体、纯液体与电子取 1。
+  \item 实际效率为热力学效率、电压效率与燃料利用效率三项连乘；热中和电压 $E_H=|\Delta h|/(nF)\approx1.48\ \mathrm{V}$，$V<E_H$ 时电池放热。
+\end{itemize}
+\end{keybox}
+
+\section{焓、吉布斯自由能与最大电功}
+
+燃料电池在恒温恒压条件下运行。恒压且只做体积功时 $\dd H=\dd U+p\dd V=\dd Q_p$，反应焓变等于恒压反应热；由第二定律，可逆过程中 $\dd S=\dd Q_{\mathrm{rev}}/T$，定义吉布斯自由能
+\begin{equation}
+  G=H-TS=U+pV-TS,\qquad \Delta G=\Delta H-T\Delta S .
+  \label{eq:ch10-g}
+\end{equation}
+恒温恒压且体系只做体积功与电功时，$\dd G=-\dd W_{\mathrm{elec}}$，积分得
+\begin{equation}
+  W_{\mathrm{elec,max}}=-\Delta G .
+  \label{eq:ch10-welec}
+\end{equation}
+因此 $\Delta H$ 表示燃料的“热势”，$\Delta G$ 表示恒温恒压下可转化为电功的“功势”，两者之差 $T\Delta S$ 以热量形式与环境交换。$\Delta G<0$、$>0$、$=0$ 分别表示自发、需输入电功与平衡；$\Delta G<0$ 只说明热力学有利，速率由活化能垒决定（第 11 章）。
+
+氢氧反应气体分子数减少（$\Delta S<0$），因此 $|\Delta G|<|\Delta H|$，差值 $T|\Delta S|=48.66\ \mathrm{kJ\,mol^{-1}}$ 以热量形式排向环境，理想效率为 83\%；若产物改为气态水，$|\Delta H|$ 与 $|\Delta G|$ 均相应减小，基准必须保持一致。
+
+\begin{table}[H]
+\centering
+\caption{298.15 K 标准摩尔生成焓与标准摩尔熵（课程材料数据）}
+\label{tab:ch10-data}
+\small
+\begin{tabularx}{\textwidth}{@{}L{34mm}L{36mm}L{34mm}Y@{}}
+\toprule
+\textbf{物质} & $\Delta_{\mathrm f} h^\ominus$ / (kJ\,mol$^{-1}$) & $s^\ominus$ / (J\,mol$^{-1}$\,K$^{-1}$) & \textbf{备注} \\
+\midrule
+$\mathrm{H_2(g)}$ & 0 & 130.68 & 参比物质 \\
+$\mathrm{O_2(g)}$ & 0 & 205.00 & 参比物质 \\
+$\mathrm{H_2O(l)}$ & $-285.83$ & 69.95 & HHV 基准产物 \\
+$\mathrm{H_2O(g)}$ & $-241.83$ & 188.84 & LHV 基准产物 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{可逆电压与标准电极电势}
+
+电功等于电荷量与电位差之积，$W_{\mathrm{elec}}=EQ$。每摩尔反应转移 $n$ mol 电子时 $Q=nF$，其中 $F=N_{\mathrm A}e=96485\ \mathrm{C\,mol^{-1}}$。代入式~\eqref{eq:ch10-welec} 得热力学与电化学的桥梁公式
+\begin{formulabox}[可逆电压]
+\begin{equation}
+  \Delta \hat g_{\mathrm{rxn}}=-nFE,\qquad
+  E=-\frac{\Delta \hat g_{\mathrm{rxn}}}{nF},\qquad
+  E^\ominus=-\frac{\Delta \hat g_{\mathrm{rxn}}^\ominus}{nF}.
+  \label{eq:ch10-dg}
+\end{equation}
+适用条件：恒温恒压、可逆过程（电流趋近于零）、各物种处于指定状态；$\Delta \hat g_{\mathrm{rxn}}$ 为每摩尔反应进度的吉布斯自由能变（J\,mol$^{-1}$），$n$ 必须与所写总反应的化学计量数一致。$E$ 为强度量，与反应量无关；$\Delta G$ 为广度量，随反应量成比例缩放。
+\end{formulabox}
+
+对氢氧燃料电池 $\ce{H2(g) + 1/2 O2(g) -> H2O(l)}$，标准态下 $\Delta \hat g^\ominus=-237.17\ \mathrm{kJ\,mol^{-1}}$，$n=2$，于是
+\begin{equation}
+  E^\ominus=\frac{237170}{2\times96485}=1.229\ \mathrm{V}.
+  \label{eq:ch10-1229}
+\end{equation}
+该值对应 298.15 K、气体分压为标准压力、产物为液态水的状态，是常引用的理论电压上限。绝大多数燃料电池反应的可逆电压位于 0.8 至 1.5 V 之间；要获得 10 V 以上的直流电压，需要把多个单电池串联成电堆。
+
+标准电极电势以标准氢电极 $\ce{2H+ + 2e- <=> H2}$ 的 $E^\ominus=0\ \mathrm{V}$ 为基准。把待求电池拆成阴极还原半反应与阳极氧化半反应时，电池标准电动势等于阴极还原电势减去阳极还原电势（等价于各半反应按实际方向取电势后相加）：
+\begin{equation}
+  E^\ominus_{\mathrm{cell}}=E^\ominus_{\mathrm{cathode}}-E^\ominus_{\mathrm{anode}}=\sum_i E^\ominus_i .
+  \label{eq:ch10-ecell}
+\end{equation}
+配平半反应时化学计量数相乘，电极电势不乘系数；半反应反向书写时电势变号。电势较大的电对按书写方向发生还原，电势较小的电对反向发生氧化；自发电化学反应的电池电动势为正。
+
+常用还原电势（298.15 K，课程材料表 2.1 节选）为：$\ce{O2 + 4H+ + 4e- <=> 2H2O}$ 取 $+1.229\ \mathrm{V}$，$\ce{2H+ + 2e- <=> H2}$ 取 $0.000\ \mathrm{V}$，$\ce{Fe^2+ + 2e- <=> Fe}$ 取 $-0.440\ \mathrm{V}$，$\ce{CO2 + 2H+ + 2e- <=> HCOOH}$ 取 $-0.196\ \mathrm{V}$，$\ce{CO2 + 6H+ + 6e- <=> CH3OH + H2O}$ 取 $+0.03\ \mathrm{V}$。氢氧电池取 $1.229-0=1.229\ \mathrm{V}$；甲醇电池中甲醇氧化为逆反应（$-0.03\ \mathrm{V}$），$E^\ominus=1.229-0.03=1.199\ \mathrm{V}$；$\mathrm{Fe/H^+}$ 电对中氢还原、铁氧化，$E^\ominus=0-(-0.440)=+0.440\ \mathrm{V}$。
+
+\begin{cautionbox}[数据来源与修约]
+同一反应由热化学数据与标准电极电势计算可能略有差异。例如 $\ce{CO2/CH3OH}$ 的电极电势表值只给到 $+0.03\ \mathrm{V}$（两位小数），反推 $\Delta G$ 会有数 kJ\,mol$^{-1}$ 的修约误差；答题以题给数据为准并注明来源，不要在同一题中混用两套数据。
+\end{cautionbox}
+
+\section{温度、压力与浓度对可逆电压的影响}
+
+\subsection{温度系数}
+
+由 $\dd G=-S\dd T+V\dd p$ 与 $\Delta \hat g=-nFE$，在恒压下对温度求导得
+\begin{formulabox}[温度系数与积分式]
+\begin{equation}
+  \left(\frac{\partial E}{\partial T}\right)_p=\frac{\Delta \hat s_{\mathrm{rxn}}}{nF},\qquad
+  E_T=E^\ominus+\frac{\Delta \hat s_{\mathrm{rxn}}}{nF}\left(T-T_0\right).
+  \label{eq:ch10-dedt}
+\end{equation}
+适用条件：恒压、可逆、各物种状态不随温度发生相变；积分式假设 $\Delta \hat s_{\mathrm{rxn}}$ 在所求温区内近似不随温度变化。$\Delta \hat s_{\mathrm{rxn}}>0$ 时 $E$ 随温度升高而增大，$\Delta \hat s_{\mathrm{rxn}}<0$ 时 $E$ 随温度升高而减小。温度系数的单位为 V\,K$^{-1}$ 或 mV\,K$^{-1}$。
+\end{formulabox}
+
+氢氧燃料电池的 $\Delta \hat s_{\mathrm{rxn}}$ 为负，可逆电压随温度升高而下降。产物为气态水时 $\Delta \hat s^\ominus=-44.34\ \mathrm{J\,mol^{-1}\,K^{-1}}$，$n=2$，温度系数为
+\begin{equation}
+  \frac{\Delta \hat s^\ominus}{nF}=\frac{-44.34}{2\times96485}=-2.30\times10^{-4}\ \mathrm{V\,K^{-1}}\approx-0.23\ \mathrm{mV\,K^{-1}},
+  \label{eq:ch10-slope-gas}
+\end{equation}
+即每升温 100 K，可逆电压约下降 23 mV；产物为液态水时 $\Delta \hat s^\ominus\approx-163.3\ \mathrm{J\,mol^{-1}\,K^{-1}}$，温度系数约为 $-0.85\ \mathrm{mV\,K^{-1}}$。升温虽降低热力学电压，却降低活化过电位并提高电导率，实际性能通常随升温改善。
+
+\begin{examplebox}[例题：由生成焓与电动势求温度系数及 273 K 电动势]
+标准态氢氧燃料电池 $E=1.228\ \mathrm{V}$，$\Delta_{\mathrm f}H_{\mathrm m}^\ominus(\mathrm{H_2O,l})=-285.83\ \mathrm{kJ\,mol^{-1}}$。求温度系数与 273 K 下的电动势。\\
+解：$\Delta_{\mathrm r}G_{\mathrm m}^\ominus=-nFE^\ominus=-2\times96485\times1.228=-236.97\ \mathrm{kJ\,mol^{-1}}$；取 $T=298.15\ \mathrm{K}$，$\Delta_{\mathrm r}S_{\mathrm m}^\ominus=(\Delta H^\ominus-\Delta G^\ominus)/T=(-285.83+236.97)/298.15=-163.9\ \mathrm{J\,mol^{-1}\,K^{-1}}$。故 $\left(\partial E/\partial T\right)_p=\Delta S^\ominus/(nF)=-163.9/(2\times96485)=-8.49\times10^{-4}\ \mathrm{V\,K^{-1}}\approx-0.849\ \mathrm{mV\,K^{-1}}$。假定 $\Delta S$ 不变，$E_{273}=1.228+(-8.49\times10^{-4})(273-298.15)=1.249\ \mathrm{V}$。核对：降温 25 K 使 $\Delta S<0$ 的电池电压升高约 21 mV。
+\end{examplebox}
+
+\begin{cautionbox}[温度系数的三个易错点]
+温度系数由反应熵决定，符号不能凭“升温不利”臆断。产物为液态水时用 $-0.85\ \mathrm{mV\,K^{-1}}$，气态水或题给 $\Delta S=-44.34\ \mathrm{J\,mol^{-1}\,K^{-1}}$ 时用 $-0.23\ \mathrm{mV\,K^{-1}}$，两者不能混用。温度系数为负不意味着应在最低温度运行，实际功率还受动力学与电导率控制。
+\end{cautionbox}
+
+\subsection{压力、浓度与能斯特方程}
+
+恒温下由 $\dd G=-S\dd T+V\dd p$ 得压力系数
+\begin{equation}
+  \left(\frac{\partial E}{\partial p}\right)_T=-\frac{\Delta \hat v_{\mathrm{rxn}}}{nF}=-\frac{\Delta n_g RT}{nFp},
+  \label{eq:ch10-dedp}
+\end{equation}
+其中 $\Delta n_g$ 为产物气体总摩尔数减反应物气体总摩尔数，第二式假定气体为理想气体。$\Delta n_g<0$ 时加压使平衡向产物方向移动，可逆电压升高；其数值随压力升高按 $1/p$ 递减，通常只有几十毫伏量级。
+
+压力与浓度对可逆电压的统一描述由化学势给出。恒温恒压下，组分 $i$ 的化学势为 $\mu_i=\mu_i^\ominus+RT\ln a_i$，$a_i$ 为活度（以标准态为基准的无量纲量）。对任意反应 $\sum_i \nu_i\,\text{物种}_i=0$（产物 $\nu_i>0$，反应物 $\nu_i<0$），$\Delta \hat g=\Delta \hat g^\ominus+RT\ln\prod_i a_i^{\nu_i}$，结合 $\Delta \hat g=-nFE$ 得能斯特方程（Nernst equation）：
+\begin{formulabox}[能斯特方程与活度约定]
+\begin{equation}
+  E=E^\ominus-\frac{RT}{nF}\ln Q,\qquad Q=\frac{\prod a_{\text{产物}}^{\nu_i}}{\prod a_{\text{反应物}}^{\nu_i}} .
+  \label{eq:ch10-nernst}
+\end{equation}
+适用条件：恒温恒压、可逆（$i\to0$）、所写半反应或总反应在电极上达到平衡；$T\neq T_0$ 时 $E^\ominus$ 应换为同温度下的 $E_T$，且 $E_T$ 已包含压力对标准态的影响，不可与压力项重复计算。活度约定：理想气体 $a_i=p_i/p^\ominus$（$p^\ominus=10^5\ \mathrm{Pa}=1\ \mathrm{bar}$）；非理想气体 $a_i=\gamma p_i/p^\ominus$（$0<\gamma<1$）；稀溶液 $a_i=c_i/c^\ominus$（$c^\ominus=1\ \mathrm{mol\,L^{-1}}$）；纯液体、纯固体、金属电极与金属中电子取 $a_i=1$。不参与电化学反应的惰性组分（如空气中的 $\mathrm{N_2}$）不写入 $Q$。
+\end{formulabox}
+
+对氢氧燃料电池，产物液态水取 $a=1$，总反应 $\ce{H2 + 1/2 O2 -> H2O(l)}$ 的能斯特方程为
+\begin{equation}
+  E=E^\ominus-\frac{RT}{2F}\ln\frac{1}{a_{\mathrm{H_2}}\,a_{\mathrm{O_2}}^{1/2}},
+  \qquad E^\ominus=1.229\ \mathrm{V}\ (298.15\ \mathrm{K}).
+  \label{eq:ch10-nernst-h2}
+\end{equation}
+298.15 K 时 $RT/(2F)=0.01285\ \mathrm{V}$，$RT\ln10/(2F)=0.02958\ \mathrm{V}$，气体活度每变化 10 倍电压仅变化约 30 mV（按 $\mathrm{H_2}$ 计）或减半（按 $\mathrm{O_2}^{1/2}$ 计）。工程上更关注几百毫伏级的活化、欧姆与浓差损失，加压的热力学收益有限，其主要价值在于提高氧还原动力学与传质。
+
+\begin{examplebox}[例题：空气、加压与纯氧对可逆电压的影响]
+298.15 K 下按式~\eqref{eq:ch10-nernst-h2} 计算：（a）纯 $\mathrm{H_2}$ 与纯 $\mathrm{O_2}$；（b）纯 $\mathrm{H_2}$ 与空气（$a_{\mathrm{O_2}}=0.21$）；（c）3 atm $\mathrm{H_2}$ 与 5 atm 空气（$a_{\mathrm{O_2}}=5\times0.21=1.05$）；（d）3 atm $\mathrm{H_2}$ 与 5 atm 纯 $\mathrm{O_2}$。\\
+解：$K=RT/(2F)=0.01285\ \mathrm{V}$，$E=1.229+K\ln(a_{\mathrm{H_2}}a_{\mathrm{O_2}}^{1/2})$。得（a）$1.229$ V；（b）$1.229+0.01285\ln(0.21^{1/2})=1.219$ V（降约 10 mV）；（c）$1.229+0.01285\ln(3\times1.05^{1/2})=1.243$ V（升约 14 mV）；（d）$1.229+0.01285\ln(3\times5^{1/2})=1.253$ V（升约 25 mV）。说明：课程材料把“3 atm $\mathrm{H_2}$、5 atm 空气”写作 1.254 V，该值对应 5 atm 纯氧（情形 d）；按 $a_{\mathrm{O_2}}=1.05$ 代入应为 1.243 V。空气中氮气不拖累热力学电压，但稀释氧气、降低 ORR 动力学与极限电流。
+\end{examplebox}
+
+\subsection{氢浓差电池}
+
+能斯特方程也适用于同一燃料仅压力不同的浓差电池（concentration cell）。两侧均为多孔铂电极与同一电解质，一侧通 100 atm $\mathrm{H_2}$，另一侧通 $10^{-8}$ atm $\mathrm{H_2}$。高压侧化学势高，发生氧化 $\ce{H2(100\ atm) -> 2H+ + 2e-}$；低压侧发生还原 $\ce{2H+ + 2e- -> H2(10^{-8}\ atm)}$；总过程为氢气从高压侧向低压侧转移。按能斯特方程，$E^\ominus=0$，$298.15\ \mathrm{K}$ 下
+\begin{equation}
+  E=0-\frac{RT}{2F}\ln\frac{a_{\mathrm{low}}}{a_{\mathrm{high}}}
+  =-0.01285\ln\frac{10^{-8}}{100}
+  =0.01285\times23.03=0.296\ \mathrm{V}.
+  \label{eq:ch10-conc}
+\end{equation}
+仅靠氢气浓度差即可产生近 0.3 V 电压，无需氧气参与。由此可以把氢氧燃料电池理解为特殊的氢浓差电池：阴极的氧气把该侧氢的有效活度压到极低，两侧化学势差被拉开，从而输出约 1.23 V 的电压。
+
+\section{燃料电池效率：理想极限与实际效率}
+
+可逆燃料电池在恒温恒压下把 $|\Delta G|$ 转化为电功，同时向环境排放 $T|\Delta S|$ 的热量。以燃料高热值（higher heating value，HHV，产物为液态水）为输入基准，理想（可逆）热力学效率为
+\begin{formulabox}[理想效率与卡诺效率]
+\begin{equation}
+  \varepsilon_{\mathrm{thermo}}=\frac{\Delta \hat g_{\mathrm{rxn}}}{\Delta \hat h_{\mathrm{HHV}}},\qquad
+  \varepsilon_{\mathrm{HHV}}=\frac{-237.17}{-285.83}=0.830\ (83\%),\qquad
+  \varepsilon_{\mathrm{Carnot}}=1-\frac{T_L}{T_H}.
+  \label{eq:ch10-eff}
+\end{equation}
+适用条件：$\varepsilon_{\mathrm{thermo}}$ 取可逆电压对应的 $\Delta g$，基准取 HHV 且产物相态一致；卡诺效率为工作于高温热源 $T_H$ 与低温热源 $T_L$ 之间的可逆热机上限。若以低热值（lower heating value，LHV，产物为气态水）为基准，氢氧燃料电池的理想效率为 $237.17/241.83=98.1\%$，数值偏高且忽略排热品质，课程材料统一采用 HHV。HHV 与 LHV 之差等于水的汽化焓（约 44 kJ\,mol$^{-1}$）。
+\end{formulabox}
+
+理想可逆效率随温度升高而下降，因为 $\Delta S<0$ 使 $|\Delta G|$ 下降快于 $|\Delta H|$；卡诺效率随高温热源温度升高而上升。图~\ref{fig:fc-efftemp} 按 $\Delta H$、$\Delta S$ 取 298.15 K 值估算：低温下燃料电池效率显著高于卡诺效率，高温下两线趋于交叉。对甲醇、甲烷、CO 等燃料，低温下 $E_T$ 差异明显，高温下趋于收敛，多数燃料的可逆电压仍随温度下降。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=4.9cm,
+  xmin=300,xmax=1300,ymin=0,ymax=1.05,
+  xlabel={温度 $T$ / K},ylabel={效率},
+  tick label style={font=\scriptsize},label style={font=\small},
+  grid=major,grid style={draw=Rule!55},
+  legend style={at={(0.5,0.03)},anchor=south,font=\scriptsize,draw=none,fill=white,fill opacity=0.88,text opacity=1,legend columns=2},
+  legend cell align=left
+]
+\addplot[Part3,line width=1.0pt,domain=300:373,samples=30] {(285.83-0.1633*x)/285.83};
+\addplot[Part3,line width=1.0pt,forget plot,domain=373:1300,samples=110] {(241.83-0.04434*x)/285.83};
+\addlegendentry{燃料电池可逆效率（HHV）}
+\addplot[Warn,line width=1.0pt,dashed,domain=300:1300,samples=110] {1-298.15/x};
+\addlegendentry{卡诺效率（$T_L=298.15$ K）}
+\draw[dotted,draw=Muted] (axis cs:353,0) -- (axis cs:353,1.0);
+\node[font=\scriptsize,text=Part3,rotate=90,anchor=south west] at (axis cs:358,0.04) {PEMFC 约 353 K};
+\draw[dotted,draw=Muted] (axis cs:873,0) -- (axis cs:873,1.0);
+\draw[dotted,draw=Muted] (axis cs:1273,0) -- (axis cs:1273,1.0);
+\node[font=\scriptsize,text=Part3,anchor=south] at (axis cs:1073,0.24) {SOFC 600--1000\,$^\circ$C};
+\draw[dashed,draw=Ink!55] (axis cs:975,0) -- (axis cs:975,0.695);
+\node[font=\scriptsize,text=Ink,anchor=west,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (axis cs:985,0.75) {交叉点约 975 K};
+\addplot[only marks,mark=*,mark size=1.7pt,draw=Ink,fill=Ink] coordinates {(298.15,0.830)};
+\node[font=\scriptsize,text=Ink,anchor=south west] at (axis cs:310,0.855) {0.830};
+\end{axis}
+\end{tikzpicture}
+\caption{燃料电池可逆效率（HHV 基准）与卡诺效率随温度的变化（计算曲线，非实验数据）。燃料电池按 $\Delta H$、$\Delta S$ 取 298.15 K 常数估算，373 K 以下取液态水、以上取气态水；卡诺效率取低温热源 298.15 K。}
+\label{fig:fc-efftemp}
+\end{figure}
+
+\begin{readingbox}[读图要点]\small
+燃料电池曲线在 298 K 为 0.830，随升温单调下降，373 K 附近产物由液态水切换为气态水出现小幅折转；卡诺效率从 0 单调上升，两线约于 975 K 相交。交点随低温热源温度移动，但“低温区燃料电池效率高、高温区卡诺效率追平”的趋势不变；图为可逆极限，实际效率还须乘电压效率与燃料利用效率。
+\end{readingbox}
+
+实际效率在理想效率基础上再乘电压效率与燃料利用效率：
+\begin{formulabox}[实际效率的三项连乘]
+\begin{equation}
+  \varepsilon_{\mathrm{real}}
+  =\underbrace{\frac{\Delta \hat g_{\mathrm{rxn}}}{\Delta \hat h_{\mathrm{HHV}}}}_{\varepsilon_{\mathrm{thermo}}}
+  \times\underbrace{\frac{V}{E}}_{\varepsilon_{\mathrm{voltage}}}
+  \times\underbrace{\frac{1}{\lambda}}_{\varepsilon_{\mathrm{fuel}}}
+  =\frac{\Delta \hat g_{\mathrm{rxn}}}{\Delta \hat h_{\mathrm{HHV}}}\cdot\frac{V}{E}\cdot\frac{1}{\lambda},
+  \qquad
+  \lambda=\frac{\dot n_{\mathrm{fuel,supply}}}{i/(nF)} .
+  \label{eq:ch10-ereal}
+\end{equation}
+适用条件：稳态运行，$V$ 为对应电流下的端电压，$E$ 为同温度、同气体组成下的可逆电压（可含能斯特修正）；$\lambda$ 为化学计量因子（供给燃料摩尔流率与按法拉第定律消耗摩尔流率之比），$1/\lambda$ 为燃料利用效率，假定未反应燃料全部排出而不回收。恒化学计量运行时 $\lambda$ 近似恒定；恒流量运行时 $\lambda$ 随电流变化，低负荷时过量燃料多、效率下降。
+\end{formulabox}
+
+电压效率 $V/E$ 随电流密度增大而降低，燃料电池低负荷时效率最高，与内燃机相反。恒化学计量运行（如 $\lambda=1.5$）可使效率随电流变化较小，但需实时调节供料；恒流量运行控制简单，低负荷时燃料浪费大。课程材料以 HHV 为基准，与电解、热机效率对比时须核对基准。
+
+\begin{examplebox}[例题：实际效率的三项连乘]
+取 $E=1.229\ \mathrm{V}$，电池在 $V=0.70\ \mathrm{V}$ 下运行，化学计量因子 $\lambda=1.25$。求实际效率。\\
+解：$\varepsilon_{\mathrm{thermo}}=0.830$，$\varepsilon_{\mathrm{voltage}}=0.70/1.229=0.570$，$\varepsilon_{\mathrm{fuel}}=1/1.25=0.80$。
+\[
+\varepsilon_{\mathrm{real}}=0.830\times0.570\times0.80=0.378\approx37.8\%.
+\]
+即燃料高热值的 37.8\% 转化为电能，其余以热与未反应燃料形式排出；若 $V$ 降至 0.55 V，电压效率降为 0.448，其余不变时实际效率降至约 29.7\%。降低电流密度可提高 $V$ 与电压效率，但功率密度下降，设计点需要折中。
+\end{examplebox}
+
+\section{热平衡、热中和电压与可逆电解模式}
+
+稳态下燃料输入功率等于电功率与产热功率之和。设燃料按法拉第定律消耗的摩尔流率为 $\dot n=i/(nF)$，供给流率为 $\lambda\dot n$，以 HHV 为基准，则
+\begin{formulabox}[热平衡与热中和电压]
+\begin{equation}
+  \dot P_{\mathrm{in}}=|\Delta \hat h_{\mathrm{HHV}}|\,\lambda\dot n
+  =\dot P_{\mathrm{h}}+V i,\qquad
+  \dot P_{\mathrm{h}}=\left(\lambda E_H-V\right)i,\qquad
+  E_H=\frac{|\Delta \hat h_{\mathrm{HHV}}|}{nF}.
+  \label{eq:ch10-heat}
+\end{equation}
+适用条件：稳态、恒压、忽略显热与潜热的小幅变化；$E_H$ 为热中和电压，即反应生成热全部以热释放、净电功为零时的等效电压。氢氧燃料电池以液态水计 $E_H=285830/(2\times96485)=1.48\ \mathrm{V}$（约 1.482 V）。$V<E_H$ 时电池净放热，$V>E_H$ 时吸热；实际电池 $V$ 通常为 0.6--0.8 V，产热与电功率同量级甚至更大。
+\end{formulabox}
+
+\begin{examplebox}[例题：产热功率与冷却需求]
+氢氧燃料电池 $\lambda=1.0$、$V=0.70\ \mathrm{V}$、$i=10\ \mathrm{A}$。求电功率、产热功率与燃料流率。\\
+解：$\dot P_{\mathrm{e}}=Vi=7.0\ \mathrm{W}$；$E_H=1.482\ \mathrm{V}$，$\dot P_{\mathrm{h}}=(\lambda E_H-V)i=(1.482-0.70)\times10=7.82\ \mathrm{W}$；输入 $\dot P_{\mathrm{in}}=7.0+7.82=14.82\ \mathrm{W}$。$\dot n=i/(2F)=5.18\times10^{-5}\ \mathrm{mol\,s^{-1}}$，按 HHV 核对 $5.18\times10^{-5}\times285830=14.81\ \mathrm{W}$，末位差异来自修约。产热略高于电功率，低温燃料电池的热管理负担很重，热量需由冷却液、过量反应物与散热器带走。
+\end{examplebox}
+
+可逆燃料电池可在电解模式下反向运行：输入电能与水，生成氢与氧。以 HHV 为基准，电解模式的理论热力学效率与理想往返效率为
+\begin{equation}
+  \eta_{\mathrm{thermo,elyz}}=\frac{\Delta \hat h_{\mathrm{HHV}}}{\Delta \hat g}
+  =\frac{285.83}{237.17}=1.20\ (120\%),\qquad
+  \eta_{\mathrm{roundtrip,ideal}}=1.20\times0.830\approx1.00 .
+  \label{eq:ch10-elyz}
+\end{equation}
+电解效率大于 100\% 来自 $T\Delta S$ 项：所需最小电功 $|\Delta G|$ 小于生成的化学能 $|\Delta H|$，差额 $T|\Delta S|=48.66\ \mathrm{kJ\,mol^{-1}}$ 从环境吸收。实际电解需约 1.4 V（高于 1.23 V），燃料电池输出低于 1 V，实际往返效率远低于 100\%。电解模式热平衡为
+\begin{equation}
+  \dot P_{\mathrm{h,elyz}}=\left(V-E_H\right)i .
+  \label{eq:ch10-elyz-heat}
+\end{equation}
+$V<E_H$ 时净吸热，低温下难以自维持；$V>E_H$ 时净放热，多数电解槽设计在 $V\ge E_H$。燃料电池可逆效率随温度升高而下降，电解模式随温度升高而上升，高温电解可借助工业余热降低电耗。
+
+热力学效率 $\varepsilon=\Delta G/\Delta H$ 在特定燃料上可大于 1：反应放热（$\Delta H<0$）且熵增（$\Delta S>0$）时，$|\Delta G|>|\Delta H|$，等温放电可从环境吸收 $T\Delta S$ 一并转化为电功（如伴随气体摩尔数增加的直接碳氧化）。氢氧反应 $\Delta S<0$，其 $\Delta G/\Delta H$ 恒小于 1；电解模式大于 100\% 同样来自环境吸热。计入环境热量后，实际装置不能创造能量。
+
+\begin{cautionbox}\small
+\begin{itemize}
+  \item 区分 HHV 与 LHV：液态水计理想效率 83\%，气态水计 98.1\%，同一题基准统一；$\Delta G$ 与反应量成正比，$E$ 与反应量无关。
+  \item 温度系数为负只说明 $\Delta S<0$ 的反应升温时热力学电压下降，实际性能可能因动力学改善而上升。
+  \item 能斯特方程只给出平衡（$i=0$）可逆电压；催化剂只降低活化能，不改变 $\Delta G$、$E^\ominus$ 与平衡常数。
+  \item 标准压力为 $10^5\ \mathrm{Pa}=1\ \mathrm{bar}$；$T\neq298.15\ \mathrm{K}$ 时先用 $E_T$ 再处理分压，勿与压力系数重复；产热公式中 $\lambda$ 为供给化学计量因子。
+\end{itemize}
+\end{cautionbox}
+
+\begin{qbankbox}\scriptsize
+\begin{itemize}
+  \item T06 与 T12（标准态氢氧燃料电池 $E=1.228$ V、$\Delta_{\mathrm f}H_{\mathrm m}^\ominus=-285.83$ kJ\,mol$^{-1}$）：用 $\Delta G=-nFE$ 与 $(\partial E/\partial T)_p=\Delta s/(nF)$，对照例 10.3；T07 极化组成见第 11 章；T08 效率、大于 100\% 的可能性与实际效率对照式~\eqref{eq:ch10-eff}、\eqref{eq:ch10-ereal} 与电解模式；T22--T23、T25--T26、T13 与 T32 分别用 $\Delta G=\Delta H-T\Delta S$、能斯特方程、法拉第定律与 $i=nF\dot n$ 作答。
+\end{itemize}
+\end{qbankbox}
+
+
+
+
+
+
+

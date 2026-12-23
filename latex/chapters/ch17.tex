@@ -1,0 +1,167 @@
+\colorlet{MainColor}{Back}
+\chapter{题库2026逐题详解：热力学、动力学与计算}
+\label{ch:qbank-calc}
+
+本编接第16章，处理原卷中热力学自发性、温度与浓度效应、效率定义、电极电势移动、Tafel 关系及动力学计算题。所有计算给出公式、代入与单位；涉及理想气体或常物性近似的题目在解答中写明假设。
+
+\section*{一、热力学概念与判断（T22--T27）}
+
+\subsection*{T22\quad 恒温气体反应体积减小与熵变符号（原题 2.1）}
+\textbf{题目：}恒温下，一个含有气体的化学反应反应后体积减小很多，这个反应的熵变是正的还是负的？为什么？\par
+\textbf{解答：}熵变通常为负。对理想气体，恒温下体积变化引起的熵变为
+\begin{equation*}
+\Delta S=nR\ln\frac{V_2}{V_1}.
+\end{equation*}
+反应后体积减小，$V_2<V_1$，$\ln(V_2/V_1)<0$，故 $\Delta S<0$。微观上，气体体积减小对应可占据的空间减小、平动熵降低；若反应还消耗了气体分子（气体摩尔数减少）或生成凝聚相，分子数减少与排列有序度提高也会使熵进一步降低。若体积减小来自恒温压缩外界做功，同样得到 $\Delta S<0$。判断时要把“体系的熵变”与“体系加环境的总熵变”区分开，后者仍满足 $\Delta S_{\mathrm{univ}}\ge0$。
+
+\subsection*{T23\quad 由 \ensuremath{\Delta H}、\ensuremath{\Delta S} 的符号判断自发性（原题 2.2）}
+\textbf{题目：}判断下列四种情况下反应的自发性：(a) $\Delta H<0$、$\Delta S>0$；(b) $\Delta H<0$、$\Delta S<0$；(c) $\Delta H>0$、$\Delta S<0$；(d) $\Delta H>0$、$\Delta S>0$。\par
+\textbf{解答：}恒温恒压下用 $\Delta G=\Delta H-T\Delta S$ 判断，$\Delta G<0$ 自发，$\Delta G=0$ 平衡，$\Delta G>0$ 非自发。结果如下表。
+
+\begin{table}[H]
+\centering
+\caption{$\Delta H$ 与 $\Delta S$ 符号对自发性及转变温度的影响}
+\small
+\begin{tabularx}{\textwidth}{@{}C{18mm}C{18mm}L{30mm}L{34mm}Y@{}}
+\toprule
+\textbf{情形} & \textbf{符号} & \textbf{$\Delta G$ 随温度} & \textbf{自发性} & \textbf{主导因素} \\
+\midrule
+(a) & $\Delta H<0,\ \Delta S>0$ & 恒负且随 $T$ 更负 & 任意温度均自发 & 焓与熵均有利 \\
+(b) & $\Delta H<0,\ \Delta S<0$ & 低温负、高温正 & 低温自发；$T<|\Delta H|/|\Delta S|$ & 焓驱动 \\
+(c) & $\Delta H>0,\ \Delta S<0$ & 恒正且随 $T$ 更正 & 任意温度均非自发（逆反应自发） & 焓与熵均不利 \\
+(d) & $\Delta H>0,\ \Delta S>0$ & 低温正、高温负 & 高温自发；$T>\Delta H/\Delta S$ & 熵驱动 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+以上判据假设 $\Delta H$、$\Delta S$ 在讨论温区内近似不随温度变化；若存在相变或热容效应显著，应使用对应温度下的 $\Delta H(T)$、$\Delta S(T)$ 重新计算。
+
+\subsection*{T24\quad \ensuremath{\Delta G} 大小与反应速率的关系（补充辨析）}
+\textbf{题目：}反应 A 的 $\Delta G_{\mathrm{rxn}}=-100\ \mathrm{kJ\,mol^{-1}}$，反应 B 的 $\Delta G_{\mathrm{rxn}}=-200\ \mathrm{kJ\,mol^{-1}}$。能否由此判断两个反应的相对速度？\par
+\textbf{解答：}不能。$\Delta G$ 是热力学量，只表示反应在给定条件下的方向与最大非体积功能力，不包含反应路径信息。反应速率属于动力学范畴，取决于活化能、温度、催化剂、反应物浓度与界面面积等。$\Delta G$ 更负只说明平衡更偏向产物，不能说明到达平衡的速度更快。例如常温下 \ce{H2} 与 \ce{O2} 生成水的 $\Delta G$ 很负，但无催化剂时反应速率极慢；加入 Pt 催化剂后 $\Delta G$ 不变而速率大幅提高。比较速率应比较电流密度、速率常数或表观活化能，不能比较 $\Delta G$ 的绝对值。
+
+\subsection*{T25\quad \ensuremath{\Delta G} 的广度性与 \ensuremath{E} 的强度性（原题 2.4）}
+\textbf{题目：}为什么 $\Delta G$ 与反应量成正比，而电池电动势 $E$ 不随反应量改变？\par
+\textbf{解答：}$\Delta G$ 是广度性质，表示一定量反应体系所能做的最大非体积功，物质的量加倍时 $\Delta G$ 加倍。$E$ 是强度性质，表示单位电荷通过电池时所做的电功，取决于反应物、产物的种类、活度与温度，不取决于体系大小。关系式 $\Delta G=-nFE$ 中，反应量加倍时 $\Delta G$ 与 $n$ 同时加倍，比值 $E=-\Delta G/(nF)$ 保持不变。例如燃烧 1 mol \ce{H2} 生成液态水，$\Delta G^\ominus\approx-237\ \mathrm{kJ}$，$n=2$，$E^\ominus\approx1.23\ \mathrm V$；燃烧 2 mol \ce{H2} 时 $\Delta G^\ominus\approx-474\ \mathrm{kJ}$，$n=4$，$E^\ominus$ 仍为 1.23 V。工程上提高电压靠串联电池，提高总能量靠增加燃料量。
+
+\subsection*{T26\quad 反应物浓度对可逆电压的影响（原题 2.5）}
+\textbf{题目：}增加反应物浓度（活度）会增加还是减小电化学系统的可逆电压？\par
+\textbf{解答：}增加反应物活度会使可逆电压升高。由 Nernst 方程
+\begin{equation*}
+E=E^\ominus-\frac{RT}{nF}\ln Q,\qquad
+Q=\frac{\prod a_{\mathrm{products}}^{\nu_i}}{\prod a_{\mathrm{reactants}}^{\nu_i}} .
+\end{equation*}
+反应物活度增大时分母增大、$Q$ 减小，$\ln Q$ 变得更负，减去一个更负的数使 $E$ 增大；产物活度增大则 $Q$ 增大，$E$ 减小。物理上，提高反应物活度增强正向反应趋势，使正极还原电势升高或负极氧化电势降低，从而增大电池电动势。对气体反应，提高分压与提高浓度效果一致；但若反应物或产物不参与电极反应（惰性组分、稀释气），其活度变化不直接进入 $Q$。温度改变时还应同时考虑 $E^\ominus(T)$ 的变化。
+
+\subsection*{T27\quad 热力学效率能否大于 1（补充辨析）}
+\textbf{题目：}燃料电池的热力学效率定义为 $\varepsilon=\Delta g/\Delta h$，能否大于 1？请解释。\par
+\textbf{解答：}按该定义可以大于 1。由 $\Delta g=\Delta h-T\Delta s$，
+\begin{equation*}
+\varepsilon=\frac{\Delta g}{\Delta h}=1-\frac{T\Delta s}{\Delta h}.
+\end{equation*}
+当反应放热（$\Delta h<0$）且熵增（$\Delta s>0$）时，$T\Delta s>0$，分母为负，因此 $T\Delta s/\Delta h<0$，$\varepsilon=1-(\text{负值})>1$。此时 $|\Delta g|>|\Delta h|$，表示在恒温可逆放电时，电池除把反应的焓变转化为电功外，还从环境吸收 $T\Delta s$ 的热量并一同转化为电功。这满足热力学第一、第二定律，因为把环境热量计入能量来源。直接碳燃料电池 \ce{C + O2 -> CO2} 是常被举的例子：298 K 下 $\Delta H^\ominus\approx-393.5\ \mathrm{kJ\,mol^{-1}}$、$\Delta G^\ominus\approx-394.4\ \mathrm{kJ\,mol^{-1}}$、$\Delta S^\ominus\approx+2.9\ \mathrm{J\,mol^{-1}\,K^{-1}}$，$\varepsilon\approx1.002$。氢氧电池生成液态水时 $\Delta h<0$、$\Delta s<0$，$\varepsilon=\Delta g/\Delta h\approx0.83<1$。实际装置还有电压损失与燃料损失，电效率低于该热力学比值。
+
+\section*{二、电势、动力学与 Tafel 关系（T28--T30）}
+
+\subsection*{T28\quad 电势移动对半反应方向与电池电压的影响（原题 3.1）}
+\textbf{题目：}(a) 半反应 \ce{1/2 O2 + 2H+ + 2e- <=> H2O} 的标准电极电势为 $+1.23\ \mathrm V$。标准态下把电极电势降到 $1.00\ \mathrm V$，反应偏向正向还是逆向？(b) 半反应 \ce{H2 <=> 2H+ + 2e-} 的标准电极电势为 $0.00\ \mathrm V$。把电极电势升到 $+0.10\ \mathrm V$，反应偏向正向还是逆向？(c) 在氢氧燃料电池中，若想提高总反应速率，输出电压会发生什么变化？\par
+\textbf{解答：}(a) 该半反应按还原方向书写。电极电势低于平衡电势时，电极电子能量升高，有利于 \ce{O2} 得电子，反应向正向（还原）移动。(b) 该半反应按氧化方向书写。电极电势高于平衡电势时，电极从 \ce{H2} 拉走电子的能力增强，反应向正向（氧化）移动。(c) 要提高总反应速率即增大输出电流，需要让阴极电势低于其平衡值（提供阴极活化过电位，促进氧还原）并让阳极电势高于其平衡值（提供阳极活化过电位，促进氢氧化）。于是阴极与阳极的电势差
+\begin{equation*}
+V=E_{\mathrm{cathode}}-E_{\mathrm{anode}}
+=(E_{\mathrm{cathode}}^{\mathrm{eq}}-\eta_c)-(E_{\mathrm{anode}}^{\mathrm{eq}}+\eta_a)
+=E_{\mathrm{rev}}-\eta_a-\eta_c
+\end{equation*}
+减小。再加上欧姆与浓差损失，实际输出电压随电流增大而下降；可逆电动势 $E_{\mathrm{rev}}$ 本身在给定温度与活度下不变。
+
+\subsection*{T29\quad Tafel 公式中 \ensuremath{a} 与 \ensuremath{b} 的关系（原题 3.2）}
+\textbf{题目：}Tafel 公式中，塔菲尔斜率 $b$ 与截距 $a$ 的关系怎样？\par
+\textbf{解答：}高过电位下 Butler--Volmer 方程的正向（阳极）分支近似为
+\begin{equation*}
+j=j_0\exp\left(\frac{\alpha nF\eta}{RT}\right).
+\end{equation*}
+取常用对数并解出过电位，得
+\begin{equation*}
+\eta=a+b\log_{10}j,\qquad
+b=\frac{2.303RT}{\alpha nF},\qquad
+a=-b\log_{10}j_0 .
+\end{equation*}
+因此 $a/b=-\log_{10}j_0$，即 $j_0=10^{-a/b}$。斜率 $b$ 由传递系数 $\alpha$、转移电子数 $n$ 和温度决定；截距 $a$ 还包含交换电流密度 $j_0$。$j_0$ 增大时直线平行下移（相同电流所需过电位减小），$b$ 基本不变。若采用阴极分支或电流密度用不同单位（A\,cm$^{-2}$ 与 mA\,cm$^{-2}$），斜率符号与截距数值会变化，但 $j_0$ 与 $\alpha$ 的提取关系不变；作 Tafel 拟合时至少应跨越一个数量级以上的电流。
+
+\subsection*{T30\quad SOFC 中以 CO 为燃料的阳极反应（原题 3.3）}
+\textbf{题目：}对于以 \ce{O^{2-}} 为电荷载体的固体氧化物燃料电池，CO 可作为燃料。写出 CO 在阳极被利用的半反应。\par
+\textbf{解答：}阳极反应为
+\begin{equation*}
+\ce{CO + O^{2-} -> CO2 + 2e-}.
+\end{equation*}
+阴极反应为 \ce{1/2 O2 + 2e- -> O^{2-}}，总反应为 \ce{CO + 1/2 O2 -> CO2}。在高温 SOFC 中，CO 还可通过水煤气变换 \ce{CO + H2O -> CO2 + H2} 生成 \ce{H2} 后按 \ce{H2 + O^{2-} -> H2O + 2e-} 氧化；因此含碳燃料进入 SOFC 时往往同时存在直接 CO 电氧化与变换后氢氧化两条路径。
+
+\section*{三、动力学与系统计算（T31--T32）}
+
+\subsection*{T31\quad 由电流与转移电子数比较净反应速率（原题 3.4）}
+\textbf{题目：}反应 A：每摩尔反应物转移 2 mol 电子，在 $2\ \mathrm{cm^2}$ 电极上产生 $5\ \mathrm A$ 电流。反应 B：每摩尔反应物转移 3 mol 电子，在 $5\ \mathrm{cm^2}$ 电极上产生 $15\ \mathrm A$ 电流。分别求以 $\mathrm{mol\,cm^{-2}\,s^{-1}}$ 表示的净反应速率，并指出哪个更大。\par
+\textbf{解答：}电流密度 $j=I/A$，反应速率与电流密度的关系为
+\begin{equation*}
+r=\frac{j}{nF}=\frac{I}{A\,nF}.
+\end{equation*}
+反应 A：
+\begin{equation*}
+j_A=\frac{5}{2}=2.5\ \mathrm{A\,cm^{-2}},\qquad
+r_A=\frac{2.5}{2\times96485}
+=1.30\times10^{-5}\ \mathrm{mol\,cm^{-2}\,s^{-1}} .
+\end{equation*}
+反应 B：
+\begin{equation*}
+j_B=\frac{15}{5}=3.0\ \mathrm{A\,cm^{-2}},\qquad
+r_B=\frac{3.0}{3\times96485}
+=1.04\times10^{-5}\ \mathrm{mol\,cm^{-2}\,s^{-1}} .
+\end{equation*}
+两式显示反应 A 的电流密度虽较小，但每摩尔反应只需 2 mol 电子，归一化后 $r_A>r_B$，约为 $1.25$ 倍。比较不同反应的速率时，必须按转移电子数归一化，不能只比较总电流；总电流还受电极面积影响。
+
+\subsection*{T32\quad 功率、串联电池数、耗氢量与储氢体积（原题 3.5）}
+\textbf{题目：}某便携式设备在 $2.5\ \mathrm V$ 下需要 $1\ \mathrm A$ 电流。设计一个在 $0.5\ \mathrm V$ 下输出 $1\ \mathrm A$ 的燃料电池供电。(a) 设备功率需求；(b) 所需串联电池数；(c) 设备工作 100 h、燃料利用率 100\% 时的最少 \ce{H2} 质量；(d) 该 \ce{H2} 在 $500\ \mathrm{atm}$、室温下以理想气体储存的体积，以及以质量分数 5\% 的金属氢化物（密度 $10\ \mathrm{g\,cm^{-3}}$）储存的总体积。\par
+
+\textbf{解答：}(a) 设备功率
+\begin{equation*}
+P=UI=2.5\times1=2.5\ \mathrm W .
+\end{equation*}
+(b) 单电池电压 $0.5\ \mathrm V$，串联后电压相加、电流不变。所需电池数为
+\begin{equation*}
+N=\frac{2.5}{0.5}=5 .
+\end{equation*}
+5 块串联可输出 $2.5\ \mathrm V$、$1\ \mathrm A$，每块承担 $0.5\ \mathrm V$ 与 $1\ \mathrm A$。
+(c) 100 h 内通过的电量
+\begin{equation*}
+Q=It=1\times100=100\ \mathrm{A\,h}=3.6\times10^5\ \mathrm C .
+\end{equation*}
+阳极反应 \ce{H2 -> 2H+ + 2e-}，每消耗 1 mol \ce{H2} 转移 2 mol 电子：
+\begin{equation*}
+n(\ce{H2})=\frac{Q}{2F}
+=\frac{3.6\times10^5}{2\times96485}=1.866\ \mathrm{mol},
+\end{equation*}
+\begin{equation*}
+m(\ce{H2})=1.866\times2.016=3.76\ \mathrm g .
+\end{equation*}
+(d) 取室温 $T=298.15\ \mathrm K$，理想气体状态方程 $pV=nRT$，
+\begin{equation*}
+V_{\mathrm{gas}}=\frac{nRT}{p}
+=\frac{1.866\times0.08206\times298.15}{500}
+=9.12\times10^{-2}\ \mathrm L=91.2\ \mathrm{mL}.
+\end{equation*}
+金属氢化物以 5\% 质量分数储氢，所需储氢材料总质量为
+\begin{equation*}
+m_{\mathrm{MH}}=\frac{m(\ce{H2})}{0.05}=\frac{3.76}{0.05}=75.2\ \mathrm g,
+\end{equation*}
+\begin{equation*}
+V_{\mathrm{MH}}=\frac{m_{\mathrm{MH}}}{\rho}
+=\frac{75.2}{10}=7.52\ \mathrm{cm^3}\approx7.5\ \mathrm{mL}.
+\end{equation*}
+在题设理想化条件下，金属氢化物所占体积仅约为 500 atm 压缩气的 $8\%$。实际压缩气在高压下偏离理想气体，体积会更大；金属氢化物还需计入容器、换热结构与合金密度差异，不能把 $7.5\ \mathrm{mL}$ 当作完整储氢装置体积。
+
+\begin{formulabox}[本编计算模板]
+\begin{enumerate}
+  \item 热力学：$\Delta G=-nFE$，$\Delta G=\Delta H-T\Delta S$，$(\partial E/\partial T)_p=\Delta S/(nF)$；Nernst 方程用于非标准活度。
+  \item 法拉第定律：$Q=It=n(e^-)F$，$n(e^-)=n(\text{反应物})\times$ 每摩尔电子数；质量与体积按化学计量比换算。
+  \item 动力学：$j=I/A$，$r=j/(nF)$，$\eta=a+b\log j$，$b=2.303RT/(\alpha nF)$，$a=-b\log j_0$。
+  \item 功率与能量：$P=UI$，$E=Pt=QU$；容量单位 $\mathrm{A\,h}$ 与 $\mathrm C$ 的换算为 $1\ \mathrm{A\,h}=3600\ \mathrm C$。
+\end{enumerate}
+\end{formulabox}

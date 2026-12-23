@@ -1,0 +1,315 @@
+\colorlet{MainColor}{Part2}
+\chapter{锂离子电池原理与材料}\label{ch:07}
+
+锂离子电池以可逆嵌入与脱出锂离子的正负极材料为核心，电解液只承担锂离子传导功能，充放电过程中锂元素在正负极之间往返迁移，因而被称为“摇椅式”电池。正极材料的晶体结构决定容量与电压，负极材料的电位与体积变化决定全电池能量与安全边界，电解液、隔膜和集流体共同约束工作窗口。
+
+\begin{keybox}
+\begin{itemize}
+  \item 充电时 \ce{Li+} 从正极脱出、经电解液嵌入负极，电子经外电路由正极流向负极；放电过程相反。
+  \item 首次充电时电解液在石墨负极表面还原分解，形成导离子、阻电子的固体电解质界面膜（solid electrolyte interphase，SEI），造成不可逆容量损失。
+  \item 正极材料中，钴酸锂（LCO）能量密度高但含钴且热稳定性较弱；三元材料（NMC）与镍钴铝酸锂（NCA）通过镍含量提高容量；磷酸铁锂（LFP）电压平台平坦、热稳定性与循环寿命突出；锰酸锂（LMO）成本低但锰溶出与高温性能受限。
+  \item 负极材料中，石墨接近金属锂电位且循环稳定；钛酸锂（LTO）工作电位高、循环寿命长但全电池电压低；硅碳复合材料（Si/C）容量高但体积膨胀大；金属锂容量最高但存在枝晶与安全问题。
+  \item 电解液的电化学窗口、锂盐稳定性、隔膜热收缩和集流体腐蚀共同限制高电压与快充能力。
+\end{itemize}
+\end{keybox}
+
+\section{摇椅式工作原理与首次充放电}
+
+充电时，正极发生氧化反应，锂离子从层状氧化物或聚阴离子骨架中脱出；负极发生还原反应，锂离子嵌入石墨层间或合金基体，电子经外电路由正极流入负极。放电时电极反应与离子迁移方向反转。以钴酸锂—石墨电池为例，充电反应可写为
+\begin{formulabox}[锂离子电池充放电反应（充电方向）]
+\begin{align*}
+\text{正极：}\quad & \ce{LiCoO2 -> Li_{1-x}CoO2 + xLi+ + xe-}\\
+\text{负极：}\quad & \ce{6C + xLi+ + xe- -> Li_xC6}\\
+\text{总反应：}\quad & \ce{LiCoO2 + 6C -> Li_{1-x}CoO2 + Li_xC6}
+\end{align*}
+\end{formulabox}
+放电时上述反应逆向进行。$x$ 的取值受正极结构稳定性、电解液氧化边界和负极嵌锂容量共同限制，不能把正极中全部锂都视为可逆脱出。实际电芯的充放电曲线存在电压滞后，平均工作电压随正极体系、负极电位、倍率和温度变化。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96,transform shape,font=\sffamily\small,>=Stealth,
+  wire/.style={draw=Ink!75,line width=0.9pt}]
+  \fill[MainColor!5,rounded corners=1.6mm] (-5.8,-1.85) rectangle (5.8,1.55);
+  \draw[Ink!55,line width=0.8pt,rounded corners=1.6mm] (-5.8,-1.85) rectangle (5.8,1.55);
+  \foreach \y in {-1.15,-0.72,-0.29,0.14,0.57} {
+    \fill[Ink!58,rounded corners=0.4mm] (-5.15,\y) rectangle (-3.35,\y+0.24);
+    \fill[MainColor!68,rounded corners=0.4mm] (3.35,\y) rectangle (5.15,\y+0.24);
+  }
+  \node[anchor=north,text=Ink!80,font=\sffamily\scriptsize,align=center] at (-4.25,-1.35) {石墨负极\\层间嵌入 \ce{Li+}};
+  \node[anchor=north,text=Ink!80,font=\sffamily\scriptsize,align=center] at (4.25,-1.35) {层状氧化物正极\\LCO/NMC/NCA};
+  \draw[Ink!45,dashed,line width=0.8pt] (0,-1.25) -- (0,1.25);
+  \node[text=Ink!65,font=\sffamily\tiny,rotate=90] at (0,-0.15) {隔膜与电解液};
+  \draw[-{Stealth[length=3mm]},MainColor!90,line width=1.4pt] (2.9,1.15) -- (-2.9,1.15);
+  \node[text=MainColor!90!black,font=\sffamily\scriptsize,anchor=south] at (0,1.23) {充电：\ce{Li+} 由正极脱出并向负极迁移};
+  \draw[wire] (-4.25,0.81) -- (-4.25,2.75) -- (-1.45,2.75);
+  \draw[wire] (4.25,0.81) -- (4.25,2.75) -- (1.45,2.75);
+  \draw[fill=white,draw=Ink!75,line width=0.8pt,rounded corners=0.8mm] (-1.45,2.48) rectangle (1.45,3.02);
+  \node[font=\sffamily\scriptsize,text=Ink!80] at (0,2.75) {充电电源 / 负载};
+  \draw[-{Stealth[length=2.5mm]},Ink!75,line width=0.8pt] (2.1,2.75) -- (1.58,2.75);
+  \node[font=\sffamily\scriptsize,text=Ink!75] at (2.55,3.02) {$\mathrm{e^-}$};
+\end{tikzpicture}
+\caption{锂离子电池摇椅式充放电原理示意（以充电方向标注）。充电时 \ce{Li+} 从正极脱出、穿过隔膜与电解液嵌入负极，电子由外电源驱动经外电路流向负极；放电时离子与电子迁移方向反转。}
+\label{fig:li-ion-principle}
+\end{figure}
+
+\begin{readingbox}
+锂离子电池的正负极均为 \ce{Li+} 宿主，电解液不储存锂，只提供离子传输通道。充电时正极脱锂、负极嵌锂，放电时负极脱锂、正极嵌锂；外电路电子方向与电解液内 \ce{Li+} 迁移方向共同维持电中性。隔膜阻止正负极接触，电解液浸润电极孔隙；电极厚度、孔隙率与颗粒粒径决定离子传输路径和倍率能力。
+\end{readingbox}
+
+首次充电时，电解液在石墨负极表面发生还原分解，溶剂与锂盐阴离子参与反应，生成以 \ce{Li2CO3}、\ce{LiF}、\ce{ROCO2Li}、\ce{Li2O} 等为代表的固体电解质界面膜（solid electrolyte interphase，SEI）。SEI 通常具有无机内层与有机外层的复合结构，厚度在数纳米至数十纳米量级（随电解液与形成条件变化）；它允许 \ce{Li+} 通过并阻断电子，从而抑制电解液持续还原，但形成过程消耗活性锂与电解液，产生首次不可逆容量损失。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=5.4cm,
+  xmin=0,xmax=230,ymin=2.75,ymax=4.4,
+  xlabel={比容量 $q$ / ($\mathrm{mAh\,g^{-1}}$)},ylabel={电压 $V$ / V},
+  label style={font=\sffamily\scriptsize},tick label style={font=\sffamily\scriptsize},
+  title={首次充放电曲线（示意）},title style={font=\sffamily\small,yshift=-1.5mm},
+  legend style={font=\sffamily\scriptsize,draw=none,fill=none,at={(0.03,0.97)},anchor=north west}]
+\addplot[MainColor,very thick,domain=0:210,samples=120] {3.10+1.12*(x/210)^0.38+0.04*(x/210)^8};
+\addlegendentry{首次充电}
+\addplot[Ink!65,very thick,domain=0:190,samples=120] {4.16-0.95*(x/190)^0.42-0.20*(x/190)^12};
+\addlegendentry{首次放电}
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},Ink!65] (axis cs:190,2.93) -- node[below,font=\sffamily\tiny,text=Ink!65]{$\Delta Q$} (axis cs:210,2.93);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.2,transform shape,font=\sffamily\scriptsize,>=Stealth]
+  \fill[Ink!62,rounded corners=0.5mm] (-2.3,-1.45) rectangle (-0.95,1.45);
+  \fill[MainColor!38] (-0.95,-1.45) rectangle (-0.48,1.45);
+  \draw[Ink!45,line width=0.5pt] (-0.95,-1.45) rectangle (-0.48,1.45);
+  \draw[Ink!45,line width=0.5pt] (-2.3,-1.6) rectangle (1.95,1.6);
+  \fill[white] (-0.48,-1.45) rectangle (1.95,1.45);
+  \node[text=white,font=\sffamily\small] at (-1.62,0) {石墨};
+  \node[anchor=north,text=Ink!80,font=\sffamily\scriptsize] at (-0.715,-1.68) {SEI 膜};
+  \node[text=Ink!65,font=\sffamily\scriptsize] at (0.95,-1.10) {电解液};
+  \draw[-{Stealth[length=2.2mm]},MainColor!90,line width=1.0pt] (1.35,0.55) -- node[above,font=\sffamily\scriptsize,text=MainColor!90!black]{\ce{Li+} 可穿过} (-1.75,0.55);
+  \draw[Ink!70,line width=0.9pt] (-1.55,-0.75) -- (-0.9,-0.75);
+  \draw[Ink!70,line width=0.9pt] (-0.9,-0.95) -- (-0.9,-0.55);
+  \node[anchor=west,text=Ink!70,font=\sffamily\scriptsize] at (-0.82,-0.75) {$\mathrm{e^-}$ 被阻断};
+  \draw[Ink!45,-{Stealth[length=1.8mm]}] (1.15,1.15) -- (-0.35,1.15);
+  \node[above,font=\sffamily\scriptsize,text=Ink!65] at (0.4,1.2) {电解液还原分解};
+\end{tikzpicture}
+\end{minipage}
+\caption{首次充放电与 SEI 形成示意。左图首次放电容量低于首次充电容量，差值 $\Delta Q$ 对应不可逆容量损失；右图石墨表面形成的 SEI 允许 \ce{Li+} 通过并阻断电子，从而抑制电解液持续还原。曲线为教学示意，具体首圈效率随材料、电解液与化成制度变化。}
+\label{fig:first-cycle-sei}
+\end{figure}
+
+\begin{readingbox}
+首次库仑效率（initial Coulombic efficiency，ICE）定义为 $\mathrm{ICE}=Q_{\mathrm{dis},1}/Q_{\mathrm{chg},1}\times100\%$。首圈不可逆容量主要来自 SEI 形成、电解液分解、活性锂被捕获以及部分材料不可逆相变；后续循环的库仑效率通常明显高于首圈。SEI 过厚会增大界面电阻并消耗活性锂，SEI 不稳定则会在循环中反复破裂与再生，成为容量衰减与产气的重要来源。
+\end{readingbox}
+
+商业化石墨/高镍三元锂离子电芯的典型比能量约 $200\text{--}280\ \mathrm{Wh\,kg^{-1}}$，磷酸铁锂/石墨电芯约 $120\text{--}180\ \mathrm{Wh\,kg^{-1}}$（典型范围，随电芯尺寸、配方、封装与测试条件变化）。这些电芯级数值远低于仅按正负极活性物质计算的理论值，原因包括电解液、隔膜、集流体、封装、极耳与安全余量的质量分摊，以及材料利用率不足。
+
+\section{正极材料}
+
+正极材料决定锂离子电池的电压上限、容量上限与成本结构。层状氧化物 \ce{LiCoO2}、三元材料 NMC 与镍钴铝酸锂 NCA 具有较高的锂离子脱嵌容量和约 $3.6\text{--}4.2\ \mathrm{V}$ 的工作电位；橄榄石 \ce{LiFePO4} 与尖晶石 \ce{LiMn2O4} 通过聚阴离子或三维通道提供结构稳定性与功率能力，但电压或容量各有取舍。
+
+钴酸锂（lithium cobalt oxide，LCO）为 $\alpha$-\ce{NaFeO2} 型层状结构（空间群 $R\bar{3}m$），锂层与钴氧层交替排列，锂离子在二维层间脱嵌。其理论容量约 $274\ \mathrm{mAh\,g^{-1}}$（按每化学式转移 $1$ 个电子计），实际在 $4.2\text{--}4.45\ \mathrm{V}$ 截止电压下典型约 $140\text{--}165\ \mathrm{mAh\,g^{-1}}$，平均电压约 $3.9\ \mathrm{V}$。LCO 体积能量密度高、工艺成熟，长期用于消费电子；钴资源价格高、毒性需管理，高电压下结构退化与热稳定性下降，高荷电状态下的热失控风险高于 LFP。
+
+三元材料（lithium nickel manganese cobalt oxide，NMC）通式为 \ce{LiNi_xMn_yCo_zO2}，$x+y+z=1$。镍提高容量，锰稳定层状结构，钴抑制锂镍混排并改善电子电导与倍率性能。随着镍含量从 NMC111 提高到 NMC811，实际比容量由约 $150\text{--}170\ \mathrm{mAh\,g^{-1}}$ 提高到约 $190\text{--}220\ \mathrm{mAh\,g^{-1}}$（典型范围，随截止电压与材料改性变化），平均电压约 $3.6\text{--}3.8\ \mathrm{V}$。高镍化降低钴用量，却使材料表面残碱、空气敏感性和高温热稳定性变差，需要包覆、掺杂与电解液添加剂协同。
+
+镍钴铝酸锂（lithium nickel cobalt aluminum oxide，NCA）以铝替代部分钴并稳定结构，典型组成 \ce{LiNi_{0.8}Co_{0.15}Al_{0.05}O2}，实际比容量约 $180\text{--}200\ \mathrm{mAh\,g^{-1}}$，平均电压约 $3.6\text{--}3.7\ \mathrm{V}$。NCA 能量密度高，已用于电动汽车与部分消费电子；铝稳定层状骨架的同时，材料对水分敏感、制备环境要求高，热稳定性与高电压循环仍是设计重点。
+
+磷酸铁锂（lithium iron phosphate，LFP）具有橄榄石结构（空间群 $Pnma$），\ce{FeO6} 八面体与 \ce{PO4} 四面体通过共边/共顶连接，锂离子沿一维通道迁移。理论容量约 $170\ \mathrm{mAh\,g^{-1}}$，实际约 $140\text{--}160\ \mathrm{mAh\,g^{-1}}$，放电平台约 $3.4\ \mathrm{V}$。强共价 P--O 键使晶格稳定，热失控起始温度高，循环寿命常达数千次；电子电导低与低温性能不足通过碳包覆、纳米化和颗粒设计改善。LFP 不含钴镍，原料成本低，广泛用于储能、商用车与部分乘用车。
+
+锰酸锂（lithium manganese oxide，LMO）为尖晶石结构（空间群 $Fd\bar{3}m$），具有三维锂离子通道，理论容量约 $148\ \mathrm{mAh\,g^{-1}}$，实际约 $100\text{--}130\ \mathrm{mAh\,g^{-1}}$，在约 $4.0\ \mathrm{V}$ 与 $3.0\ \mathrm{V}$ 附近出现电压平台。LMO 成本低、倍率性能好、低温性能优于 LFP，但锰在高温下易溶出，姜-泰勒畸变与结构退化限制循环寿命，常与 NMC 或 LCO 混用以平衡成本、功率与能量。
+
+\begin{table}[H]
+\centering
+\caption{常见锂离子电池正极材料对比（典型范围，随组成、改性、截止电压与测试条件变化）}
+\label{tab:cathodes}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{23mm}L{19mm}L{22mm}L{37mm}Y@{}}
+\toprule
+\textbf{材料与结构} & \textbf{典型比容量 / ($\mathrm{mAh\,g^{-1}}$)} & \textbf{电压特征 / V vs \ce{Li/Li+}} & \textbf{热稳定性与成本} & \textbf{应用与主要局限} \\
+\midrule
+\rowcolor{MainColor!7} LCO，层状 $R\bar{3}m$ & $140\text{--}165$（理论约 $274$） & 约 $3.9$ 平均；$4.2\text{--}4.45$ 截止 & 热稳定性较低；钴资源贵、成本高 & 消费电子；高电压结构退化、热失控风险 \\
+NMC，层状 $R\bar{3}m$ & $150\text{--}220$（高镍取上限） & 约 $3.6\text{--}3.8$ 平均；斜坡 & 随镍含量升高而下降；成本中高，低钴化可降本 & 电动汽车与储能主流；高镍需包覆、干燥环境与热管理 \\
+\rowcolor{MainColor!7} NCA，层状 $R\bar{3}m$ & $180\text{--}200$（理论约 $279$） & 约 $3.6\text{--}3.7$ 平均 & 热稳定性较低；含钴，成本中高 & 电动汽车与消费电子；对水分敏感、工艺要求高 \\
+LFP，橄榄石 $Pnma$ & $140\text{--}160$（理论约 $170$） & 约 $3.4$ 平坦平台 & 热稳定性高；不含钴镍，成本低 & 储能、商用车与乘用车；能量密度较低、低温性能较弱 \\
+\rowcolor{MainColor!7} LMO，尖晶石 $Fd\bar{3}m$ & $100\text{--}130$（理论约 $148$） & 约 $4.0$ 与 $3.0$ 平台 & 热稳定性中等；锰资源丰富、成本低 & 混用材料、功率型应用；高温锰溶出、循环衰减 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\textwidth,height=6.0cm,
+  xmode=log,xmin=120,xmax=6000,ymin=0.5,ymax=6.5,
+  y dir=reverse,
+  ytick={1,2,3,4,5,6},
+  yticklabels={石墨,硬碳（钠电）,\ce{Li4Ti5O12},Si/C 复合材料,硅（理论）,金属锂（理论）},
+  xlabel={比容量 / ($\mathrm{mAh\,g^{-1}}$)},
+  label style={font=\sffamily\scriptsize},tick label style={font=\sffamily\tiny},
+  title={(a) 负极材料（对数横轴）},title style={font=\sffamily\small,yshift=-1.5mm},
+  grid=major,grid style={Rule!35}]
+\addplot[MainColor,only marks,mark=*,mark size=1.6pt,
+  error bars/.cd,x dir=both,x explicit,error bar style={line width=0.9pt}]
+  coordinates {(360,1) += (12,0) -= (20,0)
+               (285,2) += (35,0) -= (35,0)
+               (167.5,3) += (7.5,0) -= (7.5,0)
+               (575,4) += (125,0) -= (125,0)};
+\addplot[MainColor,only marks,mark=*,mark size=1.8pt] coordinates {(3579,5) (3861,6)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=6.0cm,
+  xmin=80,xmax=240,ymin=0.5,ymax=5.5,
+  y dir=reverse,
+  ytick={1,2,3,4,5},
+  yticklabels={LCO,NMC,NCA,LFP,LMO},
+  xlabel={比容量 / ($\mathrm{mAh\,g^{-1}}$)},
+  label style={font=\sffamily\scriptsize},tick label style={font=\sffamily\tiny},
+  title={(b) 正极材料（线性横轴）},title style={font=\sffamily\small,yshift=-1.5mm},
+  grid=major,grid style={Rule!35}]
+\addplot[MainColor,only marks,mark=*,mark size=1.6pt,
+  error bars/.cd,x dir=both,x explicit,error bar style={line width=0.9pt}]
+  coordinates {(152.5,1) += (12.5,0) -= (12.5,0)
+               (185,2) += (35,0) -= (35,0)
+               (190,3) += (10,0) -= (10,0)
+               (150,4) += (10,0) -= (10,0)
+               (115,5) += (15,0) -= (15,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{常见锂离子电池活性材料比容量对比（典型范围）。点为范围中值，横线为典型范围；硅与金属锂标出理论值，石墨、硬碳、LTO、Si/C 与正极材料为典型可逆范围。数值随材料组成、改性、截止电压、倍率与测试温度变化。}
+\label{fig:specific-capacity}
+\end{figure}
+
+\begin{readingbox}
+对比比容量时必须区分理论值、材料级可逆值与电极级/全电池级容量。石墨与硅、金属锂属于负极，LCO、NMC、NCA、LFP、LMO 属于正极，不能把同一张容量柱状图中的数值直接相加作为全电池容量。硅的理论容量约为石墨的 $9.6$ 倍，但体积膨胀与首圈效率损失使其在复合材料中的可用容量通常远低于理论值。左图采用对数横轴以同时显示石墨与硅、锂的数量级差异；右图采用线性横轴便于比较正极材料之间的差距。
+\end{readingbox}
+
+\section{负极材料}
+
+石墨是目前应用最广的负极材料，锂离子在石墨层间形成 \ce{LiC6} 等阶化合物，理论容量为 $372\ \mathrm{mAh\,g^{-1}}$，实际可逆容量约 $340\text{--}370\ \mathrm{mAh\,g^{-1}}$（典型范围），工作电位约 $0.05\text{--}0.20\ \mathrm{V}$ vs \ce{Li/Li+}。石墨层间距在嵌锂时略有增大，体积变化约 $10\%$ 量级，循环稳定性好、原料丰富、成本低；其局限是倍率受锂离子在层间扩散与去溶剂化限制，低温或高倍率快充时负极电位易降至 $0\ \mathrm{V}$ 以下而析出金属锂，且石墨表面必须依赖稳定 SEI。
+
+钛酸锂（lithium titanate，LTO）为尖晶石 \ce{Li4Ti5O12}，理论容量约 $175\ \mathrm{mAh\,g^{-1}}$，实际约 $160\text{--}175\ \mathrm{mAh\,g^{-1}}$，工作电位约 $1.55\ \mathrm{V}$ vs \ce{Li/Li+}。LTO 在嵌脱锂过程中晶格体积变化很小，常被称为近零应变材料，具有优异的倍率性能与循环寿命，且较高的工作电位避免负极析锂；代价是全电池输出电压降低、比能量受限，适用于高功率、长寿命与高安全场景。
+
+硅基负极通过硅与锂形成合金储存电荷，硅的理论容量约 $3579\ \mathrm{mAh\,g^{-1}}$（以 \ce{Li15Si4} 计；按更高锂化态可达约 $4200\ \mathrm{mAh\,g^{-1}}$），远高于石墨。硅在嵌锂时体积膨胀可达约 $300\%$，颗粒易粉化、SEI 反复破裂再生，导致首圈效率与循环寿命下降。商业化硅碳（Si/C）复合材料通过纳米硅、碳基体、多孔结构与粘结剂设计缓冲膨胀，典型可逆容量约 $450\text{--}700\ \mathrm{mAh\,g^{-1}}$（典型范围，随硅含量与工艺变化），首圈效率约 $80\%\text{--}90\%$，多用于消费电子与部分动力电池的掺混负极。
+
+金属锂负极具有最低的电极电势（$-3.04\ \mathrm{V}$ vs 标准氢电极，即约 $0\ \mathrm{V}$ vs \ce{Li/Li+}）和最高理论容量 $3861\ \mathrm{mAh\,g^{-1}}$，且不需要宿主骨架。锂金属在反复沉积/剥离过程中易形成枝晶与“死锂”，体积变化无宿主约束，SEI 不稳定，存在内短路与热失控风险；固态电池、修饰电解液与三维集流体是当前主要抑制策略，但金属锂负极尚未在消费类液态锂离子电池中大规模应用。
+
+\begin{table}[H]
+\centering
+\caption{常见锂离子电池负极材料对比（典型范围，随材料改性、电极工艺与测试条件变化）}
+\label{tab:anodes}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{19mm}L{27mm}L{20mm}L{29mm}Y@{}}
+\toprule
+\textbf{材料} & \textbf{理论/典型比容量 / ($\mathrm{mAh\,g^{-1}}$)} & \textbf{电位 vs \ce{Li/Li+} / V} & \textbf{体积变化与首圈效率} & \textbf{特点、局限与应用} \\
+\midrule
+\rowcolor{MainColor!7} 石墨 & 理论 $372$；实际 $340\text{--}370$ & 约 $0.05\text{--}0.20$ & 体积变化约 $10\%$；首圈效率 $90\%\text{--}93\%$ & 成熟、低成本、循环好；快充与低温受析锂限制 \\
+硬碳（钠电） & 典型 $250\text{--}320$ & 约 $0.05\text{--}0.8$（斜坡/平台） & 体积变化较小；首圈效率 $75\%\text{--}90\%$ & 钠离子电池主流负极；储钠机制含层间、缺陷与孔填充 \\
+\rowcolor{MainColor!7} \ce{Li4Ti5O12} & 理论 $175$；实际 $160\text{--}175$ & 约 $1.55$ & 近零应变；首圈效率高 & 长寿命、高功率、安全；全电池电压与比能量低 \\
+Si/C 复合材料 & 硅理论 $3579$；复合典型 $450\text{--}700$ & 约 $0.05\text{--}0.40$ & 硅膨胀约 $300\%$，复合后降低；首圈效率 $80\%\text{--}90\%$ & 高容量添加剂；体积效应、SEI 再生与日历老化需管理 \\
+\rowcolor{MainColor!7} 金属锂 & 理论 $3861$ & 约 $0$（$-3.04$ vs 标准氢电极） & 无宿主，表观体积变化大；首圈效率受 SEI 影响 & 最高容量与最低电位；枝晶、死锂与安全瓶颈，固态电池重点方向 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.94\textwidth,height=7.2cm,
+  xmin=0,xmax=400,ymin=0,ymax=5.25,
+  xlabel={比容量 / ($\mathrm{mAh\,g^{-1}}$)},ylabel={电位 vs \ce{Li/Li+} / V},
+  label style={font=\sffamily\small},tick label style={font=\sffamily\scriptsize},
+  legend columns=4,legend style={at={(0.5,1.03)},anchor=south,draw=none,fill=none,font=\sffamily\scriptsize},
+  grid=major,grid style={Rule!30}]
+\addplot[fill=MainColor!7,draw=none,forget plot] coordinates {(0,1.0)(400,1.0)(400,4.5)(0,4.5)} \closedcycle;
+\node[font=\sffamily\tiny,text=MainColor!85!black] at (axis cs:332,2.65) {电解液稳定窗口};
+\addplot[Ink!70,thick,mark=none] coordinates {(0,3.48)(10,3.45)(155,3.42)(165,3.30)};
+\addlegendentry{LFP}
+\addplot[MainColor!90,thick,mark=none] coordinates {(0,4.25)(15,4.12)(80,3.92)(160,3.72)(200,3.45)(210,3.20)};
+\addlegendentry{NMC}
+\addplot[Back!75,thick,mark=none] coordinates {(0,4.22)(20,4.08)(70,3.95)(120,3.82)(155,3.65)(165,3.45)};
+\addlegendentry{LCO}
+\addplot[Part1!80,thick,mark=none] coordinates {(0,4.12)(50,4.08)(60,4.00)(110,3.96)(118,3.85)};
+\addlegendentry{LMO}
+\addplot[Ink!80,thick,mark=none] coordinates {(0,0.22)(15,0.16)(100,0.12)(250,0.09)(350,0.07)(372,0.06)};
+\addlegendentry{石墨}
+\addplot[Part3!80,thick,mark=none] coordinates {(0,1.57)(20,1.56)(160,1.55)(175,1.50)};
+\addlegendentry{LTO}
+\addplot[Warn!80,thick,mark=none] coordinates {(0,0.38)(20,0.25)(60,0.14)(150,0.09)(300,0.06)(400,0.04)};
+\node[font=\sffamily\tiny,text=Warn!85!black] at (axis cs:295,0.55) {Si（截断）};
+\draw[dashed,Ink!65] (axis cs:0,1.0) -- (axis cs:400,1.0);
+\draw[dashed,Ink!65] (axis cs:0,4.5) -- (axis cs:400,4.5);
+\node[anchor=south west,font=\sffamily\tiny,text=Ink!70] at (axis cs:2,4.52) {典型氧化边界约 $4.5\ \mathrm{V}$};
+\node[anchor=north west,font=\sffamily\tiny,text=Ink!70] at (axis cs:2,0.95) {典型还原边界约 $1.0\ \mathrm{V}$};
+\end{axis}
+\end{tikzpicture}
+\caption{正极与负极材料电位—比容量窗口示意。曲线为典型电压区间与容量范围的简化，非实测数据；阴影带表示常规碳酸酯电解液的典型动力学稳定窗口，实际边界随锂盐、溶剂、添加剂与界面膜变化。硅的理论容量远大于图示横轴，图中仅截断显示到 $400\ \mathrm{mAh\,g^{-1}}$。}
+\label{fig:voltage-window}
+\end{figure}
+
+\begin{readingbox}
+全电池电压等于正极电位与负极电位之差，因此正极电位越高、负极电位越低，电池电压越高，但两者都必须位于电解液动力学稳定窗口之内。石墨电位接近 $0.1\ \mathrm{V}$，低于常规电解液的热力学还原边界，其正常运行依赖 SEI 的动力学保护；LTO 电位约 $1.55\ \mathrm{V}$，避免负极析锂并拓宽安全裕度，却牺牲全电池电压。高电压正极需要更高的氧化边界与稳定的正极电解质界面膜（cathode electrolyte interphase，CEI），否则电解液氧化、产气和过渡金属溶出会加速衰减。
+\end{readingbox}
+
+\section{电解液、隔膜与集流体}
+
+锂离子电池电解液通常由锂盐、有机溶剂与功能添加剂组成。六氟磷酸锂（\ce{LiPF6}）在碳酸酯溶剂中电导率高、易在铝箔表面形成钝化膜，是主流锂盐；其热稳定性和水解稳定性有限，遇微量水生成 \ce{HF}，侵蚀正极与集流体。双三氟甲磺酰亚胺锂（LiTFSI）与双氟磺酰亚胺锂（LiFSI）热稳定性更好，LiFSI 有助于提升低温与倍率性能，但高电压下可能加剧铝集流体腐蚀且成本较高。溶剂中碳酸乙烯酯（EC）介电常数高、成膜性好，碳酸二甲酯（DMC）、碳酸甲乙酯（EMC）与碳酸二乙酯（DEC）降低黏度、改善浸润与离子传输；成膜添加剂（碳酸亚乙烯酯 VC、氟代碳酸乙烯酯 FEC 等）可优化 SEI/CEI 组成，抑制产气与过渡金属沉积。
+
+隔膜是电子绝缘、离子导通的微孔聚合物膜，常用聚乙烯（PE）、聚丙烯（PP）或其复合结构。PE 隔膜在约 $130^\circ\mathrm{C}$ 附近软化闭孔，PP 隔膜闭孔温度更高（约 $160^\circ\mathrm{C}$ 量级，典型值随牌号与厚度变化），三层 PP/PE/PP 结构利用闭孔阻断电流，但高温下仍会熔融收缩。陶瓷涂覆（\ce{Al2O3}、勃姆石等）可提高热尺寸稳定性、润湿性与抗穿刺能力，同时增加涂层质量与界面电阻。集流体承担电子收集与机械支撑，正极通常使用铝箔，负极使用铜箔；铝在约 $4.5\ \mathrm{V}$ 以上高电位下可能发生腐蚀，铜在高电位或过放条件下会氧化溶解并在负极侧沉积，造成内短路。
+
+电解液的电化学稳定窗口由溶剂与盐的氧化还原电位、界面膜动力学保护共同决定。常规碳酸酯电解液的热力学还原电位约 $1.0\ \mathrm{V}$、氧化电位约 $4.5\ \mathrm{V}$ vs \ce{Li/Li+}，石墨的实际工作电位低至约 $0.1\ \mathrm{V}$，依靠 SEI 阻断电子转移才能稳定循环。提高充电截止电压至 $4.3\text{--}4.5\ \mathrm{V}$ 以上时，电解液氧化分解、CEI 增厚、产气、铝集流体腐蚀与正极过渡金属溶出协同加剧，需要高电压溶剂/锂盐、正极包覆与界面添加剂。快充时，负极表面 \ce{Li+} 通量超过石墨嵌入与扩散能力，局部电位降至 $0\ \mathrm{V}$ 以下即发生析锂，形成枝晶与死锂，并降低安全裕度；析锂风险随电极厚度、孔隙率、电解液电导、温度与荷电状态升高而增大。
+
+\begin{cautionbox}
+“理论容量”与“实际容量”的差异在高镍正极和硅基负极上尤为突出：高镍材料实际脱锂量受结构稳定性和电解液氧化边界限制，硅材料首圈与后续循环的 SEI 再生持续消耗活性锂。比较高电压材料时，不能只看克容量，还要同时核对截止电压、电解液氧化边界、循环寿命与热稳定性。硅基负极体积膨胀造成电极厚度增加与孔隙堵塞，普通粘结剂与辊压工艺难以直接沿用，必须与导电网络、粘结剂和电解液添加剂配套设计。固态电池与钠离子电池是锂离子电池的重要演进方向：前者以固态电解质替代可燃液态电解液，有望兼容金属锂负极；后者以钠替代锂并利用铝集流体，适合资源敏感与成本敏感场景，二者均需在界面阻抗、循环寿命、制造工艺与成本之间取得平衡。
+\end{cautionbox}
+
+\begin{examplebox}[例 7.1 理论容量、可逆容量与利用率]
+分别计算 \ce{LiFePO4}、\ce{LiCoO2} 与 \ce{LiNi_{0.8}Mn_{0.1}Co_{0.1}O2} 按每化学式转移 $1$ 个电子计的理论比容量，并求实际可逆容量分别为 $150$、$150$、$200\ \mathrm{mAh\,g^{-1}}$ 时的活性物质利用率。取 $M(\ce{LiFePO4})=157.76$、$M(\ce{LiCoO2})=97.87$、$M(\ce{LiNi_{0.8}Mn_{0.1}Co_{0.1}O2})=97.28\ \mathrm{g\,mol^{-1}}$。
+
+解：由 $Q_{\mathrm{th}}=F/(3.6M)$，
+$$
+Q_{\mathrm{th}}(\ce{LiFePO4})=\frac{96485}{3.6\times157.76}=169.9\ \mathrm{mAh\,g^{-1}},
+$$
+$$
+\begin{aligned}
+Q_{\mathrm{th}}(\ce{LiCoO2})&=\frac{96485}{3.6\times97.87}=273.8\ \mathrm{mAh\,g^{-1}},\\
+Q_{\mathrm{th}}(\text{NMC811})&=\frac{96485}{3.6\times97.28}=275.5\ \mathrm{mAh\,g^{-1}}.
+\end{aligned}
+$$
+利用率分别为
+$$
+U_{\mathrm{LFP}}=\frac{150}{169.9}=88.3\%,\qquad
+U_{\mathrm{LCO}}=\frac{150}{273.8}=54.8\%,\qquad
+U_{\mathrm{NMC811}}=\frac{200}{275.5}=72.6\%.
+$$
+LCO 的理论容量最高，但受高电压结构稳定性与电解液氧化限制，实际仅利用约一半；LFP 的可逆容量更接近理论值，但电压平台较低。上述计算只按正极活性物质计，未包含负极、导电剂、粘结剂、集流体与封装。
+\end{examplebox}
+
+\begin{examplebox}[例 7.2 首圈库仑效率与 N/P 匹配]
+某石墨/NMC 电芯首次充电电量 $Q_{\mathrm{chg},1}=2.10\ \mathrm{Ah}$，首次放电电量 $Q_{\mathrm{dis},1}=1.90\ \mathrm{Ah}$。若正极面容量为 $3.50\ \mathrm{mAh\,cm^{-2}}$，设计负极与正极面容量比（negative-to-positive capacity ratio，N/P）为 $1.10$，石墨实际克容量取 $350\ \mathrm{mAh\,g^{-1}}$，求首次库仑效率、不可逆容量与负极涂布面载量。
+
+解：首次库仑效率与不可逆容量为
+$$
+\mathrm{ICE}=\frac{1.90}{2.10}\times100\%=90.5\%,\qquad
+Q_{\mathrm{irr}}=2.10-1.90=0.20\ \mathrm{Ah}.
+$$
+N/P 定义为负极面容量与正极面容量之比，因此负极所需面容量为 $1.10\times3.50=3.85\ \mathrm{mAh\,cm^{-2}}$。石墨面载量
+$$
+m_A=\frac{3.85\ \mathrm{mAh\,cm^{-2}}}{350\ \mathrm{mAh\,g^{-1}}}=0.0110\ \mathrm{g\,cm^{-2}}=11.0\ \mathrm{mg\,cm^{-2}}.
+$$
+计算中以石墨实际可逆容量代替理论容量，并假定负极利用率与极片压实后的有效面积不变；若首圈消耗活性锂，N/P 设计还需预留额外容量裕度以补偿循环中的活性锂损失。
+\end{examplebox}
+
+\begin{qbankbox}
+T18、T19：锂空气与锂氧电池的正极反应属于转化型反应，可与本章锂离子“嵌入—脱出”机理对照，注意区分 \ce{Li2O2}、\ce{LiOH} 等放电产物。
+\end{qbankbox}

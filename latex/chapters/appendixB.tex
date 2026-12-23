@@ -1,0 +1,114 @@
+\chapter{复习速查与易错清单}
+\label{app:quickreview}
+
+\section{复习必须记住的数字与结论}
+
+\begin{table}[H]
+\centering
+\caption{电化学基础与燃料电池的核心数值}
+\small
+\begin{tabularx}{\textwidth}{@{}L{52mm}L{48mm}Y@{}}
+\toprule
+\textbf{项目} & \textbf{数值或关系} & \textbf{使用提示} \\
+\midrule
+法拉第常数 $F$ & $96485\ \mathrm{C\,mol^{-1}}$ & $1\ \mathrm{mol}$ 电子电量；$1\ \mathrm{A\,h}=3600\ \mathrm C$ \\
+氢氧电池 $E^{\ominus}$（液态水） & $1.229\ \mathrm V$（常取 1.23 V） & 298 K，$p^{\ominus}$，纯 \ce{H2}/\ce{O2} \\
+氢氧电池理论效率（HHV） & $\Delta G/\Delta H\approx0.83$ & 液态水 $\Delta H=-286\ \mathrm{kJ\,mol^{-1}}$，$\Delta G=-237\ \mathrm{kJ\,mol^{-1}}$ \\
+热中和电压 $E_H$ & $1.48\ \mathrm V$ & $|\Delta H|/(2F)$；产热 $\approx(\lambda E_H-V)I$ \\
+温度系数（液态水） & 约 $-0.85\ \mathrm{mV\,K^{-1}}$ & $\Delta S<0$；水蒸气产物约 $-0.23\ \mathrm{mV\,K^{-1}}$ \\
+水分解可逆电压 & $1.23\ \mathrm V$；热中性 $1.48\ \mathrm V$ & $1\ \mathrm{m^3}$ \ce{H2} 约 $2.95$ 与 $3.53\ \mathrm{kWh}$（STP） \\
+Tafel 斜率 & $b=2.303RT/(\alpha nF)$ & 298 K、$\alpha n=1$ 时约 $59\ \mathrm{mV/decade}$ \\
+室温 $RT/F$ & 约 $25.69\ \mathrm{mV}$；$2.303RT/F\approx59.16\ \mathrm{mV}$ & Nernst 与 Tafel 估算常用 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{五类燃料电池速比}
+\small
+\begin{tabularx}{\textwidth}{@{}L{17mm}L{20mm}L{13mm}L{25mm}L{27mm}L{20mm}Y@{}}
+\toprule
+\textbf{类型} & \textbf{电解质} & \textbf{载流子} & \textbf{温度} & \textbf{催化剂/电极} & \textbf{燃料} & \textbf{主要特点} \\
+\midrule
+PEMFC & 全氟磺酸膜 & \ce{H+} & 60--80\si{\degreeCelsius} & Pt/C & \ce{H2}、甲醇 & 高功率密度，快启停，忌 CO，水管理关键 \\
+PAFC & 磷酸 & \ce{H+} & 150--220\si{\degreeCelsius} & Pt & \ce{H2}（重整气） & 技术较成熟，余热可利用，成本高 \\
+AFC & KOH 溶液 & \ce{OH-} & 60--220\si{\degreeCelsius} & Pt/Ni & \ce{H2} & 动力学快，必须无 \ce{CO2} \\
+MCFC & 熔融碳酸盐 & \ce{CO3^{2-}} & 约 650\si{\degreeCelsius} & Ni 基 & \ce{H2}、\ce{CH4}、CO & 燃料灵活，高温腐蚀，适合固定发电 \\
+SOFC & YSZ 等陶瓷 & \ce{O^{2-}} & 600--1000\si{\degreeCelsius} & Ni/YSZ、钙钛矿 & \ce{H2}、\ce{CH4}、CO & 效率高、燃料灵活，启停慢，材料与密封关键 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{电池与储氢典型值（均为典型范围，随材料、结构与工况变化）}
+\small
+\begin{tabularx}{\textwidth}{@{}L{28mm}L{40mm}L{42mm}Y@{}}
+\toprule
+\textbf{体系} & \textbf{典型电压/条件} & \textbf{典型能量或容量} & \textbf{记忆点} \\
+\midrule
+铅酸 & 单体 2.0 V & 30--40\ $\mathrm{Wh\,kg^{-1}}$ & 成熟、便宜；Pb 有毒，循环寿命受 DOD 影响 \\
+Ni--MH & 单体 1.2 V & 60--120\ $\mathrm{Wh\,kg^{-1}}$ & 混合动力常用；记忆效应较小，自放电与生热需管理 \\
+锂离子 & 单体 3.6--3.8 V & 150--250\ $\mathrm{Wh\,kg^{-1}}$ & 高电压、高倍率；需 BMS，热失控风险 \\
+LFP 正极 & 约 3.2 V vs \ce{Li+/Li} & 140--170\ $\mathrm{mAh\,g^{-1}}$ & 寿命长、热稳定好、电压平台平 \\
+石墨负极 & 约 0.1--0.2 V vs \ce{Li+/Li} & 372\ $\mathrm{mAh\,g^{-1}}$ & 层状嵌锂 \ce{LiC6}；体积变化小 \\
+硅负极 & 约 0.3--0.5 V & 理论 3579\ $\mathrm{mAh\,g^{-1}}$ & 容量高，体积膨胀可达约 300\%，循环差 \\
+金属锂负极 & $-3.04\ \mathrm V$ vs SHE & 3860\ $\mathrm{mAh\,g^{-1}}$ & 最低电位、极高容量；枝晶与 SEI 是瓶颈 \\
+高压压缩氢 & 350/700 bar & 系统约 4--6\ $\mathrm{wt\%}$ & 快充、技术成熟；压缩耗能、容器成本高 \\
+液氢 & 20.3 K（$-253\si{\degreeCelsius}$） & 液化耗能约 4--10\ $\mathrm{kWh\,kg^{-1}}$ & 体积密度高；蒸发损失与绝热要求高 \\
+\ce{LaNi5H6} & 室温、数 bar 平台 & 约 1.4\ $\mathrm{wt\%}$ 理论 & 易活化、动力学好；质量容量低、成本高 \\
+\ce{MgH2} & 需约 250--300\si{\degreeCelsius} & 7.6\ $\mathrm{wt\%}$ 理论 & 资源丰富、容量高；放氢温度高、动力学慢 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{高频易错点}
+
+\subsection*{电化学基础}
+\begin{itemize}
+  \item 原电池中阳极是负极（氧化），阴极是正极（还原）；电解池中阳极接电源正极、阴极接电源负极。记“阳氧阴还”时还要同时核对装置类型。
+  \item 标准电极电势表统一按还原方向写；反写半反应时电势变号，但配平系数不改变 $E^{\ominus}$ 的数值。
+  \item $E$ 是强度量，$\Delta G$ 是广度量；反应式系数加倍时 $n$ 与 $\Delta G$ 同倍增加，$E$ 不变。
+  \item 温度系数由 $\Delta S$ 决定，与 $\Delta H$ 的符号没有一一对应；升温使电压降低不代表升温后电池性能一定变差，动力学可能同时改善。
+  \item 活化过电位与交换电流密度 $j_0$ 相关；$j_0$ 越大，同一电流所需活化损失越小。Tafel 斜率反映传递系数与温度，不是 $j_0$ 的直接量度。
+  \item 浓差极化由表面浓度与本体浓度差造成，极限电流密度由传质决定；$j\to j_L$ 时电压趋于急剧下降，不能把整段线性下降都归为欧姆损失。
+  \item Nyquist 图中高频截距为 $R_s$，中频半圆直径为 $R_{ct}$，低频斜线对应扩散；半圆顶点角频率满足 $\omega R_{ct}C_{\mathrm{dl}}=1$。
+  \item ECSA 与几何面积不同；比较催化剂本征活性时必须说明是否按 ECSA 归一化。双电层电容也可用于估算 ECSA，但需要比电容参考值。
+\end{itemize}
+
+\subsection*{电池}
+\begin{itemize}
+  \item 比容量按“活性物质质量、电极质量或全电池质量”计算会差数倍；题目未说明时先声明口径。
+  \item 理论容量公式 $q_{\mathrm{th}}=26801\,n/M\ \mathrm{mAh\,g^{-1}}$ 仅按活性物质计；实际容量还受首效、导电剂、粘结剂、集流体与封装影响。
+  \item 倍率 $1C$ 表示 1 h 充满或放完额定容量；$C$ 不是库仑，不要与电池容量单位混淆。
+  \item 首次充电时石墨负极形成 SEI 会消耗活性锂与电解液，造成首次库仑效率低于 100\%；这是不可逆容量损失的重要来源。
+  \item 过充时正极脱锂过度、电解液氧化、负极析锂；过放时负极铜集流体溶解、正极结构塌陷，两者都可能触发热失控。
+  \item 析锂发生在负极电位低于 0 V vs \ce{Li+/Li} 的区域，低温、快充、高 SOC 和高面载量会加剧；析出的活性锂与电解液继续反应，形成死锂与气体。
+  \item 热失控阶段通常从 SEI 分解、负极与电解液反应，发展到隔膜收缩、正极释氧与电解液剧烈氧化，温升速率随自加速反应迅速增大。
+  \item 固态电池的优势取决于离子电导率、界面阻抗、机械抑制枝晶与制备良率；并非“固态即绝对安全”。钠离子电池能量密度通常低于高镍锂电，但资源和低温/安全特性有优势。
+\end{itemize}
+
+\subsection*{燃料电池}
+\begin{itemize}
+  \item 可逆电压是可逆热力学上限；开路电压还受燃料穿透和混合电位影响，实际开路电压可能低于理论电动势。
+  \item 氢氧电池生成液态水与气态水的 $\Delta H$、$\Delta G$、$\Delta S$ 不同；计算效率与温度系数前先确认产物相态与 HHV/LHV 基准。
+  \item 空气代替纯氧的热力学损失只有约 10 mV（298 K），但氧分压降低使 ORR 动力学明显变慢；不要把动力学损失误算成 Nernst 损失。
+  \item 加压对 Nernst 电压通常只有几十 mV 量级；其收益更多来自降低传质阻力与缩小设备体积，同时增加压缩功耗与密封难度。
+  \item 阴极 ORR 通常比阳极 HOR 慢数个数量级，是低温燃料电池活化损失的主要来源；SOFC 高温可显著改善动力学但带来材料、密封与热循环问题。
+  \item 极化曲线三段不要机械按电流大小切分：活化区在低电流陡降，欧姆区近似线性，浓差区在高电流急剧下降；实际曲线常相互重叠。
+  \item 功率密度峰值不是效率最高点；最大功率点通常位于欧姆区末端、浓差区入口附近，而最高效率出现在低电流区。
+  \item 效率大于 100\% 仅在 $\Delta G/\Delta H$ 定义且反应吸热熵增（$\Delta S>0$、$\Delta H<0$）等特定情形成立，表示从环境吸热；实际装置电效率不可能凭空超过能量守恒。
+\end{itemize}
+
+\subsection*{氢能源}
+\begin{itemize}
+  \item 电解水理论电压 1.23 V、热中性电压 1.48 V；实际电解槽电压还包含阳极/阴极过电位与欧姆降，工业槽常在 1.8--2.0 V 或更高。
+  \item 法拉第效率是实际产物量/理论产物量；能量效率是产物能量/输入能量。两者分母不同，不能混用；电流效率高不代表能量效率高。
+  \item 提高温度降低可逆电压与过电位，但会带来材料腐蚀、密封与热管理问题；SOEC 的高温部分由热能替代电能，系统效率的边界要看热能是否计价。
+  \item PCT 曲线的平台压力随温度升高而升高，有效可逆容量通常降低；平台越平坦、滞后越小，越适合储氢应用。
+  \item van't Hoff 斜率给出的是反应焓变；若用吸收反应与脱附反应两种写法，$\Delta H$ 符号相反，作图前先确认纵轴与反应方向。
+  \item 质量储氢密度高不等于体积储氢密度高；合金密度大、氢含量高会带来“质量容量高但体积容量不突出”的取舍，装置还必须计入容器、换热与阀件。
+  \item 液氢沸点极低、汽化潜热小，漏热会导致持续蒸发（boil-off）；液化耗能高，液氢适合对体积或航程要求高、可接受蒸发损失或能回收氢气的场景。
+  \item 氢火焰几乎无色，泄漏难以凭肉眼发现；可燃范围宽、点火能低、扩散系数大，通风、泄漏检测、防静电与材料抗氢脆是安全设计核心。
+\end{itemize}

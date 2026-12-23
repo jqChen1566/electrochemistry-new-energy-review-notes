@@ -1,0 +1,380 @@
+\colorlet{MainColor}{Part1}
+\chapter{电化学体系与界面}
+\label{ch:01}
+
+\begin{keybox}
+\begin{itemize}
+  \item 电极反应由电荷传递、界面电荷分布与传质共同决定，热力学给出平衡电势，动力学给出达到一定电流所需的过电位。
+  \item 原电池中阳极是负极、阴极是正极；电解池中阳极接电源正极、阴极接电源负极。阳极氧化、阴极还原的命名在两类装置中保持一致。
+  \item 法拉第定律把电量与反应进度定量联系；电流密度、电导率、迁移数、活度与电化学势构成界面分析的共同语言。
+  \item 双电层模型从 Helmholtz 的紧密层，发展到 Gouy--Chapman 的扩散层，再到 Stern 的紧密层与扩散层串联描述。
+  \item 两电极体系测量完整电池电压，三电极体系把工作电极电势与电流回路分开，是动力学与表征实验的基础。
+\end{itemize}
+\end{keybox}
+
+\section{电化学体系与电池类型}
+
+电化学体系由电子导体（电极）、离子导体（电解质）以及两相界面组成。电极反应发生时，电极与电解质之间交换电荷，外电路传递电子。失去电子的反应称为氧化反应，发生在阳极；得到电子的反应称为还原反应，发生在阴极。原电池利用自发的氧化还原反应对外输出电能，电解池在外部电源驱动下使非自发反应进行。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.485\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.88]
+  % galvanic cell
+  \fill[Part1!8] (0,0) rectangle (6.6,3.5);
+  \draw[Part1!60,thick] (0,3.5) -- (0,0) -- (6.6,0) -- (6.6,3.5);
+  \node[text=Part1!85!black] at (3.3,0.35) {电解质};
+  \fill[gray!35] (0.85,1.1) rectangle (1.25,4.25);
+  \fill[gray!55] (5.35,1.1) rectangle (5.75,4.25);
+  \draw[gray!60!black,thick] (1.05,4.25) -- (1.05,5.15) -- (3.0,5.15);
+  \draw[gray!60!black,thick] (3.6,5.15) -- (5.55,5.15) -- (5.55,4.25);
+  \draw[fill=white,draw=Ink,thick,rounded corners=0.6mm] (3.0,4.83) rectangle (3.6,5.47);
+  \node[text=Ink] at (3.3,5.15) {负载};
+  \draw[-{Stealth[length=2mm]},Part1,thick] (1.55,4.68) -- (2.75,4.68);
+  \node[text=Part1!85!black,above] at (2.15,4.68) {$\mathrm{e^-}$};
+  \node[align=center,text=Ink] at (1.05,6.25) {负极\\阳极（氧化）};
+  \node[align=center,text=Ink] at (5.55,6.25) {正极\\阴极（还原）};
+  \draw[-{Stealth[length=2mm]},Ink] (2.2,2.15) -- (4.3,2.15);
+  \node[text=Ink,above] at (3.2,2.2) {阳离子向阴极};
+  \draw[-{Stealth[length=2mm]},Muted] (4.4,1.55) -- (2.3,1.55);
+  \node[text=Muted,below] at (3.3,1.5) {阴离子向阳极};
+  \node[text=Ink] at (3.3,3.95) {(a) 原电池};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.485\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.88]
+  % electrolytic cell
+  \fill[Part1!8] (0,0) rectangle (6.6,3.5);
+  \draw[Part1!60,thick] (0,3.5) -- (0,0) -- (6.6,0) -- (6.6,3.5);
+  \node[text=Part1!85!black] at (3.3,0.35) {电解质};
+  \fill[gray!35] (0.85,1.1) rectangle (1.25,4.25);
+  \fill[gray!55] (5.35,1.1) rectangle (5.75,4.25);
+  \draw[gray!60!black,thick] (1.05,4.25) -- (1.05,5.15) -- (2.45,5.15);
+  \draw[gray!60!black,thick] (4.15,5.15) -- (5.55,5.15) -- (5.55,4.25);
+  \draw[fill=white,draw=Ink,thick] (2.45,4.78) rectangle (4.15,5.55);
+  \node[text=Ink] at (3.3,5.35) {直流电源};
+  \node[text=Warn,font=\sffamily\bfseries\scriptsize] at (2.75,5.08) {$+$};
+  \node[text=Ink,font=\sffamily\bfseries\scriptsize] at (3.85,5.08) {$-$};
+  \draw[-{Stealth[length=2mm]},Part1,thick] (1.45,4.68) -- (2.35,4.68);
+  \node[text=Part1!85!black,above] at (1.9,4.68) {$\mathrm{e^-}$};
+  \node[align=center,text=Ink] at (1.05,6.35) {阳极\\正极（氧化）};
+  \node[align=center,text=Ink] at (5.55,6.35) {阴极\\负极（还原）};
+  \draw[-{Stealth[length=2mm]},Ink] (2.2,2.15) -- (4.3,2.15);
+  \node[text=Ink,above] at (3.2,2.2) {阳离子向阴极};
+  \draw[-{Stealth[length=2mm]},Muted] (4.4,1.55) -- (2.3,1.55);
+  \node[text=Muted,below] at (3.3,1.5) {阴离子向阳极};
+  \node[text=Ink] at (3.3,3.95) {(b) 电解池};
+\end{tikzpicture}
+\end{minipage}
+\caption{原电池与电解池的电极名称、电子流向与离子迁移（示意）。两类装置中阳极均发生氧化，阴极均发生还原。}
+\label{fig:ch1-galvanic-electrolysis}
+\end{figure}
+
+\begin{readingbox}
+读图时先确定能量转换方向：原电池把化学能转为电能，电子由负极经外电路流向正极；电解池由外电源驱动，电子由阳极经电源流向阴极。两类装置中阳离子都向阴极迁移、阴离子都向阳极迁移。正负极名称随装置类型改变，阳极与阴极的电化学定义保持不变。
+\end{readingbox}
+
+\begin{table}[htbp]
+\centering
+\caption{原电池与电解池的对应关系}
+\label{tab:ch1-cell-types}
+\small
+\begin{tabularx}{\textwidth}{@{}L{20mm}YYY@{}}
+\toprule
+\textbf{项目} & \textbf{原电池} & \textbf{电解池} & \textbf{记忆要点} \\
+\midrule
+能量转换 & 化学能转为电能 & 电能转为化学能 & 反应自发性方向决定 \\
+阳极 & 负极，发生氧化 & 正极，发生氧化 & 阳极 oxidation \\
+阴极 & 正极，发生还原 & 负极，发生还原 & 阴极 reduction \\
+电子路径 & 负极 $\to$ 外电路 $\to$ 正极 & 阳极 $\to$ 电源 $\to$ 阴极 & 电子始终由氧化端流向还原端 \\
+离子迁移 & 阳离子向阴极，阴离子向阳极 & 阳离子向阴极，阴离子向阳极 & 电解质内完成电荷闭合 \\
+典型反应 & \ce{Zn + Cu^2+ -> Zn^2+ + Cu} & \ce{CuCl2 -> Cu + Cl2} & 书写时分别配平半反应 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+电池符号用竖线表示相界面，用双竖线表示盐桥或隔膜，逗号区分同相中的不同物种。例如
+\begin{equation}
+  \ce{Zn(s) | Zn^2+(aq) || Cu^2+(aq) | Cu(s)}
+\end{equation}
+表示锌电极在左、铜电极在右。按习惯左端写阳极、右端写阴极，则电池电动势
+\begin{equation}
+  E_{\mathrm{cell}}=E_{\text{右}}-E_{\text{左}}=E_{\text{阴极}}-E_{\text{阳极}},
+  \label{eq:ch1-cell-emf}
+\end{equation}
+其中电极电势均相对于同一参比电极。正极对应正极反应表中电势较高、发生还原的一端。半反应书写要同时满足原子守恒、电荷守恒与电子守恒；酸性介质用 \ce{H+} 和 \ce{H2O} 配平，碱性介质用 \ce{OH-} 和 \ce{H2O} 配平，固体氧化物介质常用 \ce{O^2-} 配平。
+
+\section{法拉第定律、电流效率与电流密度}
+
+法拉第定律指出，电极上析出或消耗的物质数量与通过的电量成正比。对反应进度变化 $\Delta\xi$（单位 $\mathrm{mol}$）和每摩尔反应对应的电子数 $n$，通过的电量 $Q$ 为
+\begin{equation}
+  Q=\int_0^t I\,\dd t=nF\,\Delta\xi,
+  \qquad
+  m=\frac{QM}{nF}=\frac{ItM}{nF},
+  \label{eq:ch1-faraday}
+\end{equation}
+其中 $I$ 为电流（$\mathrm{A}$），$t$ 为时间（$\mathrm{s}$），$F=96485\ \mathrm{C\,mol^{-1}}$，$M$ 为摩尔质量（$\mathrm{g\,mol^{-1}}$），$n$ 为电极半反应中的电子数。气体产物的体积可先求物质的量，再用理想气体状态方程 $V=n_gRT/p$ 换算。
+
+实际电解中常伴随副反应，电流效率用于衡量电量用于目标反应的份额：
+\begin{equation}
+  \eta_{F}=\frac{m_{\text{实际}}}{m_{\text{理论}}}\times100\%
+  =\frac{V_{\text{实际}}}{V_{\text{理论}}}\times100\%,
+  \label{eq:ch1-current-efficiency}
+\end{equation}
+理论值按式 \eqref{eq:ch1-faraday} 由总电量计算。原电池中燃料利用率、库仑效率也用类似比值定义，但分母与测试工况须注明。
+
+\begin{examplebox}[例 1.1 法拉第定律]
+氢氧燃料电池在酸性电解质中工作，阳极消耗 $2.00\ \mathrm{g}$ \ce{H2}。求（1）通过的电荷量；（2）阴极消耗 \ce{O2} 的质量。取 $M(\ce{H2})=2.016\ \mathrm{g\,mol^{-1}}$，$M(\ce{O2})=31.998\ \mathrm{g\,mol^{-1}}$。
+
+\textbf{解：} 阳极半反应为 \ce{H2 -> 2H+ + 2e-}，每消耗 $1\ \mathrm{mol}$ \ce{H2} 转移 $2\ \mathrm{mol}$ 电子。
+\[
+  n(\ce{H2})=\frac{2.00}{2.016}=0.9921\ \mathrm{mol},\qquad
+  Q=nF\Delta\xi=2\times96485\times0.9921=1.91\times10^{5}\ \mathrm{C}.
+\]
+阴极半反应为 \ce{1/2 O2 + 2H+ + 2e- -> H2O}，电子守恒给出 $n(\ce{O2})=\tfrac12 n(\ce{H2})=0.4960\ \mathrm{mol}$，故
+\[
+  m(\ce{O2})=0.4960\times31.998=15.9\ \mathrm{g}.
+\]
+结果保留三位有效数字。计算时先由半反应确定每摩尔物质的电子数，再用 $nF$ 把物质的量换算为电量。
+\end{examplebox}
+
+电流密度定义为单位电极表观（几何）面积上的电流：
+\begin{equation}
+  j=\frac{I}{A},
+  \label{eq:ch1-current-density}
+\end{equation}
+常用单位为 $\mathrm{A\,cm^{-2}}$ 或 $\mathrm{mA\,cm^{-2}}$。催化剂真实表面积往往远大于几何面积，比较本征活性时须注明面积基准：按几何面积、按电化学活性面积或按催化剂质量归一化，所得数值不可直接混用。
+
+\begin{examplebox}[例 1.2 电流效率]
+某电极几何面积为 $10.0\ \mathrm{cm^2}$，通入 $2.00\ \mathrm{A}$ 电流 $1.00\ \mathrm{h}$ 下沉积铜。测得析出铜 $2.20\ \mathrm{g}$，求平均电流密度与电流效率。$M(\ce{Cu})=63.55\ \mathrm{g\,mol^{-1}}$，沉积反应 \ce{Cu^2+ + 2e- -> Cu}。
+
+\textbf{解：} 电流密度
+\[
+  j=\frac{2.00}{10.0}=0.200\ \mathrm{A\,cm^{-2}}.
+\]
+电量 $Q=It=2.00\times3600=7.20\times10^{3}\ \mathrm{C}$。理论析铜量
+\[
+  m_{\text{理论}}=\frac{QM}{nF}=\frac{7.20\times10^{3}\times63.55}{2\times96485}=2.37\ \mathrm{g}.
+\]
+因此
+\[
+  \eta_F=\frac{2.20}{2.37}\times100\%=92.8\%.
+\]
+副反应消耗部分电量，实际析出量低于法拉第定律给出的理论量。
+\end{examplebox}
+
+\section{电解质导电、迁移数与电化学势}
+
+电解质依靠离子定向迁移导电。均匀导体截面积 $A$、长度 $L$、电导率 $\sigma$ 时，电阻与电导分别为
+\begin{equation}
+  R=\frac{L}{\sigma A},\qquad G=\frac{1}{R}=\frac{\sigma A}{L},
+  \label{eq:ch1-resistance}
+\end{equation}
+电导率常用 $\mathrm{S\,cm^{-1}}$ 或 $\mathrm{S\,m^{-1}}$。对含多种离子的电解质，电导率可写为
+\begin{equation}
+  \sigma=\sum_i |z_i|F c_i u_i,
+  \label{eq:ch1-conductivity}
+\end{equation}
+其中 $z_i$ 为离子电荷数，$c_i$ 为体积摩尔浓度（$\mathrm{mol\,m^{-3}}$），$u_i$ 为离子迁移率（$\mathrm{m^2\,V^{-1}\,s^{-1}}$）。离子迁移数表示该离子承载的电流占总电流的份额：
+\begin{equation}
+  t_i=\frac{|z_i|F c_i u_i}{\sigma}=\frac{I_i}{I},\qquad \sum_i t_i=1.
+  \label{eq:ch1-transference}
+\end{equation}
+对 1:1 型强电解质，若阴阳离子迁移率分别为 $u_+$、$u_-$，则 $t_+=u_+/(u_++u_-)$，$t_-=u_-/(u_++u_-)$。\ce{H+} 与 \ce{OH-} 在水溶液中具有较高的迁移率，使酸碱溶液电导率显著高于同浓度的一般盐溶液；固体电解质中离子通过空位或间隙位跳跃迁移，电导率通常对温度更敏感。迁移数只描述电荷输运份额，不表示离子在电极上是否优先反应。
+
+溶液的活度描述偏离理想行为的程度。对溶质，$a_i=\gamma_i c_i/c^{\ominus}$；对理想气体，$a_i=p_i/p^{\ominus}$；纯固体、纯液体和电极金属的活度取 $1$。活度系数 $\gamma_i$ 依赖温度、离子强度与组成，稀溶液常近似 $\gamma_i\approx1$。带电物种的化学势须加上电势能项，得到电化学势：
+\begin{equation}
+  \tilde{\mu}_i=\mu_i+z_iF\phi_i
+  =\mu_i^{\ominus}+RT\ln a_i+z_iF\phi_i,
+  \label{eq:ch1-electrochemical-potential}
+\end{equation}
+其中 $\phi_i$ 为该物种所在位置的静电势（$\mathrm{V}$）。电化学势梯度是扩散、迁移与界面电荷转移的共同驱动力；平衡时体系中各物种的电化学势不再随时间变化，电极界面的化学势差由界面电势差补偿。
+
+\begin{cautionbox}
+电导率与迁移数随温度和浓度变化，不能把同一数值跨条件套用。式 \eqref{eq:ch1-conductivity} 使用 $\mathrm{mol\,m^{-3}}$ 时 $u_i$ 取 $\mathrm{m^2\,V^{-1}\,s^{-1}}$；若浓度改为 $\mathrm{mol\,cm^{-3}}$、电导率用 $\mathrm{S\,cm^{-1}}$，则 $u_i$ 用 $\mathrm{cm^2\,V^{-1}\,s^{-1}}$，结果才保持量纲一致。
+\end{cautionbox}
+
+\section{电极/电解质界面与双电层}
+
+电极与电解质接触时，电荷在界面两侧重新分布：金属一侧积累或缺乏电子，溶液一侧形成反号离子的富集层。这种界面电荷分离称为双电层（electric double layer, EDL），其结构决定界面电势分布、电容与吸附行为。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.325\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.9]
+  \fill[Part1!5] (0,0) rectangle (4.3,3.9);
+  \fill[gray!30] (0,0) rectangle (0.95,3.9);
+  \node[rotate=90,text=Ink] at (0.48,1.95) {电极};
+  \draw[Ink!50] (0.95,0) -- (0.95,3.9);
+  \foreach \y in {0.55,1.25,1.95,2.65,3.35} {
+    \node[text=Ink,font=\sffamily\bfseries] at (0.72,\y) {$-$};
+    \draw[Part1!75,thick,fill=Part1!12] (1.48,\y) circle (0.25);
+    \node[text=Part1!90!black] at (1.48,\y) {$+$};
+  }
+  \draw[dashed,Part1!70] (1.48,0.15) -- (1.48,3.75);
+  \node[text=Part1!85!black,align=center] at (2.95,3.45) {紧密层};
+  \node[text=Muted,align=center] at (2.95,0.75) {溶液};
+  \node[text=Ink] at (2.15,-0.55) {(a) Helmholtz};
+  \draw[Part1,thick] (2.75,2.65) -- (3.35,0.9);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.325\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.9]
+  \fill[Part1!5] (0,0) rectangle (4.3,3.9);
+  \fill[gray!30] (0,0) rectangle (0.95,3.9);
+  \node[rotate=90,text=Ink] at (0.48,1.95) {电极};
+  \draw[Ink!50] (0.95,0) -- (0.95,3.9);
+  \foreach \y in {0.55,1.25,1.95,2.65,3.35} {
+    \node[text=Ink,font=\sffamily\bfseries] at (0.72,\y) {$-$};
+  }
+  \foreach \x/\y in {1.35/0.65,1.38/1.35,1.32/2.07,1.4/2.78,1.36/3.45}
+    {\draw[Part1!75,fill=Part1!12] (\x,\y) circle (0.21); \node[text=Part1!90!black,font=\sffamily\tiny] at (\x,\y) {$+$};}
+  \foreach \x/\y in {1.95/0.98,2.05/1.82,1.98/2.55,2.12/3.3}
+    {\draw[Part1!55,fill=Part1!7] (\x,\y) circle (0.17); \node[text=Part1!90!black,font=\sffamily\tiny] at (\x,\y) {$+$};}
+  \foreach \x/\y in {2.65/0.62,2.8/1.48,2.7/2.3,2.9/3.1,3.35/1.0,3.45/2.72,3.8/1.97}
+    {\draw[Part1!35,fill=Part1!4] (\x,\y) circle (0.14); \node[text=Part1!80!black,font=\sffamily\tiny] at (\x,\y) {$+$};}
+  \node[text=Part1!85!black,align=center] at (2.85,3.55) {扩散层};
+  \node[text=Ink] at (2.15,-0.55) {(b) Gouy--Chapman};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.325\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,scale=0.9]
+  \fill[Part1!5] (0,0) rectangle (4.3,3.9);
+  \fill[gray!30] (0,0) rectangle (0.95,3.9);
+  \node[rotate=90,text=Ink] at (0.48,1.95) {电极};
+  \draw[Ink!50] (0.95,0) -- (0.95,3.9);
+  \foreach \y in {0.55,1.25,1.95,2.65,3.35} {
+    \node[text=Ink,font=\sffamily\bfseries] at (0.72,\y) {$-$};
+    \draw[Part1!75,thick,fill=Part1!12] (1.45,\y) circle (0.23);
+    \node[text=Part1!90!black] at (1.45,\y) {$+$};
+  }
+  \draw[dashed,Part1!70] (1.45,0.15) -- (1.45,3.75);
+  \foreach \x/\y in {2.05/0.85,2.12/1.62,2.04/2.35,2.15/3.12,2.5/1.2,2.6/2.75,2.85/1.95,3.3/0.95,3.4/2.55,3.75/1.65}
+    {\draw[Part1!45,fill=Part1!6] (\x,\y) circle (0.16); \node[text=Part1!85!black,font=\sffamily\tiny] at (\x,\y) {$+$};}
+  \node[text=Part1!85!black,align=center] at (2.6,3.55) {紧密层 + 扩散层};
+  \node[text=Ink] at (2.15,-0.55) {(c) Stern};
+\end{tikzpicture}
+\end{minipage}
+\caption{双电层模型对比（示意）。（a）Helmholtz 模型假设反号离子紧贴电极排列；（b）Gouy--Chapman 模型考虑热运动形成的扩散分布；（c）Stern 模型将紧密层与扩散层串联。}
+\label{fig:ch1-double-layer}
+\end{figure}
+
+\begin{readingbox}
+三幅图中电极表面带负电，溶液一侧以阳离子为主。Helmholtz 模型的电势在紧密层内近似线性下降；Gouy--Chapman 模型的离子分布随距离衰减，电势呈指数型衰减；Stern 模型把两类行为合并，总电容满足 $1/C_{\mathrm{dl}}=1/C_{\mathrm{H}}+1/C_{\mathrm{diff}}$。高离子强度溶液压缩扩散层，电容主要由紧密层贡献；低离子强度时扩散层电容不可忽略。
+\end{readingbox}
+
+Helmholtz 模型把界面类比为平行板电容器，电容面密度 $C_{\mathrm{H}}=\varepsilon\varepsilon_0/d$，其中 $d$ 为紧密层厚度。Gouy--Chapman 模型引入扩散层，对称 $z{:}z$ 电解质的 Debye 长度可估算为
+\begin{equation}
+  \lambda_{\mathrm{D}}=\sqrt{\frac{\varepsilon\varepsilon_0 RT}{2z^2F^2c}},
+  \label{eq:ch1-debye}
+\end{equation}
+$c$ 为每种离子的体积摩尔浓度（$\mathrm{mol\,m^{-3}}$）。离子浓度越高，$\lambda_{\mathrm{D}}$ 越小，扩散层越薄。Stern 模型给出
+\begin{equation}
+  \frac{1}{C_{\mathrm{dl}}}=\frac{1}{C_{\mathrm{H}}}+\frac{1}{C_{\mathrm{diff}}},
+  \label{eq:ch1-stern-capacitance}
+\end{equation}
+总电容由较小的串联项限制。光滑电极界面的双电层电容通常在 $10$--$40\ \mu\mathrm{F\,cm^{-2}}$ 量级，高比表面积多孔电极按几何面积归一化后可高出数个数量级。测试中常把 $C_{\mathrm{dl}}$ 与电化学活性面积或粗糙度关联，但具体换算系数依赖电极材料与表面状态。
+
+电极表面净电荷为零时对应的电极电势称为零电荷电位（potential of zero charge, PZC）。$E=E_{\mathrm{pzc}}$ 时界面没有过剩的自由电荷，双电层电容取极小值；$E<E_{\mathrm{pzc}}$ 时界面带负电，$E>E_{\mathrm{pzc}}$ 时带正电，具体符号需结合电势定义与参比电极。特性吸附的离子或分子会改变界面电荷分布，使 PZC 偏离仅由金属本性决定的值；吸附物种还会占据活性位点、改变反应中间体的稳定能，从而同时影响界面电容与电极动力学。
+
+\section{两电极、三电极体系与过电位}
+
+两电极体系把工作电极与辅助电极（对电极）接入同一回路，测量的是两者之间的完整电池电压。它适合测量全电池性能、极化曲线与能量效率，但测得的电压同时包含工作电极电势、对电极电势、电解质欧姆降与接触电阻，无法单独归因于某一电极。三电极体系增加一支参比电极，电位测量回路几乎不取电流，从而把工作电极与电解质界面的电势变化单独分离出来。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,scale=0.95]
+  % electrolyte
+  \fill[Part1!7] (0,0) rectangle (10.5,3.1);
+  \draw[Part1!55,thick] (0,3.1) -- (0,0) -- (10.5,0) -- (10.5,3.1);
+  \node[text=Part1!85!black] at (2.2,0.45) {电解质溶液};
+  % potentiostat
+  \draw[fill=white,draw=Ink,thick,rounded corners=1mm] (2.6,5.05) rectangle (7.9,6.15);
+  \node[text=Ink,align=center] at (5.25,5.6) {恒电位仪/电化学工作站};
+  % WE
+  \fill[gray!40] (4.75,1.15) rectangle (5.15,4.55);
+  \node[text=Ink,align=center,anchor=north] at (4.95,-0.12) {工作电极 WE};
+  % CE
+  \fill[gray!55] (8.2,1.15) rectangle (8.6,4.55);
+  \node[text=Ink,align=center,anchor=north] at (8.4,-0.12) {辅助电极 CE};
+  % RE + luggin
+  \draw[gray!60!black,thick,fill=white] (1.0,2.55) rectangle (1.5,4.45);
+  \draw[gray!60!black,thick] (1.5,3.0) -- (3.75,2.95);
+  \draw[Part1!80!black,thick] (3.75,2.95) -- (3.75,2.62);
+  \node[text=Ink,align=center,below] at (1.25,2.45) {参比电极\\RE};
+  \node[text=Muted,align=center,font=\sffamily\scriptsize] at (2.65,2.45) {鲁金毛细管};
+  % wires
+  \draw[Ink,thick] (4.95,4.55) |- (4.95,5.05);
+  \draw[Ink,thick] (8.4,4.55) |- (7.2,5.05);
+  \draw[Ink,thick] (1.25,4.45) |- (3.0,5.05);
+  \node[text=Ink,align=center,font=\sffamily\scriptsize] at (4.3,4.78) {WE};
+  \node[text=Ink,align=center,font=\sffamily\scriptsize] at (7.65,4.78) {CE};
+  \node[text=Ink,align=center,font=\sffamily\scriptsize] at (2.05,4.78) {RE};
+  % current path
+  \draw[-{Stealth[length=2.2mm]},Part1,thick] (5.25,1.55) -- (8.10,1.55);
+  \node[text=Part1!85!black,above] at (6.65,1.6) {电流回路};
+  \draw[dashed,Part1!70,thick] (4.55,3.55) -- (3.95,3.2);
+  \node[text=Part1!85!black,align=left,font=\sffamily\scriptsize] at (2.55,3.65) {高阻测量\\接近零电流};
+\end{tikzpicture}
+\caption{三电极体系与鲁金毛细管位置（示意）。电流在工作电极与辅助电极之间流动，参比电极测量工作电极附近的界面电势；毛细管尖端靠近工作电极可减小未补偿溶液电阻。}
+\label{fig:ch1-three-electrode}
+\end{figure}
+
+\begin{readingbox}
+读图时区分两条回路：工作电极与辅助电极构成电流回路，工作电极与参比电极构成高输入阻抗的电压测量回路。参比电极自身不通过电流，其电势在测量期间保持稳定。鲁金毛细管尖端越靠近工作电极，尖端与工作电极之间的未补偿溶液电阻 $R_u$ 越小，测得的电势越接近真实界面电势；尖端贴得过近又会屏蔽电力线、扰动电流分布，实际测量须折中。
+\end{readingbox}
+
+常用参比电极的标准电势与温度、填充液浓度有关。表 \ref{tab:ch1-reference} 给出 $25^{\circ}\mathrm{C}$ 下常用数值，换算到同一参比标尺时使用
+\begin{equation}
+  E(\text{vs. SHE})=E(\text{vs. ref})+E_{\mathrm{ref}}(\text{vs. SHE}).
+  \label{eq:ch1-reference-conversion}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{常用参比电极在 $25^{\circ}\mathrm{C}$ 下的电势（相对于标准氢电极）}
+\label{tab:ch1-reference}
+\small
+\begin{tabularx}{\textwidth}{@{}L{34mm}L{25mm}YY@{}}
+\toprule
+\textbf{参比电极} & \textbf{电势 $E/\mathrm{V}$} & \textbf{工作条件} & \textbf{使用要点} \\
+\midrule
+标准氢电极（SHE） & $0$（定义值） & $a_{\ce{H+}}=1$，$p_{\ce{H2}}=p^{\ominus}$ & 基准定义，实际使用不便 \\
+饱和甘汞电极（SCE） & $+0.241$ & 饱和 \ce{KCl} 溶液 & 温度稳定性好，注意 \ce{Hg} 毒性与密封 \\
+\ce{Ag/AgCl}（饱和 \ce{KCl}） & $+0.197$ & 饱和 \ce{KCl} 溶液 & 常用实验室参比，避免强碱与硫化物 \\
+\ce{Ag/AgCl}（$3\ \mathrm{M}$ \ce{KCl}） & $+0.210$ & $3\ \mathrm{M}$ \ce{KCl} 溶液 & 液接电势较小，需定期校准 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+过电位（overpotential）用于量化实际电极电势偏离平衡电势的程度。按正损失约定，阳极极化时
+\begin{equation}
+  \eta_a=E-E_{\mathrm{eq}}>0,
+  \qquad
+  \eta_c=E_{\mathrm{eq}}-E>0\quad(\text{阴极}),
+  \label{eq:ch1-overpotential}
+\end{equation}
+其中 $E$ 为工作电极相对同一参比电极的实测电势，$E_{\mathrm{eq}}$ 为该电极反应在该组成下的平衡电势。带符号的过电位 $\eta=E-E_{\mathrm{eq}}$ 在阳极取正、阴极取负；使用 Butler--Volmer 方程或 Tafel 图时须先确认符号约定。
+
+电极过电位通常分解为活化过电位与浓差过电位，整电池电压还需扣除欧姆损失：
+\begin{equation}
+  \eta=\eta_{\mathrm{act}}+\eta_{\mathrm{conc}},
+  \qquad
+  V_{\mathrm{cell}}=E_{\mathrm{rev}}-\eta_{\mathrm{act},a}-\eta_{\mathrm{act},c}
+  -\eta_{\mathrm{conc},a}-\eta_{\mathrm{conc},c}-iR_{\mathrm{ohm}}.
+  \label{eq:ch1-overpotential-decomposition}
+\end{equation}
+活化过电位源于电极反应需要克服活化能垒，浓差过电位源于界面反应物消耗或产物积累，欧姆损失源于电子导体、离子导体与接触电阻。三者的区分与测量将在本章后续动力学与传质部分展开。
+
+\begin{cautionbox}
+过电位有正损失与带符号两种写法。式 \eqref{eq:ch1-overpotential} 给出的是正损失；若把阴极过电位写成负值，则 Butler--Volmer 方程与 Tafel 斜率的符号要同步调整。读题时先看作者采用哪一种约定，再代入数值，避免把阴极极化方向与电流方向混用。
+\end{cautionbox}
+
+\begin{qbankbox}
+题库 2026 对应题号与位置：T13（法拉第定律计算氢氧燃料电池电量与耗氧量）；方法专题“燃料电池电极反应式的书写”（位于第16章开头）与 T17（甲醇燃料电池电极反应）；T14--T19（根据装置图判断电极、离子迁移与电子流向）；T21（判断氧化反应与还原反应）。上述题目可用于检查半反应配平、电极命名与电流方向。
+\end{qbankbox}

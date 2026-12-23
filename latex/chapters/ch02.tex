@@ -1,0 +1,300 @@
+\colorlet{MainColor}{Part1}
+\chapter{电化学热力学}
+\label{ch:02}
+
+\begin{keybox}
+\begin{itemize}
+  \item 恒温恒压下，可逆电池对外做的最大非体积功等于吉布斯自由能变的负值：$\Delta G=-nFE$。
+  \item 标准电动势由阴阳两极的标准电极电势相减得到；电极电势是强度性质，不随反应式系数放大而加倍。
+  \item Nernst 方程把电动势写成标准电动势与反应商的对数修正之差；温度效应由 $\Delta S$ 决定，压力效应由 $\Delta V$（或 $\Delta n_g$）决定。
+  \item 浓差电池的两个电极相同而活性不同，电动势完全由化学势差提供；其数值通常较小，但对理解电化学势平衡很关键。
+  \item 热力学只回答反应能否自发以及最大电功是多少，反应速率由活化能与动力学决定；Pourbaix 图给出水的热力学稳定区。
+\end{itemize}
+\end{keybox}
+
+\section{吉布斯自由能与可逆电池电动势}
+
+恒温恒压条件下，体系吉布斯自由能的微分可写为 $\dd G=-S\dd T+V\dd p+\sum_i\mu_i\dd n_i$，其中化学势定义为 $\mu_i=(\partial G/\partial n_i)_{T,p,n_{j\neq i}}$。对含带电物种的体系，化学势与静电势合并为电化学势 $\tilde{\mu}_i=\mu_i+z_iF\phi_i$。电化学平衡的条件是反应物与产物的电化学势之和相等：
+\begin{equation}
+  \sum_i\nu_i\tilde{\mu}_i=0,
+  \label{eq:ch2-equilibrium}
+\end{equation}
+其中 $\nu_i$ 为化学计量数，产物取正、反应物取负，且对所有物种（包括电子）求和。
+
+对电池中发生的总反应，可逆条件下体系做电功的能力由吉布斯自由能变给出：
+\begin{equation}
+  \Delta G=-nFE,\qquad
+  \Delta G^{\ominus}=-nFE^{\ominus},
+  \label{eq:ch2-gibbs-emf}
+\end{equation}
+其中 $n$ 为总反应对应的电子摩尔数，$F=96485\ \mathrm{C\,mol^{-1}}$，$E$ 为可逆电池电动势（$\mathrm{V}$），$\Delta G$ 的单位为 $\mathrm{J\,mol^{-1}}$。反应式乘以系数 $k$ 时，$\Delta G$ 与 $n$ 同时乘以 $k$，$E$ 不变，因此电动势是强度性质。
+
+对半反应，按还原方向书写并相对于标准氢电极定义标准电极电势 $E^{\ominus}$。电池标准电动势等于阴极（还原端）与阳极（氧化端）的标准电极电势之差：
+\begin{equation}
+  E^{\ominus}_{\mathrm{cell}}=E^{\ominus}_{\mathrm{cathode}}-E^{\ominus}_{\mathrm{anode}}.
+  \label{eq:ch2-cell-potential}
+\end{equation}
+查表时所有半反应都写成还原方向；若某半反应在电池中逆向进行，其电极电势改变符号。用半反应组合电池反应时，配平系数只用于电子数 $n$，不改变 $E^{\ominus}$ 的数值。例如氢氧燃料电池的酸性半反应为
+\begin{equation}
+  \ce{H2 -> 2H+ + 2e-}\quad(E^{\ominus}=0.000\ \mathrm{V}),
+  \qquad
+  \ce{1/2 O2 + 2H+ + 2e- -> H2O(l)}\quad(E^{\ominus}=+1.229\ \mathrm{V}),
+\end{equation}
+相加得到 \ce{H2 + 1/2 O2 -> H2O(l)}，$n=2$，$E^{\ominus}_{\mathrm{cell}}=1.229\ \mathrm{V}$。
+
+\begin{table}[htbp]
+\centering
+\caption{ $298.15\ \mathrm{K}$、标准压力 $p^{\ominus}=1\ \mathrm{bar}$ 下的部分标准电极电势（还原方向）}
+\label{tab:ch2-standard-potentials}
+\small
+\begin{tabularx}{\textwidth}{@{}L{62mm}L{24mm}Y@{}}
+\toprule
+\textbf{半反应（还原方向）} & \textbf{$E^{\ominus}/\mathrm{V}$} & \textbf{相对强弱与应用} \\
+\midrule
+\ce{1/2 O2 + 2H+ + 2e- -> H2O(l)} & $+1.229$ & 氧还原，常见正极反应 \\
+\ce{AgCl(s) + e- -> Ag(s) + Cl-} & $+0.222$ & 银/氯化银参比电极的基础 \\
+\ce{Cu^2+ + 2e- -> Cu(s)} & $+0.340$ & 铜析出，正的还原电势 \\
+\ce{2H+ + 2e- -> H2(g)} & $0.000$ & 标准氢电极，定义基准 \\
+\ce{PbSO4(s) + 2e- -> Pb(s) + SO4^2-} & $-0.356$ & 铅酸电池负极反应 \\
+\ce{Fe^2+ + 2e- -> Fe(s)} & $-0.440$ & 铁在酸中可被 \ce{H+} 氧化 \\
+\ce{Zn^2+ + 2e- -> Zn(s)} & $-0.763$ & 锌负极易被氧化 \\
+\ce{2H2O + 2e- -> H2 + 2OH-} & $-0.828$ & 碱性条件下析氢，$[ \ce{OH-}]=1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{examplebox}[例 2.1 标准电动势、自由能与平衡常数]
+计算 $298.15\ \mathrm{K}$ 下氢氧燃料电池反应 \ce{H2(g) + 1/2 O2(g) -> H2O(l)} 的标准电动势。已知 $\Delta_f G^{\ominus}(\ce{H2O(l)})=-237.13\ \mathrm{kJ\,mol^{-1}}$，$n=2$。并求该反应的标准平衡常数。
+
+\textbf{解：} 由式 \eqref{eq:ch2-gibbs-emf}
+\[
+  E^{\ominus}=-\frac{\Delta G^{\ominus}}{nF}
+  =-\frac{-237.13\times10^{3}}{2\times96485}=1.229\ \mathrm{V}.
+\]
+平衡常数由 $\Delta G^{\ominus}=-RT\ln K$ 得
+\[
+  \ln K=-\frac{\Delta G^{\ominus}}{RT}
+  =\frac{237.13\times10^{3}}{8.314\times298.15}=95.7,
+  \qquad
+  K=\exp(95.7)\approx3.5\times10^{41}.
+\]
+平衡常数极大，表明标准状态下反应趋势很强；这并不说明反应速率快，常温下氢氧混合气仍需要催化剂才能明显反应。
+\end{examplebox}
+
+\section{Nernst 方程、温度系数与压力系数}
+
+实际电池中反应物与产物往往偏离标准态。对任意总反应，反应商定义为
+\begin{equation}
+  Q=\frac{\prod_i a_i^{\nu_i}\ (\text{产物})}{\prod_j a_j^{\nu_j}\ (\text{反应物})},
+  \label{eq:ch2-reaction-quotient}
+\end{equation}
+纯固体、纯液体与电子取 $a=1$，理想气体取 $a_i=p_i/p^{\ominus}$，稀溶液取 $a_i=\gamma_i c_i/c^{\ominus}$。将 $\Delta G=\Delta G^{\ominus}+RT\ln Q$ 与式 \eqref{eq:ch2-gibbs-emf} 联立，得到 Nernst 方程：
+\begin{equation}
+  E=E^{\ominus}-\frac{RT}{nF}\ln Q
+  =E^{\ominus}-\frac{RT}{nF}\ln\frac{\prod a_{\text{产物}}^{\nu_i}}{\prod a_{\text{反应物}}^{\nu_i}}.
+  \label{eq:ch2-nernst}
+\end{equation}
+$298.15\ \mathrm{K}$ 时 $2.303RT/F=0.05916\ \mathrm{V}$，常写成
+\begin{equation}
+  E=E^{\ominus}-\frac{0.05916}{n}\log Q.
+  \label{eq:ch2-nernst-298}
+\end{equation}
+注意 $Q$ 中各物种的活度必须按化学计量数取幂，惰性气体与不参与反应的稀释物种不进入 $Q$。对氢氧燃料电池，$n=2$，液态水 $a_{\ce{H2O}}=1$，于是
+\begin{equation}
+  E=E^{\ominus}+\frac{RT}{2F}\ln\!\left(p_{\ce{H2}}\,p_{\ce{O2}}^{1/2}\right).
+  \label{eq:ch2-h2o2-nernst}
+\end{equation}
+$298.15\ \mathrm{K}$ 下，$p_{\ce{H2}}=p_{\ce{O2}}=1\ \mathrm{bar}$ 时 $E=1.229\ \mathrm{V}$；阳极为 $1\ \mathrm{bar}$ \ce{H2}、阴极为空气（$p_{\ce{O2}}=0.21\ \mathrm{bar}$）时
+\[
+  E=1.229+\frac{8.314\times298.15}{2\times96485}\ln(0.21^{1/2})
+  =1.219\ \mathrm{V},
+\]
+仅下降约 $10\ \mathrm{mV}$。若 $p_{\ce{H2}}=3\ \mathrm{bar}$、$p_{\ce{O2}}=5\ \mathrm{bar}$，则 $E=1.253\ \mathrm{V}$，升高约 $24\ \mathrm{mV}$。提高反应物压力对热力学电压的增益有限，对动力学与传质的影响往往更显著。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=1.25cm},
+  width=0.465\textwidth,height=5.35cm,
+  axis line style={Muted},
+  tick style={Muted},
+  xlabel={$T/\mathrm{K}$},
+  ylabel={$E/\mathrm{V}$},
+  ymin=1.14,ymax=1.27,
+  title style={align=center,font=\sffamily\small},
+  every axis title/.style={at={(0.5,1.03)},anchor=south}
+]
+\nextgroupplot[title={(a) 温度效应（\ce{H2}-\ce{O2}，液态水）},xmin=270,xmax=375,ymin=1.14,ymax=1.27,xlabel={$T/\mathrm{K}$}]
+  \addplot[Part1,thick,domain=270:375,samples=2] {1.229-0.000846*(x-298.15)};
+  \addplot[only marks,mark=*,mark size=1.6pt,Part1] coordinates {(298.15,1.229)};
+  \node[text=Ink,anchor=west,font=\sffamily\tiny] at (axis cs:306,1.252) {斜率 $-0.846\ \mathrm{mV\,K^{-1}}$};
+  \node[text=Muted,anchor=west,font=\sffamily\tiny] at (axis cs:273,1.163) {按 $\Delta S=-163.3\ \mathrm{J\,mol^{-1}\,K^{-1}}$};
+\nextgroupplot[title={(b) 浓度/压力效应（$298.15\ \mathrm{K}$）},xmin=-2,xmax=3,ymin=1.20,ymax=1.27,ylabel={},xlabel={$\ln(p_{\ce{H2}}p_{\ce{O2}}^{1/2})$}]
+  \addplot[Part1,thick,domain=-2:3,samples=2] {1.229+0.01284*x};
+  \addplot[only marks,mark=*,mark size=1.7pt,Ink] coordinates {(-0.78,1.219) (0,1.229) (1.903,1.253)};
+  \node[text=Ink,anchor=north,font=\sffamily\tiny] at (axis cs:-0.75,1.218) {空气};
+  \node[text=Ink,anchor=south,font=\sffamily\tiny] at (axis cs:0.05,1.230) {标准态};
+  \node[text=Ink,anchor=west,font=\sffamily\tiny] at (axis cs:1.95,1.253) {加压};
+\end{groupplot}
+\end{tikzpicture}
+\caption{按 Nernst 方程计算的温度效应与浓度/压力效应（示意）。（a）氢氧燃料电池生成液态水时，$\Delta S<0$，可逆电压随温度升高近似线性下降；（b）横坐标为无量纲分压组合的对数，斜率在 $298.15\ \mathrm{K}$ 时为 $RT/(2F)=12.84\ \mathrm{mV}$。}
+\label{fig:ch2-nernst-effects}
+\end{figure}
+
+\begin{readingbox}
+左图直线斜率为 $\Delta S/(nF)$，负斜率对应熵减反应，温度升高使可逆电压下降；右图横坐标是反应物分压组合的对数，斜率等于 $RT/(nF)$，因此压力效应呈对数关系。图中三个点分别对应空气、标准态与加压工况，纵轴跨度仅约 $30\ \mathrm{mV}$，说明常温常压附近热力学电压对气相压力的敏感度较低。温度升高虽降低可逆电压，却常因活化过电位与电解质电阻下降而提高实际输出，判断性能须同时考虑热力学与动力学。
+\end{readingbox}
+
+温度对电动势的影响由 Gibbs 自由能微分 $\dd G=-S\dd T+V\dd p$ 给出：
+\begin{equation}
+  \left(\frac{\partial E}{\partial T}\right)_p=\frac{\Delta S}{nF},
+  \qquad
+  E_T=E^{\ominus}+\frac{\Delta S}{nF}(T-T_0),
+  \label{eq:ch2-temperature-coefficient}
+\end{equation}
+第二式假设 $\Delta S$ 在温度区间内近似不变。温度系数可用于判断反应熵变的符号：$\Delta S<0$ 时 $E$ 随温度升高而下降，$\Delta S>0$ 时相反。对氢氧燃料电池生成液态水，$\Delta S\approx-163.3\ \mathrm{J\,mol^{-1}\,K^{-1}}$，$n=2$，故 $\partial E/\partial T\approx-0.846\ \mathrm{mV\,K^{-1}}$；若产物为水蒸气，$\Delta S\approx-44.34\ \mathrm{J\,mol^{-1}\,K^{-1}}$，温度系数约为 $-0.230\ \mathrm{mV\,K^{-1}}$。二者差异来自水的相变熵，计算前须确认产物状态。
+
+\begin{examplebox}[例 2.2 温度系数与低温电动势]
+标准状态下氢氧燃料电池 $298\ \mathrm{K}$ 时电动势为 $1.228\ \mathrm{V}$，生成液态水的标准摩尔生成焓 $\Delta_f H^{\ominus}=-285.83\ \mathrm{kJ\,mol^{-1}}$。求（1）电池的温度系数；（2）$273\ \mathrm{K}$ 下的可逆电动势，假设 $\Delta H^{\ominus}$ 与 $\Delta S^{\ominus}$ 在区间内不变。
+
+\textbf{解：} 先由电动势求反应自由能：
+\[
+  \Delta G^{\ominus}=-nFE^{\ominus}=-(2)(96485)(1.228)=-2.3697\times10^{5}\ \mathrm{J\,mol^{-1}}=-236.97\ \mathrm{kJ\,mol^{-1}}.
+\]
+由 $\Delta G^{\ominus}=\Delta H^{\ominus}-T\Delta S^{\ominus}$，
+\[
+  \Delta S^{\ominus}=\frac{\Delta H^{\ominus}-\Delta G^{\ominus}}{T}
+  =\frac{-285.83-(-236.97)}{298}\times10^{3}
+  =-163.96\ \mathrm{J\,mol^{-1}\,K^{-1}}.
+\]
+温度系数
+\[
+  \frac{\partial E}{\partial T}=\frac{\Delta S^{\ominus}}{nF}
+  =\frac{-163.96}{2\times96485}=-8.50\times10^{-4}\ \mathrm{V\,K^{-1}}
+  =-0.850\ \mathrm{mV\,K^{-1}}.
+\]
+$273\ \mathrm{K}$ 时
+\[
+  E_{273}=1.228+(-8.50\times10^{-4})(273-298)=1.228+0.0213=1.249\ \mathrm{V}.
+\]
+温度降低使可逆电动势升高约 $21\ \mathrm{mV}$；这一热力学增益与低温下动力学变慢的实际表现需要区分。
+\end{examplebox}
+
+压力对电动势的影响可由 $(\partial G/\partial p)_T=V$ 推出：
+\begin{equation}
+  \left(\frac{\partial E}{\partial p}\right)_T=-\frac{\Delta V}{nF}
+  =-\frac{\Delta n_g RT}{nFp},
+  \label{eq:ch2-pressure-coefficient}
+\end{equation}
+其中 $\Delta n_g$ 为反应前后气相物质的量之差（产物减反应物）。若 $\Delta n_g<0$，加压使 $E$ 升高；若 $\Delta n_g>0$，加压使 $E$ 降低；若 $\Delta n_g=0$，理想气体近似下压力的热力学效应可忽略。积分时若只改变反应物分压而产物为纯凝聚相，用 Nernst 方程处理分压更直接，且不必与式 \eqref{eq:ch2-pressure-coefficient} 重复叠加。Nernst 方程中的 $T$ 同时出现在 $RT/(nF)$ 与标准电势 $E_T$ 中，因此宽温区计算须使用 $E_T$ 代替 $E^{\ominus}$：
+\begin{equation}
+  E=E^{\ominus}+\frac{\Delta S}{nF}(T-T_0)-\frac{RT}{nF}\ln Q.
+  \label{eq:ch2-full-nernst}
+\end{equation}
+
+\section{浓差电池}
+
+浓差电池的两个电极材料与电极反应相同，只是电极附近某物种的活度不同。电池电动势完全来自化学势差，标准电动势为零。对氢气浓差电池
+\begin{equation}
+  \ce{Pt | H2(p1) | H+(a) || H+(a) | H2(p2) | Pt},\qquad p_1>p_2,
+\end{equation}
+左侧高压氢气被氧化，右侧 \ce{H+} 被还原为低压氢气，净反应为 \ce{H2(p1) -> H2(p2)}。由 Nernst 方程
+\begin{equation}
+  E=\frac{RT}{2F}\ln\frac{p_1}{p_2}.
+  \label{eq:ch2-h2-concentration-cell}
+\end{equation}
+若 $p_1=100\ \mathrm{bar}$、$p_2=10^{-8}\ \mathrm{bar}$，$298.15\ \mathrm{K}$ 下
+\[
+  E=\frac{8.314\times298.15}{2\times96485}\ln(10^{10})=0.296\ \mathrm{V}.
+\]
+该电压没有消耗氧气，只靠氢气压力差维持；一旦两侧压力趋于相等，电池电动势降为零。对铜浓差电池
+\begin{equation}
+  \ce{Cu | Cu^2+(a1) || Cu^2+(a2) | Cu},\qquad a_2>a_1,
+\end{equation}
+左侧铜溶解、右侧 \ce{Cu^2+} 沉积，$E=\dfrac{RT}{2F}\ln\dfrac{a_2}{a_1}$。若电解质分为两个浓度不同但通过盐桥连接的溶液，还须注意液体接界电势；精确测量时须使用盐桥或同离子迁移数体系减小液接电势。浓差电池的符号取决于电极反应方向，不能仅凭“浓度高的一侧”判断正负极。
+
+\section{电极电势表判据、平衡常数与自发性}
+
+标准状态下，电池反应自发的判据为 $E^{\ominus}_{\mathrm{cell}}>0$，等价于 $\Delta G^{\ominus}<0$。在两个半反应组成的电池中，还原电势较大的半反应按还原方向进行（作阴极），还原电势较小的半反应按氧化方向进行（作阳极）。例如 \ce{Fe + 2H+ -> Fe^2+ + H2} 的 $E^{\ominus}=0.000-(-0.440)=+0.440\ \mathrm{V}$，标准状态下铁被酸氧化并析出氢气；反向反应需外加电压大于 $0.440\ \mathrm{V}$ 才能进行。
+
+电势与平衡常数的关系由 $\Delta G^{\ominus}=-RT\ln K$ 与 $\Delta G^{\ominus}=-nFE^{\ominus}$ 联立得到：
+\begin{equation}
+  \ln K=\frac{nFE^{\ominus}}{RT},\qquad
+  E^{\ominus}=\frac{RT}{nF}\ln K.
+  \label{eq:ch2-equilibrium-constant}
+\end{equation}
+$298.15\ \mathrm{K}$ 时 $\log K=nE^{\ominus}/0.05916$。$E^{\ominus}$ 越大，平衡常数越大，反应趋于完全；$E^{\ominus}$ 为负只表示标准状态下反应逆向自发，改变浓度或分压可能使实际电动势反号。热力学上的“自发”与“快速”属于不同范畴：$\Delta G$ 判断方向和最大电功，反应速率取决于活化能与反应路径，这部分内容在第 3 章展开。
+
+\begin{notebox}[概念辨析：$\Delta G$ 与 $E$]
+$\Delta G$ 是广度性质，与反应进度成正比；$E$ 是强度性质，表示单位电荷通过电池时所做的可逆电功。把反应式乘以 2，$n$ 与 $|\Delta G|$ 同时翻倍，$E$ 保持不变。比较不同电池或不同燃料时，应统一反应式写法与电子数，否则 $\Delta G$ 的数值不能直接对照。
+\end{notebox}
+
+\section{可逆电压与实际电压；水的稳定区与 Pourbaix 图}
+
+可逆电压 $E_{\mathrm{rev}}$ 是热力学上限。实际电池在开路时测得的开路电压（open-circuit voltage, OCV）通常低于 $E_{\mathrm{rev}}$，原因包括燃料穿越电解质造成的内部短路电流、杂质反应、电极表面不完全润湿或电子绝缘；负载工作时输出电压还要扣除活化过电位、浓差过电位与欧姆降：
+\begin{equation}
+  V_{\mathrm{cell}}=E_{\mathrm{rev}}(T,p,a_i)-\eta_{\mathrm{act},a}-\eta_{\mathrm{act},c}
+  -\eta_{\mathrm{conc},a}-\eta_{\mathrm{conc},c}-iR_{\mathrm{ohm}}.
+  \label{eq:ch2-actual-voltage}
+\end{equation}
+电解池工作时，外加电压须高于可逆电压才能驱动非自发反应；实际所需电压更低还是更高取决于动力学与电阻，通常外部供电电压高于 $E_{\mathrm{rev}}$。对氢氧体系，生成液态水的焓变对应热中性电压 $\Delta H/(nF)=1.48\ \mathrm{V}$，而可逆电压为 $1.23\ \mathrm{V}$；在低电流并利用环境热量时，电解池按高发热值定义的热力学效率可超过 $100\%$，这来自从环境吸收 $T\Delta S$ 的热量，与能量守恒一致。
+
+Pourbaix 图把电极电势与 $\pH$ 画在同一坐标系，用来表示水的热力学稳定区与析氢、析氧边界。$298.15\ \mathrm{K}$、$p_{\ce{H2}}=p_{\ce{O2}}=1\ \mathrm{bar}$ 时，两个边界为
+\begin{equation}
+  \text{析氢线：}\quad E_{\ce{H+/H2}}=-0.05916\,\pH,
+  \qquad
+  \text{析氧线：}\quad E_{\ce{O2/H2O}}=1.229-0.05916\,\pH.
+  \label{eq:ch2-water-lines}
+\end{equation}
+两条线平行，斜率均为 $-59.16\ \mathrm{mV\,pH^{-1}}$，竖直间隔 $1.229\ \mathrm{V}$。两线之间为水的热力学稳定区；在析氢线以下，水或 \ce{H+} 有还原为 \ce{H2} 的热力学趋势，在析氧线以上，水有氧化为 \ce{O2} 的热力学趋势。线外区域仅说明热力学不稳定，实际析出还须满足动力学过电位与电子转移条件；许多电极材料在上述区域仍因析氢或析氧过电位较高而表现稳定。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+\begin{axis}[
+  width=0.82\textwidth,height=6.3cm,
+  xmin=0,xmax=14,ymin=-1.15,ymax=1.75,
+  xlabel={$\pH$},ylabel={$E/\mathrm{V}$ vs. SHE},
+  xtick={0,2,...,14},ytick={-1.0,-0.5,0,0.5,1.0,1.5},
+  axis line style={Muted},tick style={Muted},
+  clip=false
+]
+  \addplot[Part1,thick,domain=0:14,samples=2,name path=hyd] {-0.05916*x};
+  \addplot[Part1,thick,dashed,domain=0:14,samples=2,name path=oxy] {1.229-0.05916*x};
+  \addplot[Part1!14] fill between[of=hyd and oxy];
+  \node[text=Part1!90!black,font=\sffamily\small] at (axis cs:7,0.18) {水稳定区};
+  \node[text=Muted,font=\sffamily\scriptsize,align=center] at (axis cs:7,-0.82) {析氢区\\\ce{H2} 放出};
+  \node[text=Muted,font=\sffamily\scriptsize,align=center] at (axis cs:7,1.42) {析氧区\\\ce{O2} 放出};
+  \node[text=Part1!85!black,font=\sffamily\scriptsize,anchor=west] at (axis cs:10.2,-0.18) {析氢线};
+  \node[text=Part1!85!black,font=\sffamily\scriptsize,anchor=west] at (axis cs:10.2,0.86) {析氧线};
+  \draw[<->,Muted,thick] (axis cs:1.0,0.0) -- (axis cs:1.0,1.229);
+  \node[text=Muted,font=\sffamily\scriptsize,anchor=west] at (axis cs:1.3,0.62) {$1.229\ \mathrm{V}$};
+  \node[text=Muted,font=\sffamily\scriptsize,anchor=west] at (axis cs:0.25,-0.88) {斜率 $-59\ \mathrm{mV/pH}$};
+\end{axis}
+\end{tikzpicture}
+\caption{水的稳定区 Pourbaix 图（示意，$298.15\ \mathrm{K}$、$p_{\ce{H2}}=p_{\ce{O2}}=1\ \mathrm{bar}$）。两条边界按式 \eqref{eq:ch2-water-lines} 计算，阴影区为水的热力学稳定区。}
+\label{fig:ch2-pourbaix}
+\end{figure}
+
+\begin{readingbox}
+横轴为 $\pH$，纵轴为相对于标准氢电极的电势。两条平行线斜率相同，表示析氢与析氧反应都涉及 $1$ 个 \ce{H+} 对 $1$ 个电子的比例；两线之间的电势宽度恒为 $1.229\ \mathrm{V}$。电势低于析氢线时水有还原趋势，高于析氧线时水有氧化趋势；实际电极是否析气还要看析氢、析氧过电位。该图只包含水的平衡线，判断具体金属或催化剂稳定性时须叠加对应元素与物种的平衡线。
+\end{readingbox}
+
+\begin{cautionbox}
+使用 Pourbaix 图与 Nernst 方程时，$\pH$ 通过 $a_{\ce{H+}}=10^{-\pH}$ 进入反应商，系数必须与半反应中的 \ce{H+} 计量数一致。温度升高会使 $RT/F$ 与 $E^{\ominus}$ 改变，$25^{\circ}\mathrm{C}$ 的 $-59\ \mathrm{mV/pH}$ 斜率不能直接用于高温水溶液或固体氧化物体系。活度用浓度代替只适用于稀溶液；浓电解质须用活度系数或实测活度修正。
+\end{cautionbox}
+
+\begin{examplebox}[例 2.3 空气与加压对可逆电压的影响]
+$298.15\ \mathrm{K}$ 下氢氧燃料电池生成液态水，$E^{\ominus}=1.229\ \mathrm{V}$。比较三种阴极工况：（1）阳极为 $1\ \mathrm{bar}$ \ce{H2}，阴极为 $1\ \mathrm{bar}$ 纯 \ce{O2}；（2）阴极为 $1\ \mathrm{bar}$ 空气（$p_{\ce{O2}}=0.21\ \mathrm{bar}$）；（3）阳极为 $3\ \mathrm{bar}$ \ce{H2}，阴极为 $5\ \mathrm{bar}$ \ce{O2}。
+
+\textbf{解：} 用式 \eqref{eq:ch2-h2o2-nernst}，$RT/(2F)=0.01284\ \mathrm{V}$。
+（1）$E=1.229+\dfrac{0.01284}{1}\ln(1\cdot1^{1/2})=1.229\ \mathrm{V}$。
+（2）$E=1.229+0.01284\ln(0.21^{1/2})=1.219\ \mathrm{V}$，比纯氧低 $10\ \mathrm{mV}$。
+（3）$E=1.229+0.01284\ln(3\times5^{1/2})=1.253\ \mathrm{V}$，比标准态高 $24\ \mathrm{mV}$。
+空气替代纯氧与加压操作的热力学代价或收益都在十余到数十毫伏量级，实际性能差异更多来自氧还原动力学与传质。
+\end{examplebox}
+
+\begin{qbankbox}
+题库 2026 对应题号：T06（燃料电池电动势与温度系数）；T07（开路电压与极化损失组成）；T08（热机效率与燃料电池效率）；T12（由生成焓与电动势求温度系数和$273\ \mathrm{K}$电动势）；T22--T23（熵变判断与反应自发性）；T24（$\Delta G$ 能否判断反应速率）；T25（$\Delta G$ 与 $E$ 的广延/强度性质）；T26（反应物活度对可逆电压的影响）；T27（热力学效率能否大于 $1$）。
+\end{qbankbox}
