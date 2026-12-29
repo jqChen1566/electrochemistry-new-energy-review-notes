@@ -7,7 +7,7 @@ CHAPTER_DIR = ROOT / "latex" / "chapters"
 MAIN_TEX = ROOT / "latex" / "main.tex"
 
 REQUIRED_CHAPTERS = [f"ch{i:02d}.tex" for i in range(1, 18)] + [
-    f"appendix{letter}.tex" for letter in "ABCDEFG"
+    f"appendix{letter}.tex" for letter in "ABCDEFGH"
 ]
 REQUIRED_LABELS = [f"ch:{i:02d}" for i in range(1, 16)] + [
     "ch:qbank-concepts",
@@ -19,6 +19,7 @@ REQUIRED_LABELS = [f"ch:{i:02d}" for i in range(1, 16)] + [
     "app:terms",
     "app:ppt",
     "app:ppt-full",
+    "app:newppt",
 ]
 
 
